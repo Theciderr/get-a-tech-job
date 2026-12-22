@@ -9,9 +9,9 @@ OFF = ROOT / "offline"
 OFF.mkdir(exist_ok=True)
 (OUT/"server").mkdir(parents=True,exist_ok=True)
 (OUT/".openai").mkdir(parents=True,exist_ok=True)
-scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","visuals.js","navigation.js","interactions.js","app.js")
+scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","visuals.js","navigation.js","interactions.js","challenges.js","rehearsal.js","planner.js","pilot.js","app.js")
 html=(ROOT/"index.html").read_text(encoding="utf-8")
-for name in ("styles.css","design-system.css","editorial.css","interactions.css","navigation.css"):
+for name in ("styles.css","design-system.css","editorial.css","interactions.css","navigation.css","startup.css","planner.css","pilot.css"):
     tag='<link rel="stylesheet" href="'+name+'">'
     assert tag in html, "Missing style: "+name
     html=html.replace(tag,"<style>\n"+(ROOT/name).read_text(encoding="utf-8")+"\n</style>")

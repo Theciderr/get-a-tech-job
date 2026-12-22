@@ -1,0 +1,8 @@
+/* Fieldwork / Practice loop: actions and private, inspectable evidence. */
+.start-path{display:inline-flex;align-items:center;min-height:44px;gap:.4rem;color:#503361;text-underline-offset:.25em;font-weight:650}
+.start-leadin{margin:.75rem 0 0}
+.sprint-invite{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:clamp(16px,3vw,32px);border:1px solid #b2a695;background:#ece5d9;margin-bottom:1.25rem}
+.sprint-invite h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.12em 0}.sprint-invite p{max-width:58ch;margin:.3rem 0}
+.rehearsal-brief{border-top:3px solid #3c3048;background:#eae3d5;padding:clamp(18px,3vw,36px);margin:0 0 1.25rem}.rehearsal-brief h2{font-size:clamp(1.75rem,4vw,3.1rem);max-width:22ch;line-height:1.08;margin:.4em 0}
+.rehearsal-brief p{max-width:68ch}.review-deliverable{border-left:3px solid #766682;padding:.2rem 1rem;margin:1rem 0}.review-deliverable p{margin:.32rem 0}
+.review-source a,.review-prompts summary{min-height:44px;display:inline-flex;align-items:center}.rehearsal-form fieldset{min-width:0;border:0;padding:0;margin:1.2rem 0}.rehearsal-form legend{font-weight:700;margin-bottom:.4rem}.rehearsal-form textarea{min-height:74px}.rehearsal-form .check-row{min-height:44px}.rehearsal-form .check-row input{flex:none}.review-prompts{margin:.5rem 0 1rem}.review-prompts summary{display:list-item;align-content:center;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}.review-promote{border-top:3px solid #6a5077}.rehearsal-form .actions span{font-size:.85rem;color:#53485b}

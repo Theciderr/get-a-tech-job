@@ -1,6 +1,6 @@
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const cwd=fileURLToPath(new URL('./',import.meta.url));
-for(const args of [['tests.js'],['visual-tests.js'],['design-integrity-tests.js'],['v2-tests.js'],['labs-tests.js'],['backend-tests.mjs'],['erase-tests.mjs'],['distribution-tests.mjs'],['dev-server.mjs','--self-test']]){const s=spawnSync(process.execPath,args,{cwd,stdio:'inherit'});if(s.status!==0)process.exit(s.status??1);}
+for(const args of [['tests.js'],['visual-tests.js'],['challenges.test.mjs'],['pilot.test.mjs'],['persistence-v4.test.mjs'],['v4-flow.test.mjs'],['design-integrity-tests.js'],['v2-tests.js'],['labs-tests.js'],['backend-tests.mjs'],['erase-tests.mjs'],['distribution-tests.mjs'],['dev-server.mjs','--self-test']]){const s=spawnSync(process.execPath,args,{cwd,stdio:'inherit'});if(s.status!==0)process.exit(s.status??1);}
 console.log('All Fieldwork release suites passed.');
 

@@ -26,6 +26,12 @@ function shape(v, schema, required=[]) {
 }
 const evidence=v=>shape(v,{id,title:v=>text(v,140,1),note:v=>text(v,1200,1),url:okUrl},['id','title','note','url']);
 const application=v=>shape(v,{id,company:v=>text(v,120,1),role:v=>text(v,140,1),url:okUrl,status:yes(stages)},['id','company','role','url','status']);
+const rehearsal=v=>shape(v,{
+  observation:v=>text(v,500),
+  decision:v=>text(v,450),
+  next:v=>text(v,180),
+  checks:v=>array(v,3,bool)&&v.length===3
+},['observation','decision','next','checks']);
 const pathState=v=>shape(v,{
   checks:v=>dict(v,6,checkpoint,bool),
   proofs:v=>dict(v,6,checkpoint,x=>text(x,700)),
@@ -37,7 +43,8 @@ const pathState=v=>shape(v,{
   applications:v=>entryID(v,96,application),
   interviews:v=>dict(v,2,idx(1),x=>text(x,2400)),
   notes:v=>dict(v,6,checkpoint,x=>text(x,3500)),
-  favoriteResources:v=>dict(v,6,idx(5),bool)
+  favoriteResources:v=>dict(v,6,idx(5),bool),
+  rehearsal
 });
 const prefs=v=>shape(v,{
   onboarded:bool,
@@ -51,11 +58,20 @@ const prefs=v=>shape(v,{
   goal:v=>text(v,180),
   lastTab:yes(['overview','learn','projects','career'])
 });
+const planner=v=>shape(v,{
+  path:yes(pathIDs),
+  goal:yes(['explore','portfolio','interview']),
+  minutes:yes([15,30,60]),
+  days:yes([2,3,5]),
+  planning:bool
+},['path','goal','minutes','days','planning']);
+const settings=v=>shape(v,{planner});
 function validate(v) {
   if(!obj(v)) throw new Error('The progress snapshot should be a JSON object.');
   if(![1,2].includes(v.version)) throw new Error('This backup has an unsupported version.');
   if(!obj(v.paths)||!dict(v.paths,7,yes(pathIDs),pathState)) throw new Error('This backup has invalid paths, lesson fields, activity limits, or links.');
-  if(!shape(v,{version:yes([1,2]),paths:()=>true,last:yes(pathIDs),prefs},['version','paths','last']))
+  if(has(v,'settings')&&!settings(v.settings)) throw new Error('This backup has invalid study planner settings. Use a known path, goal, session length and days per week.');
+  if(!shape(v,{version:yes([1,2]),paths:()=>true,last:yes(pathIDs),prefs,settings},['version','paths','last']))
     throw new Error('This backup contains unknown settings or an invalid last path.');
   const raw=JSON.stringify(v);
   if(new TextEncoder().encode(raw).length>maxBytes) throw new Error('This backup is larger than 512 KB.');
