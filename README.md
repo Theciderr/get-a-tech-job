@@ -1,13 +1,19 @@
-# Fieldwork · Engineering Field Manual (v8)
+# Fieldwork · First-role studio (v9)
 
-> **Public source snapshot v8.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> **Public source snapshot v9.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
 > Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
 
 A private engineering career workspace for two different moments: applying for a first internship or junior role now, and developing greater technical ownership while working. All seven paths retain their distinct lessons, projects, practice, interview notes and application tracker.
 
-## Start here: career plan
+## Start here: zero to first role
 
-From Home, choose **Get your first role** or **Grow while working**. The first stage starts with one real opportunity, not a course-completion requirement. Find an internship or junior opening on an employer’s careers page or job board, check the actual responsibilities and eligibility, match a requirement to work you really did, and prepare your application on the employer’s site. The app does not find vacancies, score suitability, send applications, or promise employment. Project studio and interview practice can be used in parallel.
+Choose **Start from zero** on Home. **Orient** helps you see what the role does; **Foundations** has seven different no-install worked exercises and a small program with changeable input; **Build proof** asks for real observations and a reproducible project; **Rehearse** opens interview notes; **Apply** helps compare a real posting’s mandatory versus preferred criteria with your evidence. You can explore a role or jump to any stage without having completed anything. No time estimate, exercise or checkbox determines job readiness.
+
+Already prepared? Choose **Already have skills? Start here**. Already working? **Grow while working** retains the 1/3/5-hour plans. All V8 data and returning workspace behavior are retained. See [V9-QA.md](V9-QA.md) for scope and verification.
+
+## V8 reference: earlier career plan
+
+The V8 career planning tools remain available in the Apply and Grow stages. When your evidence matches the mandatory requirements, start with one real opportunity rather than a course-completion requirement. Find an internship or junior opening on an employer’s careers page or job board, check the actual responsibilities and eligibility, match a requirement to work you really did, and prepare your application on the employer’s site. The app does not find vacancies, score suitability, send applications, or promise employment. Project studio and interview practice can be used in parallel.
 
 Already working? Set a path and **1, 3 or 5 hours this week** to get a time-bounded learning plan. Use a personal or synthetic project unless explicitly authorized; do not publicly share employer material. Study hours are not a promotion ladder. Read [the V8 release notes](V8-QA.md) for evaluation gates and limitations.
 

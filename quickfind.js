@@ -4,7 +4,7 @@
 const firstRole="#/career?mode=first&path=backend", growth="#/career?mode=grow&path=ai&hours=3";
 const pages=[
  ["Beginner introduction","#/start","Try a no-code order puzzle before choosing an engineering path","start home welcome shop first sample beginner puzzle"],
- ["Get your first role",firstRole,"Career guide · Make a shortlist, find proof, and rehearse for a call","career guide first entry role internship junior job search apply application graduate resume"],
+ ["Get your first role",firstRole,"Career guide · Start from zero: try an exercise, build proof, rehearse, then apply","career guide zero beginner foundations learn build proof first entry role internship junior job search apply application graduate resume"],
  ["Grow while working",growth,"Career guide · Improve one skill with a three-hour example plan","career guide growth grow in your role working upskill development scope competency skill work problem"],
  ["Decision practice","#/practice","Predict, check the worked trace, and revisit due cases","quiz practise recall review drills scenarios decision cases today spaced retrieval wrong hint"],
  ["Study plan","#/plan","Planner · Choose milestones and a study cadence","weekly sprint schedule roadmap learning goals"],

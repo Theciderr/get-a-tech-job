@@ -15,15 +15,16 @@ const ladder={
  security:["Verify one permission rule in a synthetic app and document the result.","Own a reviewable control and its exceptions, regression tests and remediation follow-up.","Align product teams on a protective policy, coach reviewers and track unresolved risks."],
  embedded:["Test a sensor state transition and log a timing trace with guidance.","Own timing, safe fallback and fault-recovery checks for one controller.","Coordinate interface contracts and safe system-level verification across firmware and hardware."]
 };
-function hash(mode,pathId,budget){
+function hash(mode,pathId,budget,stage){
  return "#/career?mode="+(mode==="grow"?"grow":"first")+
  (pathId?"&path="+encodeURIComponent(pathId):"")+
- (mode==="grow"?"&hours="+(CAP.includes(Number(budget))?Number(budget):3):"");
+ (mode==="grow"?"&hours="+(CAP.includes(Number(budget))?Number(budget):3):[1,2,3,4,5].includes(Number(stage))?"&step="+Number(stage):"");
 }
 function context(ctx){
  const tracks=list(ctx.tracks), t=tracks.find(x=>x.id===ctx.pathId)||tracks.find(x=>x.id===ctx.state?.last)||tracks[0]||null;
  const mode=ctx.mode==="grow"?"grow":"first", b=Number(ctx.budget??ctx.hours);
- return {tracks,t,mode,budget:CAP.includes(b)?b:3,data:t?root.FieldCareerData?.[t.id]||null:null};
+ const stage=[1,2,3,4,5].includes(Number(ctx.stage))?Number(ctx.stage):1;
+ return {tracks,t,mode,stage,budget:CAP.includes(b)?b:3,data:t?root.FieldCareerData?.[t.id]||null:null};
 }
 const pathLink=(id,tab,checkpoint)=>"#/path/"+encodeURIComponent(id)+"/"+(VALID.has(tab)?tab:"overview")+(tab==="learn"&&/^[0-2]-[0-1]$/.test(checkpoint||"")?"?checkpoint="+checkpoint:"");
 const link=(h,label,c)=>'<a '+(c?'class="'+c+'" ':"")+'href="'+e(h)+'">'+e(label)+'</a>';
@@ -64,22 +65,24 @@ function growPlan(t,data,hours){
  '<section class="career-scope" aria-labelledby="career-scope-title"><p class="eyebrow">LONGER TERM / INDEPENDENT OF HOURS</p><h3 id="career-scope-title">How ownership can grow</h3><dl>'+["Entry / intern · deliver with review","Mid-level · own a reliable change","Senior · guide work across teams"].map((stage,i)=>'<div><dt>'+e(stage)+'</dt><dd>'+e((ladder[t.id]||[])[i]||"")+'</dd></div>').join("")+'</dl><p>These are examples of responsibility, not job requirements or a promotion promise. Titles vary by employer.</p></section></section>';
 }
 function view(ctx){
- const {tracks,t,mode,budget,data}=context(ctx);
+ const {tracks,t,mode,budget,data,stage}=context(ctx);
+ const zero=mode==="first"&&t&&typeof root.FieldZero?.view==="function"?root.FieldZero.view({tracks,t,data,stage}):null;
+ if(zero)return zero+(data?sources(data.sources):"");
  if(!t)return '<section class="career-guide"><h1>Career guide</h1><p>No paths are available right now.</p></section>';
- return '<section class="career-guide" aria-labelledby="career-title"><header class="career-guide-head"><div><p class="eyebrow">FIELDWORK / CAREER GUIDE</p><h1 id="career-title">'+(mode==="first"?"Your first role.":"Grow on the job.")+'</h1><p>'+(mode==="first"?"Find a real opening, show what you can do, and apply this week.":"Keep learning around your work. Choose one experiment and a realistic weekly budget.")+'</p></div></header>'+
+ return '<section class="career-guide" aria-labelledby="career-title"><header class="career-guide-head"><div><p class="eyebrow">FIELDWORK / CAREER GUIDE</p><h1 id="career-title">'+(mode==="first"?"Your first role.":"Grow on the job.")+'</h1><p>'+(mode==="first"?(zero?"Start with the basics. Build proof you can explain, then prepare and apply when you’re ready.":"Find a real opening, show what you can do, and apply this week."):"Keep learning around your work. Choose one experiment and a realistic weekly budget.")+'</p></div></header>'+
  '<div class="career-setup"><nav class="career-modes" aria-label="Career stage">'+
- '<a href="'+e(hash("first",t.id))+'" '+(mode==="first"?'aria-current="page" ':'')+'>Get your first role</a>'+
+ '<a href="'+e(hash("first",t.id,null,zero?stage:null))+'" '+(mode==="first"?'aria-current="page" ':'')+'>Get your first role</a>'+
  '<a href="'+e(hash("grow",t.id,budget))+'" '+(mode==="grow"?'aria-current="page" ':'')+'>Grow while working</a></nav>'+
  '<div class="career-filters"><div><label for="career-path">Engineering path</label><select id="career-path" data-career-path>'+tracks.map(x=>'<option value="'+e(x.id)+'" '+(t.id===x.id?'selected':'')+'>'+e(x.name)+'</option>').join("")+'</select></div>'+
- (mode==="grow"?'<div><label for="career-budget">Hours this week</label><select id="career-budget" data-career-budget>'+CAP.map(x=>'<option value="'+x+'" '+(x===budget?'selected':'')+'>'+x+(x===1?' hour':' hours')+'</option>').join("")+'</select></div>':"")+'</div>'+(mode==="first"&&data?.first?.searchTerms?.[0]?'<div class="career-search-now"><a class="career-job-source" href="https://www.linkedin.com/jobs/search/?keywords='+e(encodeURIComponent(data.first.searchTerms[0]))+'" target="_blank" rel="noopener noreferrer">Find internship openings on LinkedIn ↗</a><small>External search. Choose your location and verify the employer’s posting.</small></div>':"")+'</div>'+
- (data?.[mode]?(mode==="first"?starter(t,data):growPlan(t,data,budget)):'<section class="career-first"><h2>Open the workbench for this path</h2><p>Use the existing tracker, lesson activities and project studio.</p>'+link(pathLink(t.id,"career"),"Open career tracker","button primary")+'</section>')+
+ (mode==="grow"?'<div><label for="career-budget">Hours this week</label><select id="career-budget" data-career-budget>'+CAP.map(x=>'<option value="'+x+'" '+(x===budget?'selected':'')+'>'+x+(x===1?' hour':' hours')+'</option>').join("")+'</select></div>':"")+'</div>'+(mode==="first"&&!zero&&data?.first?.searchTerms?.[0]?'<div class="career-search-now"><a class="career-job-source" href="https://www.linkedin.com/jobs/search/?keywords='+e(encodeURIComponent(data.first.searchTerms[0]))+'" target="_blank" rel="noopener noreferrer">Find internship openings on LinkedIn ↗</a><small>External search. Choose your location and verify the employer’s posting.</small></div>':"")+'</div>'+
+ (zero||(data?.[mode]?(mode==="first"?starter(t,data):growPlan(t,data,budget)):'<section class="career-first"><h2>Open the workbench for this path</h2><p>Use the existing tracker, lesson activities and project studio.</p>'+link(pathLink(t.id,"career"),"Open career tracker","button primary")+'</section>'))+
  (data?sources(data.sources):"")+'</section>';
 }
 function onChange(ev,ctx){
- const el=ev.target,{tracks,t,mode,budget}=context(ctx);
+ const el=ev.target,{tracks,t,mode,budget,stage}=context(ctx);
  if(!t)return false;
  let url="";
- if(el?.matches?.("[data-career-path]")&&tracks.some(x=>x.id===el.value))url=hash(mode,el.value,budget);
+ if(el?.matches?.("[data-career-path]")&&tracks.some(x=>x.id===el.value))url=hash(mode,el.value,budget,root.FieldZero?.view?stage:null);
  else if(el?.matches?.("[data-career-budget]")&&mode==="grow"&&CAP.includes(Number(el.value)))url=hash(mode,t.id,Number(el.value));
  if(!url)return false;
  if(typeof ctx.navigate==="function")ctx.navigate(url);

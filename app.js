@@ -61,10 +61,11 @@ function portfolio(){const arts=tracks.reduce((n,t)=>n+rows(t).length,0),roles=t
 function exportPortfolio(){const lines=["# Fieldwork | Engineering portfolio","", "Local portfolio snapshot. Only your project selections and evidence are included.",""];for(const t of tracks){const b=book(t.id),rs=rows(t),s=selection(t,b);if(!rs.length&&!s)continue;lines.push("## "+t.name,"");if(s)lines.push("Project: "+s,"");rs.forEach(r=>lines.push("- "+r.title+": "+r.note+(r.url?" ("+r.url+")":""),""));}if(lines.length===4)lines.push("No evidence saved yet.");const u=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="fieldwork-portfolio.md";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notice("Portfolio exported.");}
 function syncHooks(){return {getState:()=>state,applyState:(value)=>{state=window.FieldState?window.FieldState.validate(value):value;lastGood=JSON.stringify(state);ops?.clear();render(false);}};}
 function ctx(){return {tracks,state,book,done,tot,path,card,esc,ext,action,idx,notice,section,render,persist,updated,currentCheckpoint,activePage,syncHooks,pict,replaceState:(v)=>{const checked=window.FieldState.validate(v);state=checked;if(!persist())throw Error(pendingNotice||"Could not save the backup.");render(false);}};}
-let careerSelectRestore=null;
+let careerSelectRestore=null, careerViewStage=null;
 function careerContext(c,query,originId){
  const q=query||new URLSearchParams(location.hash.split("?")[1]||"");
  return {...c,mode:q.get("mode")==="grow"?"grow":"first",pathId:byId(q.get("path"))?.id||null,
+   stage:["1","2","3","4","5"].includes(q.get("step"))?Number(q.get("step")):1,
    budget:[q.get("hours"),q.get("budget")].find(v=>["1","3","5"].includes(v))||null,navigate:hash=>{
    if(["career-path","career-budget"].includes(originId))careerSelectRestore={id:originId,hash};
    if(location.hash!==hash)location.hash=hash;else render(true);}};
@@ -75,12 +76,15 @@ function render(scroll=false){let parts=location.hash.replace(/^#\/?/,"").split(
  currentCheckpoint=typeof URLSearchParams==="function"?new URLSearchParams(parts[1]||"").get("checkpoint")||"":"";const t=byId(id);here=page==="path"&&t?t:null;const bad=here?!validTabs.includes(tab||"overview"):!validPages.includes(page||"");
  const c=ctx();let view;
  const query=typeof URLSearchParams==="function"?new URLSearchParams(parts[1]||""):null;
+ const prevCareerStage=careerViewStage;
+ const viewCareer=page==="career"?careerContext(c,query):null;
+ careerViewStage=viewCareer?.mode==="first"?viewCareer.stage:null;
  if(bad)view=wrap("atlas",section("NAVIGATION","Page not found","That path or page may have moved.")+action("#/atlas","Open the path atlas"));
  else if(here){state.last=here.id;view=workspace(here,tab||"overview");}
  else if(["plan","guide","session","practice"].includes(page))view=wrap(page,'<div id="startup-host"></div>');
  else if(page==="start"&&window.FieldWelcome)view=wrap("atlas",window.FieldWelcome.home(c));
  else if(page==="career"){
-   const body=window.FieldCareer?.view?.(careerContext(c,query));
+   const body=window.FieldCareer?.view?.(viewCareer);
    view=wrap("career",typeof body==="string"?body:section("CAREER / YOUR NEXT STEP","Career plan","Choose a path and find a realistic next action.")+action("#/atlas","Explore all paths","secondary"));
  }
  else if(page==="portfolio")view=portfolio();
@@ -107,6 +111,7 @@ function render(scroll=false){let parts=location.hash.replace(/^#\/?/,"").split(
  if(host&&page==="practice"&&window.FieldPractice){const params=new URLSearchParams(parts[1]||""),p=byId(params.get("path"));teardown=window.FieldPractice.mount(host,{tracks,state,pathId:p?.id||null,checkpoint:currentCheckpoint,savePractice:(id,practice)=>{if(!byId(id))return false;book(id).practice=practice;state.last=id;return persist();},navigate});}
  if(host&&page==="session"&&window.FieldSessions){const requested=new URLSearchParams(parts[1]||"").get("path");teardown=window.FieldSessions.mount(host,{tracks,state,pathId:byId(requested)?.id||null,navigate,saveSession:(id,sessions)=>{if(!byId(id))return false;book(id).sessions=sessions;return persist();}});}
  if(host&&page==="guide"&&window.FieldPilot)teardown=window.FieldPilot.mount(host,{navigate});
+ if(careerViewStage===2&&window.FieldBasics?.mount){const main=$("#main");if(main)teardown=window.FieldBasics.mount(main)||null;}
 if(root.dataset){root.dataset.page=here?"path":page||"home";root.dataset.section=here?tab||"overview":"";}window.FieldNav?.afterRender?.();window.FieldMotion?.afterRender?.(root);document.title=(bad?"Page not found":here?here.short:({"":"Engineering studio",atlas:"Discover paths",dashboard:"My workspace",explore:"Find a path",compare:"Compare paths",portfolio:"My portfolio",resources:"Reading room",settings:"Data & sync",plan:"Study plan",guide:"Learner guide",session:"Session desk",practice:"Decision practice",start:"Beginner introduction",career:query?.get("mode")==="grow"?"Grow while working":"First tech job plan"})[page||""]||"Engineering studio")+" · Fieldwork";
  if(scroll){const restore=careerSelectRestore;careerSelectRestore=null;
  const sameControl=page==="career"&&oldPage==="career"&&restore?.hash===location.hash?$("#"+restore.id):null;
@@ -115,7 +120,8 @@ if(root.dataset){root.dataset.page=here?"path":page||"home";root.dataset.section
  const focusKey=here&&tab==="career"?query?.get("focus"):null;
  const target=here&&tab==="learn"&&/^[0-2]-[01]$/.test(currentCheckpoint)?$("#lesson-"+currentCheckpoint+" summary"):
    focusKey==="applications"?$("#company"):focusKey==="interview"?$("#int-0"):null;if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"center"});}else if(page==="career"){
-   const heading=$("#main h1");
+   const stageChanged=prevCareerStage!==null&&careerViewStage!==null&&prevCareerStage!==careerViewStage;
+   const heading=(stageChanged?$("#zero-stage-title"):null)||$("#main h1");
    if(heading&&typeof heading.setAttribute==="function"){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
    else $("#main")?.focus({preventScroll:true});
  }else $("#main")?.focus({preventScroll:true});}

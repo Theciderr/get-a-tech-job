@@ -1,5 +1,9 @@
 # Release decision: private learner pilot, not public launch
 
+## V9 release delta
+
+First-role onboarding now begins by choosing a path and learning foundational vocabulary and inputs, not opening a job search. The role guide, micro-exercises, practical proof, rehearsal and discretionary application are separate. The studio includes desktop/mobile flows; its frameworks and examples do not establish qualification. Use a consensual design and learner study before reporting usability, hiring or progression outcomes.
+
 ## V8 release delta
 
 Private-pilot candidate. Job-first and while-working plans serve all seven paths without storing a learner’s inferred career stage. The scratchpad uses no AI inference, network or personal account write. Frameworks and title examples are reference material, not verified regional opportunities or an assessment of eligibility. Validate usefulness with consenting learners before claiming improvements in interviews, employment or promotion. Auth/sync/privacy and hydration limits from V7 remain unchanged.

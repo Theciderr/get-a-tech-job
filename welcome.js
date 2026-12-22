@@ -29,15 +29,15 @@ function route(ctx,track){return typeof ctx.path==="function"?ctx.path(track,"ov
 function careerLinks(ctx,pathId){
  const known=Array.isArray(ctx.tracks)&&ctx.tracks.some(t=>t.id===pathId);
  const tail=known?"&path="+encodeURIComponent(pathId):"";
- return '<nav class="career-entry-nav actions" aria-label="Career stage">'+link("#/career?mode=first"+tail,"First tech job plan","button secondary")+link("#/career?mode=grow"+tail,"Grow while working","button ghost")+'</nav>';
+ return '<nav class="career-entry-nav actions" aria-label="Career stage">'+link("#/career?mode=first&step=5"+tail,"Ready to apply?","button secondary")+link("#/career?mode=grow"+tail,"Grow while working","button ghost")+'</nav>';
 }
 function home(ctx){
  const tracks=Array.isArray(ctx.tracks)?ctx.tracks:[];
- const count=tracks.length||7, predicate=current(ctx);
+ const predicate=current(ctx);
  return '<div class="field-welcome"><div class="welcome-spread"><section class="welcome-hero" aria-labelledby="welcome-title">'+
- '<p class="eyebrow">FIELDWORK / CAREER START</p><h1 id="welcome-title">Start a tech career.<em>Keep growing.</em></h1>'+
- '<p class="welcome-lede">Preparing for your first tech job, or building skills while you work? Choose a plan across '+text(count)+' engineering paths.</p>'+
- '<div class="welcome-stage-actions actions">'+link("#/career?mode=first","Plan my first tech job","button primary")+link("#/career?mode=grow","Grow while working","button secondary")+'</div>'+
+ '<p class="eyebrow">FIELDWORK / CAREER START</p><h1 id="welcome-title">From zero to<em>your first tech role.</em></h1>'+
+ '<p class="welcome-lede">Try a real decision, learn the basics, build proof, and apply when you’re ready.</p>'+
+ '<div class="welcome-stage-actions actions">'+link("#/career?mode=first&step=1","Start from zero","button primary")+link("#/career?mode=grow","Grow while working","button secondary")+link("#/career?mode=first&step=5","Already have work to show?","welcome-atlas-link")+'</div>'+
  '<p class="welcome-reassurance">Start with a shop puzzle. No code or setup needed.</p>'+
  '<div class="welcome-intro-actions"><button type="button" class="welcome-start-button" data-welcome-jump>Try the shop puzzle <span aria-hidden="true">↓</span></button>'+link("#/atlas","Explore all paths","welcome-atlas-link")+'</div></section>'+
  '<section id="welcome-case" class="welcome-case" aria-labelledby="welcome-case-title">'+caseBody(predicate)+'</section></div>'+

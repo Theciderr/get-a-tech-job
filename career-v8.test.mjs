@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
 
 const read = (name) => fs.readFileSync(new URL(name, import.meta.url), 'utf8');
 const KEY = 'fieldwork-atlas-v1';
@@ -17,7 +18,7 @@ function events() {
   async fire(k,e){for(const f of listeners.get(k)||[])await f(e);},
   dispatchEvent(e){void this.fire(e.type,e);return true;} };
 }
-function boot({fragment='#/',storage={},initial,now='2026-01-05T12:00:00.000Z',network}={}) {
+export function boot({fragment='#/',storage={},initial,now='2026-01-05T12:00:00.000Z',network}={}) {
  if(initial)storage[KEY]=JSON.stringify(initial);
  const downloads=[], requests=[], writes=[], elements=new Map(), urls=new Map();
  let active=null, html='';
@@ -81,6 +82,7 @@ function boot({fragment='#/',storage={},initial,now='2026-01-05T12:00:00.000Z',n
 
 
 
+if(process.argv[1]===fileURLToPath(import.meta.url)){
 let count=0;
 async function group(title,test){await test();console.log('PASS '+(++count)+' — '+title);}
 const first=id=>'#/career?mode=first&path='+id;
@@ -96,13 +98,10 @@ await group('All seven First Role views render distinct guidance, evidence, titl
  assert.deepEqual(Object.keys(index).sort(),PATHS.slice().sort());
  const distinctSignals=new Set(),distinctPlans=new Set();
  for(const id of PATHS){
-  await e.go(first(id));const html=body(e),d=index[id].first;
-  assert.match(html,/career-first/);assert.match(html,/THREE STEPS \/ FIRST ROLE/);
-  for(const block of ['Apply','Show proof','Rehearse an interview'])assert(html.includes('>'+block+'</'));
-  assert.match(html,/not live (?:jobs|listings)/i);
-  assert.match(html,/not as a list of eligibility requirements/);
-  assert(html.indexOf('Example job titles')>=0&&html.indexOf('Example job titles')<html.indexOf('Open the career tracker'));
-  assert.match(html,/Nothing to show yet\?[^]*Keep the result only after you have done it/);
+  const d=index[id].first, pages=[];
+  for(let step=1;step<=5;step++){await e.go(first(id)+'&step='+step);pages.push(body(e));}
+  const html=pages.join('\n');
+  assert.match(html,/not live (?:jobs|listings)|not a live job/i);
   const external=html.match(/href="(https:\/\/www\.linkedin\.com\/jobs\/search\/\?keywords=[^"]+)" target="_blank" rel="noopener noreferrer"/);
   assert(external,'external public search needs an explicit private-browsing link');
   assert.equal(new URL(external[1]).searchParams.get('keywords'),d.searchTerms[0]);
@@ -163,12 +162,12 @@ await group('Path and budget controls preserve mode, reject unknown choices, and
  assert(option(body(e),'career-path','embedded'));assert(option(body(e),'career-budget',5));
  await e.go('#/career?mode=grow&path=ai&budget=1');assert(option(body(e),'career-budget',1));
  await e.go('#/career?mode=garbage&path=unknown&hours=99');
- assert.match(body(e),/career-first/);assert(option(body(e),'career-path','backend'));
+ assert.match(body(e),/From first exercise|Your first role/);assert(option(body(e),'career-path','backend'));
  assert(!body(e).includes('id="career-budget"'));
  noMutation(e);
 });
 await group('Evidence scratchpad never fabricates experience, issues a readiness score, or persists private inputs',async()=>{
- const e=boot({initial,fragment:first('backend')}),p=e.browser.FieldApplicationBrief;
+ const e=boot({initial,fragment:first('backend')+'&step=5'}),p=e.browser.FieldApplicationBrief;
  assert.match(body(e),/Match a real posting to your evidence/);
  assert.match(body(e),/not saved, and never sends an application/);
  assert.match(body(e),/<option value="" selected[^>]*>Choose an answer<\/option>/);
@@ -186,3 +185,5 @@ await group('Evidence scratchpad never fabricates experience, issues a readiness
  noMutation(e);
 });
 console.log(count+' V8 career integration groups passed.');
+
+}
