@@ -1,8 +1,17 @@
-# Fieldwork · Engineering Field Manual (v7)
+# Fieldwork · Engineering Field Manual (v8)
 
-> **Public source snapshot v7.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> **Public source snapshot v8.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
 > Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
 
+A private engineering career workspace for two different moments: applying for a first internship or junior role now, and developing greater technical ownership while working. All seven paths retain their distinct lessons, projects, practice, interview notes and application tracker.
+
+## Start here: career plan
+
+From Home, choose **Get your first role** or **Grow while working**. The first stage starts with one real opportunity, not a course-completion requirement. Find an internship or junior opening on an employer’s careers page or job board, check the actual responsibilities and eligibility, match a requirement to work you really did, and prepare your application on the employer’s site. The app does not find vacancies, score suitability, send applications, or promise employment. Project studio and interview practice can be used in parallel.
+
+Already working? Set a path and **1, 3 or 5 hours this week** to get a time-bounded learning plan. Use a personal or synthetic project unless explicitly authorized; do not publicly share employer material. Study hours are not a promotion ladder. Read [the V8 release notes](V8-QA.md) for evaluation gates and limitations.
+
+## Earlier learner experience, retained
 A private, practice-first engineering learning platform. V7 adds a beginner-first Home with an unsaved receipt puzzle and a separate personalized return view. It preserves V6’s 21 original engineering decision cases, seven controllable worked examples, transparent retrieval scheduling and a single Today recommendation, preserving V5’s session desk, curriculum, search, planning, learner notebooks and project evidence. Existing account data and backups remain readable, with no database or identity migration. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
 
 ## Start here on V7

@@ -26,12 +26,18 @@ function caseBody(choice){
 }
 const plain={backend:"Build the code behind everyday apps, like saving an order.",fde:"Connect a customer’s existing tools so they work together reliably.",ai:"Test when an AI model gives a useful answer and what to do when it doesn’t.",data:"Turn messy records into numbers people can trust.",platform:"Keep apps running and help teams recover when something breaks.",security:"Decide who can see or change data, then check those rules work.",embedded:"Write software that lets sensors, devices and robots respond to the world."};
 function route(ctx,track){return typeof ctx.path==="function"?ctx.path(track,"overview"):"#/path/"+encodeURIComponent(track.id)+"/overview";}
+function careerLinks(ctx,pathId){
+ const known=Array.isArray(ctx.tracks)&&ctx.tracks.some(t=>t.id===pathId);
+ const tail=known?"&path="+encodeURIComponent(pathId):"";
+ return '<nav class="career-entry-nav actions" aria-label="Career stage">'+link("#/career?mode=first"+tail,"First tech job plan","button secondary")+link("#/career?mode=grow"+tail,"Grow while working","button ghost")+'</nav>';
+}
 function home(ctx){
  const tracks=Array.isArray(ctx.tracks)?ctx.tracks:[];
  const count=tracks.length||7, predicate=current(ctx);
  return '<div class="field-welcome"><div class="welcome-spread"><section class="welcome-hero" aria-labelledby="welcome-title">'+
- '<p class="eyebrow">FIELDWORK / FIRST LOOK</p><h1 id="welcome-title">Try engineering.<em>Find your path.</em></h1>'+
- '<p class="welcome-lede">Explore '+text(count)+' tech careers, learn step by step, and build projects you can show.</p>'+
+ '<p class="eyebrow">FIELDWORK / CAREER START</p><h1 id="welcome-title">Start a tech career.<em>Keep growing.</em></h1>'+
+ '<p class="welcome-lede">Preparing for your first tech job, or building skills while you work? Choose a plan across '+text(count)+' engineering paths.</p>'+
+ '<div class="welcome-stage-actions actions">'+link("#/career?mode=first","Plan my first tech job","button primary")+link("#/career?mode=grow","Grow while working","button secondary")+'</div>'+
  '<p class="welcome-reassurance">Start with a shop puzzle. No code or setup needed.</p>'+
  '<div class="welcome-intro-actions"><button type="button" class="welcome-start-button" data-welcome-jump>Try the shop puzzle <span aria-hidden="true">↓</span></button>'+link("#/atlas","Explore all paths","welcome-atlas-link")+'</div></section>'+
  '<section id="welcome-case" class="welcome-case" aria-labelledby="welcome-case-title">'+caseBody(predicate)+'</section></div>'+
@@ -58,5 +64,5 @@ function onClick(e,ctx){
  area.querySelector(choice?"#welcome-answer":"[data-welcome-choice=one]")?.focus({preventScroll:false});
  return true;
 }
-root.FieldWelcome={home,onClick};
+root.FieldWelcome={home,onClick,careerLinks};
 })(typeof window==="object"?window:globalThis);

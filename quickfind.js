@@ -1,8 +1,11 @@
 /* Cross-workspace search. Only indexed public curriculum is read; queries stay in the dialog. */
 (function(host){
 "use strict";
+const firstRole="#/career?mode=first&path=backend", growth="#/career?mode=grow&path=ai&hours=3";
 const pages=[
  ["Beginner introduction","#/start","Try a no-code order puzzle before choosing an engineering path","start home welcome shop first sample beginner puzzle"],
+ ["Get your first role",firstRole,"Career guide · Make a shortlist, find proof, and rehearse for a call","career guide first entry role internship junior job search apply application graduate resume"],
+ ["Grow while working",growth,"Career guide · Improve one skill with a three-hour example plan","career guide growth grow in your role working upskill development scope competency skill work problem"],
  ["Decision practice","#/practice","Predict, check the worked trace, and revisit due cases","quiz practise recall review drills scenarios decision cases today spaced retrieval wrong hint"],
  ["Study plan","#/plan","Planner · Choose milestones and a study cadence","weekly sprint schedule roadmap learning goals"],
  ["Session desk","#/session","Run today’s focused practice session","today timer start session workbench practice timebox"],
@@ -79,7 +82,7 @@ function rank(index,value){
   return {e,score:1+phrase+stageContext+hits.reduce((a,b)=>a+b,0)};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.e.title.localeCompare(b.e.title)||a.e.href.localeCompare(b.e.href)).map(x=>x.e);
 }
-const initial=["#/session","#/plan","#/atlas","#/resources"];
+const initial=["#/session",firstRole,growth,"#/plan","#/atlas"];
 let controller=null;
 function mount({tracks,navigate}={}){
  if(controller)return controller;
@@ -96,10 +99,10 @@ function mount({tracks,navigate}={}){
   return el;
  }
  const title=node("h2",{id:"field-find-title",text:"Quick find"});
- const hint=node("p",{id:"field-find-hint",class:"field-find-hint",text:"Search lessons, paths, labs, and workspace tools."});
+ const hint=node("p",{id:"field-find-hint",class:"field-find-hint",text:"Search lessons, paths, labs, and career or workspace tools."});
  const dismiss=node("button",{type:"button",class:"field-find-dismiss","data-find-dismiss":"","aria-label":"Close quick find",text:"Close"});
  const label=node("label",{for:"field-find-input",text:"Search Fieldwork"});
- const input=node("input",{type:"search",id:"field-find-input",name:"find",placeholder:"Try SQL, error budget, or study plan",autocomplete:"off",spellcheck:"false",maxlength:"160"});
+ const input=node("input",{type:"search",id:"field-find-input",name:"find",placeholder:"Try SQL, first role, or study plan",autocomplete:"off",spellcheck:"false",maxlength:"160"});
  const clear=node("button",{type:"button",class:"field-find-clear","data-find-reset":"",text:"Clear"});
  const status=node("p",{id:"field-find-count",class:"field-find-count",role:"status","aria-live":"polite","aria-atomic":"true"});
  const empty=node("p",{class:"field-find-empty",text:"Try a skill, path name, or shorter term."});

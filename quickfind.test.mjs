@@ -17,14 +17,14 @@ test("indexes each public path, lesson deep link, rehearsal brief, practice lab,
  assert.equal(count("Path"),7);
  assert.equal(count("Practice lab"),7);
  assert.equal(count("Review brief"),7);
- assert.equal(count("Workspace"),10);assert.equal(count("Decision case"),21);
+ assert.equal(count("Workspace"),12);assert.equal(count("Decision case"),21);
  assert.equal(new Set(list.map(x=>x.href)).size,list.length);
  for(const t of w.TRACKS){
   const base="#/path/"+t.id;
   assert.equal(list.find(e=>e.href===base+"/review").title,w.FieldChallenges.paths[t.id].name);
   assert.equal(list.filter(e=>e.href.startsWith(base+"/learn?checkpoint=")).length,6);
  }
- for(const href of ["#/session","#/plan","#/settings","#/portfolio","#/guide","#/resources"])assert.ok(list.some(x=>x.href===href),href);
+ for(const href of ["#/session","#/plan","#/settings","#/portfolio","#/guide","#/resources","#/career?mode=first&path=backend","#/career?mode=grow&path=ai&hours=3"])assert.ok(list.some(x=>x.href===href),href);
  assert.ok(list.every(x=>x.href.startsWith("#/")));
 });
 test("ranks a specific lesson over a broad track, scopes stages, and handles zero results without wildcarding",()=>{
@@ -33,6 +33,9 @@ test("ranks a specific lesson over a broad track, scopes stages, and handles zer
  assert.equal(query("  MAP A BROWSER REQUEST ")[0].href,"#/path/backend/learn?checkpoint=0-0");
  assert.equal(query("Product & Backend Engineering")[0].href,"#/path/backend/overview");
  assert.equal(query("session")[0].href,"#/session");
+ assert.equal(query("first role")[0].href,"#/career?mode=first&path=backend");
+ assert.equal(query("grow while working")[0].href,"#/career?mode=grow&path=ai&hours=3");
+ assert.equal(query("growth")[0].href,"#/career?mode=grow&path=ai&hours=3");
  assert.equal(query("reviews a unicorn 123456789")[0],undefined);
  assert.equal(query("<>!?").length,0);
  assert.equal(query("").length,0);

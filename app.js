@@ -61,19 +61,45 @@ function portfolio(){const arts=tracks.reduce((n,t)=>n+rows(t).length,0),roles=t
 function exportPortfolio(){const lines=["# Fieldwork | Engineering portfolio","", "Local portfolio snapshot. Only your project selections and evidence are included.",""];for(const t of tracks){const b=book(t.id),rs=rows(t),s=selection(t,b);if(!rs.length&&!s)continue;lines.push("## "+t.name,"");if(s)lines.push("Project: "+s,"");rs.forEach(r=>lines.push("- "+r.title+": "+r.note+(r.url?" ("+r.url+")":""),""));}if(lines.length===4)lines.push("No evidence saved yet.");const u=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="fieldwork-portfolio.md";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);notice("Portfolio exported.");}
 function syncHooks(){return {getState:()=>state,applyState:(value)=>{state=window.FieldState?window.FieldState.validate(value):value;lastGood=JSON.stringify(state);ops?.clear();render(false);}};}
 function ctx(){return {tracks,state,book,done,tot,path,card,esc,ext,action,idx,notice,section,render,persist,updated,currentCheckpoint,activePage,syncHooks,pict,replaceState:(v)=>{const checked=window.FieldState.validate(v);state=checked;if(!persist())throw Error(pendingNotice||"Could not save the backup.");render(false);}};}
+let careerSelectRestore=null;
+function careerContext(c,query,originId){
+ const q=query||new URLSearchParams(location.hash.split("?")[1]||"");
+ return {...c,mode:q.get("mode")==="grow"?"grow":"first",pathId:byId(q.get("path"))?.id||null,
+   budget:[q.get("hours"),q.get("budget")].find(v=>["1","3","5"].includes(v))||null,navigate:hash=>{
+   if(["career-path","career-budget"].includes(originId))careerSelectRestore={id:originId,hash};
+   if(location.hash!==hash)location.hash=hash;else render(true);}};
+}
 let teardown=null;
-const validPages=["","atlas","dashboard","explore","compare","resources","portfolio","settings","plan","guide","session","practice","start"];
+const validPages=["","atlas","dashboard","explore","compare","resources","portfolio","settings","plan","guide","session","practice","start","career"];
 function render(scroll=false){let parts=location.hash.replace(/^#\/?/,"").split("?"),[page,id,tab]=parts[0].split("/");const oldPage=activePage;activePage=page||"";if(oldPage==="settings"&&page!=="settings")ops?.clear();if(page==="main"){location.hash="#/";return;}
  currentCheckpoint=typeof URLSearchParams==="function"?new URLSearchParams(parts[1]||"").get("checkpoint")||"":"";const t=byId(id);here=page==="path"&&t?t:null;const bad=here?!validTabs.includes(tab||"overview"):!validPages.includes(page||"");
  const c=ctx();let view;
+ const query=typeof URLSearchParams==="function"?new URLSearchParams(parts[1]||""):null;
  if(bad)view=wrap("atlas",section("NAVIGATION","Page not found","That path or page may have moved.")+action("#/atlas","Open the path atlas"));
  else if(here){state.last=here.id;view=workspace(here,tab||"overview");}
  else if(["plan","guide","session","practice"].includes(page))view=wrap(page,'<div id="startup-host"></div>');
  else if(page==="start"&&window.FieldWelcome)view=wrap("atlas",window.FieldWelcome.home(c));
+ else if(page==="career"){
+   const body=window.FieldCareer?.view?.(careerContext(c,query));
+   view=wrap("career",typeof body==="string"?body:section("CAREER / YOUR NEXT STEP","Career plan","Choose a path and find a realistic next action.")+action("#/atlas","Explore all paths","secondary"));
+ }
  else if(page==="portfolio")view=portfolio();
  else if(page==="resources"&&learner)view=wrap("resources",learner.library(c));
  else if(page==="settings"&&ops)view=wrap("settings",ops.view(c));
- else if(atlasV2){const k=page==="dashboard"?"dashboard":"atlas";view=wrap(k,page==="dashboard"?atlasV2.dashboard(c):["explore","compare","atlas"].includes(page)?atlasV2.discover(c,page==="explore"?"onboarding":page==="atlas"?"browse":"compare"):atlasV2.home(c));}
+ else if(atlasV2){
+   const k=page==="dashboard"?"dashboard":"atlas";
+   if(page==="dashboard"){
+     const homeState=window.FieldHomeState?.resolve?.(tracks,state),nav=window.FieldWelcome?.careerLinks?.(c,homeState?.pathId)||"";
+     let body=atlasV2.dashboard(c);
+     body=body.replace(/^(<div class="section-head">[\s\S]*?<\/h1>[\s\S]*?<\/div><\/div>)/,(_,intro)=>intro+nav);
+     view=wrap(k,body);
+   }else if(["explore","compare","atlas"].includes(page)){
+     view=wrap(k,atlasV2.discover(c,page==="explore"?"onboarding":page==="atlas"?"browse":"compare"));
+   }else{
+     const body=atlasV2.home(c),homeState=window.FieldHomeState?.resolve?.(tracks,state);
+     view=wrap(k,body+(homeState?.returning&&body.includes('class="return-home"')?(window.FieldWelcome?.careerLinks?.(c,homeState.pathId)||""):""));
+   }
+ }
  else view=page==="explore"?explore():atlas();
  if(typeof teardown==="function")teardown();teardown=null;
  root.innerHTML=view;const host=["plan","guide","session","practice"].includes(page)?$("#startup-host"):null,navigate=hash=>{location.hash=hash;};
@@ -81,8 +107,18 @@ function render(scroll=false){let parts=location.hash.replace(/^#\/?/,"").split(
  if(host&&page==="practice"&&window.FieldPractice){const params=new URLSearchParams(parts[1]||""),p=byId(params.get("path"));teardown=window.FieldPractice.mount(host,{tracks,state,pathId:p?.id||null,checkpoint:currentCheckpoint,savePractice:(id,practice)=>{if(!byId(id))return false;book(id).practice=practice;state.last=id;return persist();},navigate});}
  if(host&&page==="session"&&window.FieldSessions){const requested=new URLSearchParams(parts[1]||"").get("path");teardown=window.FieldSessions.mount(host,{tracks,state,pathId:byId(requested)?.id||null,navigate,saveSession:(id,sessions)=>{if(!byId(id))return false;book(id).sessions=sessions;return persist();}});}
  if(host&&page==="guide"&&window.FieldPilot)teardown=window.FieldPilot.mount(host,{navigate});
-if(root.dataset){root.dataset.page=here?"path":page||"home";root.dataset.section=here?tab||"overview":"";}window.FieldNav?.afterRender?.();window.FieldMotion?.afterRender?.(root);document.title=(bad?"Page not found":here?here.short:({"":"Engineering studio",atlas:"Discover paths",dashboard:"My workspace",explore:"Find a path",compare:"Compare paths",portfolio:"My portfolio",resources:"Reading room",settings:"Data & sync",plan:"Study plan",guide:"Learner guide",session:"Session desk",practice:"Decision practice",start:"Beginner introduction"})[page||""]||"Engineering studio")+" · Fieldwork";
- if(scroll){window.scrollTo(0,0);const target=here&&tab==="learn"&&/^[0-2]-[01]$/.test(currentCheckpoint)?$("#lesson-"+currentCheckpoint+" summary"):null;if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"center"});}else $("#main")?.focus({preventScroll:true});}
+if(root.dataset){root.dataset.page=here?"path":page||"home";root.dataset.section=here?tab||"overview":"";}window.FieldNav?.afterRender?.();window.FieldMotion?.afterRender?.(root);document.title=(bad?"Page not found":here?here.short:({"":"Engineering studio",atlas:"Discover paths",dashboard:"My workspace",explore:"Find a path",compare:"Compare paths",portfolio:"My portfolio",resources:"Reading room",settings:"Data & sync",plan:"Study plan",guide:"Learner guide",session:"Session desk",practice:"Decision practice",start:"Beginner introduction",career:query?.get("mode")==="grow"?"Grow while working":"First tech job plan"})[page||""]||"Engineering studio")+" · Fieldwork";
+ if(scroll){const restore=careerSelectRestore;careerSelectRestore=null;
+ const sameControl=page==="career"&&oldPage==="career"&&restore?.hash===location.hash?$("#"+restore.id):null;
+ if(sameControl){sameControl.focus({preventScroll:true});atlasV2?.afterRender?.(c);return;}
+ window.scrollTo(0,0);
+ const focusKey=here&&tab==="career"?query?.get("focus"):null;
+ const target=here&&tab==="learn"&&/^[0-2]-[01]$/.test(currentCheckpoint)?$("#lesson-"+currentCheckpoint+" summary"):
+   focusKey==="applications"?$("#company"):focusKey==="interview"?$("#int-0"):null;if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"center"});}else if(page==="career"){
+   const heading=$("#main h1");
+   if(heading&&typeof heading.setAttribute==="function"){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+   else $("#main")?.focus({preventScroll:true});
+ }else $("#main")?.focus({preventScroll:true});}
  atlasV2?.afterRender?.(c);}
 function updated(msg,focusSelector){const y=window.scrollY;if(!persist()){msg=pendingNotice||"Could not save your work.";pendingNotice=null;}else if(!persistent){msg+=" Browser storage unavailable. Export a backup before leaving.";}else if(sync&&["offline","loading","error","signed-out","conflict"].includes(sync.status().mode)){msg+=" "+sync.status().message;}
  render(false);if(focusSelector){const el=$(focusSelector);if(el?.closest){let d=el.closest("details");while(d){d.open=true;d=d.parentElement?.closest("details");}}el?.focus({preventScroll:true});}window.scrollTo(0,y);notice(msg);}
@@ -93,7 +129,7 @@ if(d.project!==undefined){b.project=d.project;updated("Project selected.",'[data
 if(d.reopen!==undefined){b.checks[d.reopen]=false;updated("Checkpoint reopened; your proof has been kept.",'#pr-'+d.reopen);}
 if(d.remove){const key=d.remove==="application"?"applications":"evidence";b[key]=b[key].filter(a=>a.id!==d.id);updated("Item removed.");}});
 root.addEventListener("input",e=>{window.FieldRehearsal?.dirty(e);const c=ctx();learner?.onFilter(e,c)||atlasV2?.onChange(e,c);});
-root.addEventListener("change",e=>{const el=e.target,c=ctx();if(ops?.onChange(e,c)||learner?.onFilter(e,c)||atlasV2?.onChange(e,c)||(here&&labs?.onChange(e,here,c)))return;if(!here)return;const b=book(here.id);if(el.id==="switch-section"&&validTabs.includes(el.value))location.hash=path(here,el.value);if(el.id==="switch-path"&&byId(el.value)){const tab=location.hash.split("/")[3]?.split("?")[0];location.hash=path(byId(el.value),validTabs.includes(tab)?tab:"overview");}if(el.dataset.fit!==undefined){b.fits[el.dataset.fit]=el.checked;persist();notice("Role fit saved.");}if(el.dataset.stage){let a=b.applications.find(x=>x.id===el.dataset.stage);if(a&&statuses.includes(el.value)){a.status=el.value;persist();notice("Role stage updated.");}}});
+root.addEventListener("change",e=>{const el=e.target,c=ctx();if((activePage==="career"&&window.FieldCareer?.onChange?.(e,careerContext(c,null,el.id)))||ops?.onChange(e,c)||learner?.onFilter(e,c)||atlasV2?.onChange(e,c)||(here&&labs?.onChange(e,here,c)))return;if(!here)return;const b=book(here.id);if(el.id==="switch-section"&&validTabs.includes(el.value))location.hash=path(here,el.value);if(el.id==="switch-path"&&byId(el.value)){const tab=location.hash.split("/")[3]?.split("?")[0];location.hash=path(byId(el.value),validTabs.includes(tab)?tab:"overview");}if(el.dataset.fit!==undefined){b.fits[el.dataset.fit]=el.checked;persist();notice("Role fit saved.");}if(el.dataset.stage){let a=b.applications.find(x=>x.id===el.dataset.stage);if(a&&statuses.includes(el.value)){a.status=el.value;persist();notice("Role stage updated.");}}});
 root.addEventListener("submit",e=>{const f=e.target;if(here&&window.FieldRehearsal?.draft(e,here,ctx()))return;if(here&&labs?.onSubmit(e,here,ctx()))return;if(!f.dataset.form||!here)return;e.preventDefault();const b=book(here.id),a=Object.fromEntries(new FormData(f));for(const k in a)a[k]=String(a[k]).trim();for(const el of f.querySelectorAll("[required]"))if(!a[el.name]){el.setCustomValidity("Enter a value, not just spaces.");el.reportValidity();el.addEventListener("input",()=>el.setCustomValidity(""),{once:true});return;}if(a.url&&!safeURL(a.url)){const el=f.elements.url;el.setCustomValidity("Use an http or https web address.");el.reportValidity();el.addEventListener("input",()=>el.setCustomValidity(""),{once:true});return;}
 switch(f.dataset.form){case "note":b.notes[f.dataset.id]=a.note;updated("Personal lesson notes saved.","#note-"+f.dataset.id);break;case "proof":b.proofs[f.dataset.id]=a.proof;b.checks[f.dataset.id]=true;updated("Checkpoint proof saved.",'#pr-'+f.dataset.id);break;case "interview":b.interviews[f.dataset.id]=a.answer;updated("Interview answer saved.",'#int-'+f.dataset.id);break;case "custom":b.custom=a.custom;b.project="custom";updated("Independent project selected.","#custom-project");break;case "evidence":b.evidence.push({id:uid(),title:a.title,note:a.note,url:a.url});updated("Portfolio evidence saved.","#ev-title");break;case "application":b.applications.push({id:uid(),company:a.company,role:a.role,url:a.url,status:statuses.includes(a.status)?a.status:statuses[0]});updated("Role added. No application was sent.","#company");break;}});
 window.addEventListener("hashchange",()=>render(true));

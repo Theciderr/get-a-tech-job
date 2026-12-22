@@ -9,9 +9,9 @@ OFF = ROOT / "offline"
 OFF.mkdir(exist_ok=True)
 (OUT/"server").mkdir(parents=True,exist_ok=True)
 (OUT/".openai").mkdir(parents=True,exist_ok=True)
-scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","visuals.js","navigation.js","interactions.js","challenges.js","rehearsal.js","planner.js","pilot.js","sessions.js","quickfind.js","rhythm.js","practice-bank.js","counterfactual.js","practice.js","today.js","home-state.js","home-return.js","welcome.js","starter-context.js","app.js")
+scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","visuals.js","navigation.js","interactions.js","challenges.js","rehearsal.js","planner.js","pilot.js","sessions.js","quickfind.js","rhythm.js","practice-bank.js","counterfactual.js","practice.js","today.js","home-state.js","home-return.js","welcome.js","starter-context.js","career-data.js","application-brief.js","career.js","app.js")
 html=(ROOT/"index.html").read_text(encoding="utf-8")
-for name in ("styles.css","design-system.css","editorial.css","interactions.css","navigation.css","startup.css","planner.css","pilot.css","sessions.css","quickfind.css","practice.css","counterfactual.css","today.css","home-return.css","welcome.css","starter-context.css"):
+for name in ("styles.css","design-system.css","editorial.css","interactions.css","navigation.css","startup.css","planner.css","pilot.css","sessions.css","quickfind.css","practice.css","counterfactual.css","today.css","home-return.css","welcome.css","starter-context.css","career.css","application-brief.css"):
     tag='<link rel="stylesheet" href="'+name+'">'
     assert tag in html, "Missing style: "+name
     html=html.replace(tag,"<style>\n"+(ROOT/name).read_text(encoding="utf-8")+"\n</style>")

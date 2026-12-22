@@ -1,5 +1,9 @@
 # Release decision: private learner pilot, not public launch
 
+## V8 release delta
+
+Private-pilot candidate. Job-first and while-working plans serve all seven paths without storing a learner’s inferred career stage. The scratchpad uses no AI inference, network or personal account write. Frameworks and title examples are reference material, not verified regional opportunities or an assessment of eligibility. Validate usefulness with consenting learners before claiming improvements in interviews, employment or promotion. Auth/sync/privacy and hydration limits from V7 remain unchanged.
+
 ## V7 release delta
 
 Beginner Home: one unsaved shop-order sample before selecting a career, with optional guided continuation and no progress writes from the demonstration. A private Site may require its authorized owner to sign in before entering; the standalone app and review board don't. Returning Home reads existing workspace state and does not add new database columns, snapshot fields, tracking, or preferences. The learning path, evidence rules, account isolation and V6 review schedule are unchanged. Passing functional and browser checks is not a measured increase in learner activation. See `V7-QA.md` for viewport evidence and `BETA-PILOT.md` for the consent-based next test.

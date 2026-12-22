@@ -1,0 +1,7 @@
+.career-brief{margin:1rem 0;border:1px solid #c9c4b9;border-radius:12px;background:#fbf9f2;color:#272139;text-align:left}
+.career-brief summary{cursor:pointer;padding:12px 16px;min-height:44px;font-weight:650}
+.career-brief-body{padding:0 16px 16px}.career-brief-body p{max-width:65ch;color:#524b5a}
+.career-brief form{display:grid;align-items:start;gap:12px}.career-brief label{display:grid;gap:.33rem;font-weight:600}
+.career-brief textarea,.career-brief select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font:inherit;color:#272139;background:#fffefa;border:1px solid #8d8690;border-radius:6px;padding:8px}
+.career-brief textarea{resize:vertical}.career-brief .button{justify-self:start}.career-brief-result{white-space:pre-wrap;overflow-wrap:anywhere;color:#272139;line-height:1.5}.career-brief-result:not(:empty){border-left:3px solid #655481;padding:.6rem .9rem}
+.career-brief :focus-visible{outline:3px solid #6549a0;outline-offset:2px}
