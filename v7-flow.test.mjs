@@ -105,7 +105,9 @@ await group('Actual Home keeps fresh and eagerly initialized all-empty path reco
   assert.match(e.html(),/Not sure where to start/);
   assert.match(e.html(),/href="#\/explore"/);
   assert.match(e.html(),/href="#\/atlas"/);
-  for(const id of PATHS)assert(e.html().includes('#/path/'+id+'/overview'),id+' available');
+  assert.match(e.html(),/href="#\/atlas" class="button primary">Choose a path/);
+  assert.equal((e.html().match(/class="welcome-directory"/g)||[]).length,0,'The catalogue has a single home, not a duplicated directory');
+  await e.go('#/atlas');for(const id of PATHS)assert(e.html().includes('data-path-id="'+id+'"'),id+' available in the one-click directory');
   noWrites(e);
  }
 });

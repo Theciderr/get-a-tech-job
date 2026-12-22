@@ -35,7 +35,7 @@ for(const id of paths){
    assert.match(h,/data-basics-run/);
    assert.match(h,/data-basics-output role="status"/);
    const deep='#/path/'+id+'/learn?checkpoint='+d.next.checkpoint;
-   assert(decode(h).includes(deep));
+   const first='#/curriculum?path='+id+'&view=learn&gate='+id+'-g1';assert(decode(h).includes(first),'foundations should hand off to the ordered role curriculum');await e.go(first);assert(e.find('#startup-host').innerHTML.includes('curriculum-focus'));
    await e.go(deep);assert(pane(e).includes('id="lesson-'+d.next.checkpoint+'" open'));
   }
   if(step===3)assert(h.includes('#/path/'+id+'/projects'));

@@ -1,0 +1,146 @@
+{
+  "schema": "fieldwork-curriculum-contract/1",
+  "release": "10.0",
+  "verifiedOn": "2026-12-22",
+  "scope": "Technical engineering curriculum only; private pilot",
+  "authority": {
+    "primary": "CURRICULUM-RULES.md and the ordered role gates in this published contract.",
+    "note": "The original planning material is not distributed. Public research sources are linked individually."
+  },
+  "tracks": {
+    "backend": {
+      "depth": "pilot",
+      "gates": [
+        "Request and UI",
+        "Persistence",
+        "Review and release",
+        "Operate and improve"
+      ]
+    },
+    "fde": {
+      "depth": "pilot",
+      "gates": [
+        "Discovery",
+        "Integration",
+        "Failure and rollout",
+        "Adoption and handover",
+        "Enterprise depth"
+      ]
+    },
+    "ai": {
+      "depth": "pilot",
+      "gates": [
+        "Backend and baseline",
+        "Model feature",
+        "Evaluation",
+        "Production and retrieval",
+        "Classical ML and MLOps"
+      ]
+    },
+    "data": {
+      "depth": "starter",
+      "gates": [
+        "Query",
+        "Ingest",
+        "Transform and test",
+        "Operate",
+        "Scale when relevant"
+      ]
+    },
+    "platform": {
+      "depth": "starter",
+      "gates": [
+        "Local operation",
+        "Reproducible releases",
+        "Observe the system",
+        "Recover and measure",
+        "Scale selectively"
+      ]
+    },
+    "security": {
+      "depth": "starter",
+      "gates": [
+        "Boundaries and identity",
+        "Defensive design",
+        "Review and remediate",
+        "Operational security",
+        "Specialize"
+      ]
+    },
+    "embedded": {
+      "depth": "starter",
+      "gates": [
+        "C/C++ foundations",
+        "Signals and state",
+        "I/O and debugging",
+        "Reliability",
+        "Choose firmware or robotics depth"
+      ]
+    }
+  },
+  "roleFields": [
+    "names/aliases",
+    "fit task and observable signal",
+    "work cadence: day/week/month",
+    "outputs, entry point and prerequisites",
+    "trade-offs",
+    "industry verticals",
+    "dated hiring example with honest status"
+  ],
+  "lessonFields": [
+    "observable outcome",
+    "prior gates and prerequisite skills",
+    "key theory",
+    "real example",
+    "guided practice",
+    "independent evidence and criterion",
+    "source classification",
+    "content revision and review status"
+  ],
+  "projectFields": [
+    "scenario and ownership",
+    "choice of topic",
+    "permitted inputs and constraints",
+    "deliverables",
+    "success and edge cases",
+    "reproducible evidence and handoff",
+    "criterion-specific rubric"
+  ],
+  "caseFields": [
+    "source/date checked/date published when available",
+    "actor and problem",
+    "approach and attributed reported result",
+    "limitations",
+    "new learner exercise"
+  ],
+  "practiceFields": [
+    "prompt and skill",
+    "level and estimated time",
+    "synthetic fixture",
+    "non-answer hint",
+    "post-attempt solution/rubric",
+    "common error",
+    "reuse rights"
+  ],
+  "workflow": {
+    "evidence": [
+      "guided",
+      "independent",
+      "field"
+    ],
+    "currentRelease": "private AI-reviewed candidate; human review pending",
+    "reviewTypes": [
+      "separate teaching and subject/content AI reviews",
+      "primary source/date checks",
+      "automated checks and synthetic-browser QA"
+    ],
+    "metricsNotClaimed": [
+      "6–10 human pilot learners",
+      "80% unassisted first task within two minutes",
+      "14-day first rubric-backed artifact",
+      "WCAG 2.2 AA conformance",
+      "live multi-person collaboration or hosting scale",
+      "employment and promotion outcomes"
+    ]
+  }
+}

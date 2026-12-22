@@ -102,7 +102,7 @@ for(const n of [limit,limit+1]){
 const metrics=Object.fromEntries(Object.entries({offline,hosted,worker,review}).map(([name,bytes])=>[name,{bytes:bytes.length,gzipEstimateBytes:gzipSync(bytes,{level:9}).length}]));
 if(process.argv.includes('--markdown')){
   const labels={offline:'Standalone HTML',hosted:'HTML response from Worker',worker:'Worker module on disk',review:'Designer review HTML'};
-  console.log('# V9 release measurements');
+  console.log('# V10 release measurements');
   console.log('\nMeasured directly against the generated release artifacts with Node. The gzip figures estimate size using local gzip level 9, not live gateway bytes or timings.\n');
   console.log('| Artifact | Raw bytes | Local gzip estimate (bytes) |\n| --- | ---: | ---: |');
   for(const [key,value] of Object.entries(metrics))console.log('| '+labels[key]+' | '+value.bytes.toLocaleString('en-US')+' | '+value.gzipEstimateBytes.toLocaleString('en-US')+' |');

@@ -1,0 +1,5 @@
+.curr-gate-notes{padding:4px 14px 11px;margin:1rem 0;border:1px solid #c9bbc8;border-inline-start:3px solid #927695;border-radius:7px;background:#f6f0f1;color:#332639}
+.curr-gate-notes summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650}
+.curr-gate-notes form,.curr-gate-notes label{display:grid;gap:6px}.curr-gate-notes form{gap:12px}.curr-gate-notes form button,.curr-note-record button{justify-self:start;min-height:44px}
+.curr-gate-notes textarea,.curr-gate-notes select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #9c8b9b;background:#fffaf3;color:#332639;padding:8px;font:inherit;border-radius:5px;resize:vertical}
+.curr-note-record{border-top:1px solid #cec0ca;padding:.65rem 0;overflow-wrap:anywhere}.curr-note-record small{color:#5f5062}.curr-note-record p{white-space:pre-wrap}.curr-gate-notes :focus-visible{outline:3px solid #70437d;outline-offset:2px}

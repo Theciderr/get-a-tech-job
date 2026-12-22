@@ -59,3 +59,35 @@
  .folio-storage{justify-self:start}
 }
 
+
+/* One responsive task rail; Tools and Find stay outside the four destinations. */
+.folio-task-header .folio-header-inner{display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr) auto;grid-template-rows:auto;gap:8px 22px}
+.folio-task-header .folio-primary{grid-area:auto;justify-content:center;gap:3px;padding:0;border:0}
+.folio-task-header .folio-utilities{display:flex;grid-area:auto;padding:0;border:0;gap:5px}
+.folio-task-header .folio-menu-toggle,.folio-task-header .folio-find{
+ display:inline-flex;align-items:center;gap:5px;min-height:44px;min-width:44px;
+ padding:6px 8px;border:1px solid #c7b9ba;border-radius:5px;background:transparent;color:var(--folio-ink);font-size:.82rem;font-weight:730;
+}
+.folio-task-header .folio-menu-toggle:hover,.folio-task-header .folio-find:hover{background:#eee3f0}
+.folio-task-header .folio-menu-toggle[aria-expanded=true],.folio-task-header .folio-menu-toggle[data-active]{background:#e9edb4;border-color:#aeb66b}
+.folio-task-header .folio-primary a{min-height:44px;align-items:center;text-align:center;justify-content:center;line-height:1.15;font-size:.89rem}
+.folio-task-header .folio-menu-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.folio-task-header .folio-menu-entry{grid-template-columns:minmax(0,1fr) 14px}
+@media(max-width:900px){
+ .folio-task-header .folio-header-inner{grid-template-columns:minmax(130px,auto) minmax(0,1fr) auto;gap:6px}
+ .folio-task-header .folio-primary a{padding-inline:6px;font-size:.82rem}
+}
+@media(max-width:760px){
+ .folio-task-header .folio-header-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(49px,auto) auto;gap:0 4px}
+ .folio-task-header .folio-wordmark{grid-column:1;grid-row:1;gap:7px}
+ .folio-task-header .folio-wordmark>span{font-size:1.33rem}
+ .folio-task-header .folio-wordmark small{font-size:.46rem;letter-spacing:.09em}
+ .folio-task-header .folio-wordmark svg{width:29px;height:29px}
+ .folio-task-header .folio-utilities{grid-column:2;grid-row:1;gap:4px}
+ .folio-task-header .folio-primary{grid-column:1/-1;grid-row:2;border-top:1px solid var(--folio-line);display:grid;grid-template-columns:1.05fr .75fr 1.22fr .82fr;gap:3px;padding-block:2px}
+ .folio-task-header .folio-primary a{white-space:normal;min-width:0;padding:3px;line-height:1.11;font-size:.78rem}
+}
+@media(max-width:440px){
+ .folio-task-header .folio-menu-inner{grid-template-columns:minmax(0,1fr);gap:1px}
+ .folio-task-header .folio-find,.folio-task-header .folio-menu-toggle{gap:3px;padding-inline:5px;font-size:.76rem}
+}

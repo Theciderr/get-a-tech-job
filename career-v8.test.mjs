@@ -114,10 +114,12 @@ await group('All seven First Role views render distinct guidance, evidence, titl
   assert(actions.includes('#/path/'+id+'/career?focus=applications'));
   assert(actions.includes('#/path/'+id+'/career?focus=interview'));
   assert(actions.some(s=>s.startsWith('#/path/'+id+'/projects')));
-  const deep=actions.find(s=>s.startsWith('#/path/'+id+'/learn?checkpoint='));
-  assert(deep,'authored checkpoint link for '+id);
-  await e.go(deep);assert.match(body(e),/class="guided-lesson"/);
-  const idPart=deep.split('=')[1];assert(body(e).includes('id="lesson-'+idPart+'" open'));
+  const gateLink=links(html).find(s=>s==='#/curriculum?path='+id+'&view=learn&gate='+id+'-g1');
+  assert(gateLink,'foundations links to the original role guide’s actual first lesson for '+id);
+  await e.go(gateLink);const gateBody=e.find('#startup-host').innerHTML;
+  const deep=links(gateBody).find(s=>s.startsWith('#/path/'+id+'/learn?checkpoint='));
+  assert(deep,'first gate links to its matching practical notebook for '+id);await e.go(deep);assert.match(body(e),/class="guided-lesson"/);
+  const idPart=new URLSearchParams(deep.split('?')[1]).get('checkpoint');assert(body(e).includes('id="lesson-'+idPart+'" open'));
   await e.go('#/path/'+id+'/career');
   assert.match(body(e),/Application tracker/);
   assert.match(body(e),/data-form="interview"/);

@@ -59,7 +59,14 @@ const practiceItem=v=>shape(v,{
 },['attempts','last','due','level','outcome'])&&v.due>v.last&&
   (v.outcome==='recall'?v.level===1||v.level===2:v.level===0);
 const practice=v=>dict(v,3,idx(2),practiceItem);
+const gateID=v=>typeof v==='string'&&/^(backend-g[1-4]|(fde|ai|data|platform|security|embedded)-g[1-5])$/.test(v);
+const validNote=v=>shape(v,{
+ id,gate:gateID,revision:v=>Number.isSafeInteger(v)&&v>0&&v<=9999,
+ criterion:v=>text(v,1200,1)&&v.trim().length>0,kind:yes(['guided','independent','field']),
+ observation:v=>text(v,800,1)&&v.trim().length>0,method:v=>text(v,450,1)&&v.trim().length>0,at:canonicalTime
+},['id','gate','revision','criterion','kind','observation','method','at']);
 const pathState=v=>shape(v,{
+  gateNotes:v=>entryID(v,32,validNote),
   checks:v=>dict(v,6,checkpoint,bool),
   proofs:v=>dict(v,6,checkpoint,x=>text(x,700)),
   fits:v=>dict(v,2,idx(1),bool),
@@ -99,6 +106,7 @@ function validate(v) {
   if(!obj(v)) throw new Error('The progress snapshot should be a JSON object.');
   if(![1,2].includes(v.version)) throw new Error('This backup has an unsupported version.');
   if(!obj(v.paths)||!dict(v.paths,7,yes(pathIDs),pathState)) throw new Error('This backup has invalid paths, lesson fields, activity limits, or links.');
+  for(const [p,b] of Object.entries(v.paths))if(b.gateNotes?.some(n=>!n.gate.startsWith(p+'-g')))throw new Error('A gate observation belongs to a different path.');
   if(has(v,'settings')&&!settings(v.settings)) throw new Error('This backup has invalid study planner settings. Use a known path, goal, session length and days per week.');
   if(!shape(v,{version:yes([1,2]),paths:()=>true,last:yes(pathIDs),prefs,settings},['version','paths','last']))
     throw new Error('This backup contains unknown settings or an invalid last path.');

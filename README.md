@@ -1,15 +1,22 @@
-# Fieldwork · First-role studio (v9)
+# Fieldwork · Role field guides (v10)
 
-> **Public source snapshot v9.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> **Public source snapshot v10.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
 > Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
 
 A private engineering career workspace for two different moments: applying for a first internship or junior role now, and developing greater technical ownership while working. All seven paths retain their distinct lessons, projects, practice, interview notes and application tracker.
 
+## Start with the curriculum
+The four primary tasks are **Explore paths**, **Learn**, **Practice & build**, and **My work**. On a fresh Home, choose a path from the single catalogue; open the role, then start its first lesson. Each gate contains a worked example, a three-step workshop, and a separate practice check. The path-specific lab links back to that gate. Practice & build brings together the browser lab, interview rehearsal and project choices. My work holds your saved work, private portfolio and career actions. **Tools** holds Reading room, Data & sync and the Learner guide; **Find** can jump to a named lesson. Old deep links and portfolios still open.
+
+Working in a gate does not certify it. You can check a synthetic fixture or explicitly save an observation attached to the exact rubric revision under which you worked. These notes are private; they are not automatically added to a portfolio or sent anywhere. Existing 42 checkpoints, portfolio entries and saved projects remain available in their original workbenches. A content revision never retroactively makes a learner's evidence pass or fail.
+
+**Review:** open the self-contained UX audit board for a disposable copy of the app. The private pilot coverage report is **CURRICULUM-AUDIT.md** (also supplied as a printable HTML report). The editable rules and release ledger live in **CURRICULUM-RULES.md**, **editorial/folder-rules.json**, and **editorial/catalog-v10.0.json**. See **V10-CHANGELOG.md**, **IA-DECISIONS.md**, and **NAV-QA.md** for the navigation decision, task checks, and limitations. The seven source documents, original conversation, credentials and learner records are not included.
+
 ## Start here: zero to first role
 
-Choose **Start from zero** on Home. **Orient** helps you see what the role does; **Foundations** has seven different no-install worked exercises and a small program with changeable input; **Build proof** asks for real observations and a reproducible project; **Rehearse** opens interview notes; **Apply** helps compare a real posting’s mandatory versus preferred criteria with your evidence. You can explore a role or jump to any stage without having completed anything. No time estimate, exercise or checkbox determines job readiness.
+On Home choose **Choose a path**; for an introduction open **Not sure where to start?** and **Try the foundations exercise**, or use the foundations link on a role. **Orient** helps you see what the role does; **Foundations** has seven different no-install worked exercises and a small program with changeable input; **Build proof** asks for real observations and a reproducible project; **Rehearse** opens interview notes; **Apply** helps compare a real posting’s mandatory versus preferred criteria with your evidence. You can explore a role or jump to any stage without having completed anything. No time estimate, exercise or checkbox determines job readiness.
 
-Already prepared? Choose **Already have skills? Start here**. Already working? **Grow while working** retains the 1/3/5-hour plans. All V8 data and returning workspace behavior are retained. See [V9-QA.md](V9-QA.md) for scope and verification.
+Already prepared? Open **My work** for career planning, rehearsal and your application tracker. Already working? **Grow while working** retains the 1/3/5-hour plans. All V8 data and returning workspace behavior are retained. See [V9-QA.md](V9-QA.md) for scope and verification.
 
 ## V8 reference: earlier career plan
 

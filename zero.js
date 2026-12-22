@@ -27,7 +27,7 @@ function stageView(t,level,z,d){
    (z.check?.answer||z.expected?more("Check your answer",'<p>'+e(z.check?.answer||z.expected)+'</p>'+(z.expected&&z.expected!==z.check?.answer?'<p><strong>Expected result:</strong> '+e(z.expected)+'</p>':"")):"")+
    (z.practice?'<p class="zero-muted"><strong>Try it again:</strong> '+e(z.practice)+'</p>':"")+
    (root.FieldBasics?.view()||"")+(root.FieldBridge?.view(id)||"")+
-   '<div class="actions">'+link(workspace(id,"learn","checkpoint="+lesson),z.next?.label||"Open the first lesson","primary")+link(hash(id,3),"Move to proof")+'</div>';
+   '<div class="actions">'+(root.FieldCurriculumGuides?.[id]?.gates?.[0]?link("#/curriculum?path="+encodeURIComponent(id)+"&view=learn&gate="+encodeURIComponent(id+"-g1"),"Start lesson 1: "+root.FieldCurriculumGuides[id].gates[0].title,"primary"):link(workspace(id,"learn","checkpoint="+lesson),z.next?.label||"Open the first lesson","primary"))+link(hash(id,3),"Already have a result? Build proof","ghost")+'</div>';
   case 3:return heading(3,"Make one piece of evidence","Show what you did, the result you saw, and how someone else could check it. A small completed artifact is enough to start.")+
    '<div class="zero-callout"><p class="eyebrow">FROM THE FIRST EXERCISE</p><p>'+e(z.proof||t.levels?.[0]?.checkpoints?.[0]?.proof)+'</p></div>'+
    (root.FieldBridge?.view(id)||"")+(d.proof?'<p><strong>Build on it:</strong> '+e(d.proof)+'</p>':"")+
@@ -57,7 +57,7 @@ function view({tracks=[],t,data,stage}){
  '<article class="zero-stage" data-zero-stage="'+n+'" aria-label="'+e(stages[n-1])+'">'+stageView(t,n,z,d)+'<nav class="zero-pager" aria-label="Adjacent stages">'+prev+onward+'</nav></article></div>'+
  '<aside class="zero-context"><div class="zero-emblem" aria-hidden="true">'+(root.FieldVisuals?.icon(t.id,52)||"")+'<span>FIELD NOTE / 0'+n+'</span></div><p class="eyebrow">ROUTE / '+e(labels[n-1])+'</p><h2>'+e(t.name)+'</h2>'+(z.proof?'<p><strong>Later, your first artifact:</strong> '+e(z.proof)+'</p>':'')+'<p class="zero-muted">Already know part of this? Jump to the stage you need. The map doesn’t mark lessons complete.</p>'+
  (arr(d.signals).length?more("See useful hiring signals",bullet(d.signals)+"<p>Signals, not rules. Check the actual posting.</p>"):"")+
- (ref?'<p class="zero-source"><strong>Go deeper:</strong> '+ref+'</p>':"")+'</aside></div></section>';
+ (ref?'<p class="zero-source"><strong>Go deeper:</strong> '+ref+'</p>':"")+link("#/curriculum?path="+encodeURIComponent(t.id),"Open role curriculum","ghost")+'</aside></div></section>';
 }
 root.FieldZero={view,hash};
 })(typeof window==="object"?window:globalThis);

@@ -1,13 +1,13 @@
-# V9 release measurements
+# V10 release measurements
 
 Measured directly against the generated release artifacts with Node. The gzip figures estimate size using local gzip level 9, not live gateway bytes or timings.
 
 | Artifact | Raw bytes | Local gzip estimate (bytes) |
 | --- | ---: | ---: |
-| Standalone HTML | 670,263 | 268,251 |
-| HTML response from Worker | 670,262 | 268,248 |
-| Worker module on disk | 700,550 | 273,624 |
-| Designer review HTML | 906,045 | 384,826 |
+| Standalone HTML | 933,580 | 357,071 |
+| HTML response from Worker | 933,579 | 357,067 |
+| Worker module on disk | 974,411 | 363,303 |
+| Designer review HTML | 1,257,708 | 510,778 |
 
 ## Verified locally
 

@@ -1,0 +1,24 @@
+/* Task hubs: one strong action, smaller alternatives, and no horizontal gutters beyond the shell. */
+.task-hub{display:grid;gap:clamp(1rem,3vw,1.9rem);padding-block:clamp(1rem,4vw,2.65rem);min-width:0}
+.task-hub :is(h1,h2,h3,p){margin:0;overflow-wrap:anywhere}
+.task-hub-header{display:grid;gap:.36rem;max-width:47rem}
+.task-hub-header h1{font-size:clamp(2rem,7vw,4.25rem);line-height:1.02}
+.task-hub-header>p:not(.eyebrow),.task-hub-card p,.task-hub-foot p{color:var(--muted,#574b63)}
+.task-hub-lead{display:grid;gap:.5rem;justify-items:start;padding:clamp(1rem,3.3vw,1.8rem);background:#edf2ce;border:1px solid #bfc89a;border-radius:var(--corner,12px)}
+.task-hub-lead>p:not(.eyebrow){max-width:63ch}
+.task-hub-lead h2,.task-hub-group>h2{font-size:clamp(1.35rem,3.8vw,2rem);line-height:1.12}
+.task-hub-lead .button{margin-top:.3rem}
+.task-hub-group{display:grid;gap:.58rem}
+.task-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;margin:0;padding:0}
+.task-hub-card{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;min-width:0;padding:.82rem;border:1px solid var(--line,#d5c8bc);background:var(--white,#fffaf1);border-radius:var(--corner,12px)}
+.task-hub-card h3{font-size:1.05rem;line-height:1.25}
+.task-hub-card .button{margin-top:auto}
+.task-hub .button{justify-self:start;min-height:44px;max-width:100%;white-space:normal;text-align:start}
+.task-hub-foot{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-top:1px solid var(--line,#d5c8bc);padding-top:.88rem}
+.task-hub-foot>div{min-width:0;display:grid;gap:.38rem;align-content:start}
+.task-hub-foot h2{font-size:1.24rem;line-height:1.15}
+.task-hub-links{display:flex;flex-wrap:wrap;gap:0 .86rem}
+.task-hub-links a{display:inline-flex;align-items:center;min-height:44px}
+.task-hub a:focus-visible{outline:2px solid #62449a;outline-offset:3px}
+@media(max-width:790px){.task-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.task-hub-grid,.task-hub-foot{grid-template-columns:minmax(0,1fr)}}

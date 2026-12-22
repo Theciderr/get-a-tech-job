@@ -1,5 +1,9 @@
 # Release decision: private learner pilot, not public launch
 
+## V10 curriculum release delta
+
+Seven separate role maps follow the curriculum contract. Three pilot paths and four starters supply 34 gate-specific worked traces, guided workshops, independent synthetic checks and path-appropriate project briefs. See CURRICULUM-AUDIT.md for the met/partial/unmet evidence, TEACHING-CROSSCHECK.md and V10-QA.md for independent and browser checks. This is private curriculum evaluation, not observed learner outcomes, professional certification, public release or human sign-off.
+
 ## V9 release delta
 
 First-role onboarding now begins by choosing a path and learning foundational vocabulary and inputs, not opening a job search. The role guide, micro-exercises, practical proof, rehearsal and discretionary application are separate. The studio includes desktop/mobile flows; its frameworks and examples do not establish qualification. Use a consensual design and learner study before reporting usability, hiring or progression outcomes.

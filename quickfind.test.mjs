@@ -17,7 +17,7 @@ test("indexes each public path, lesson deep link, rehearsal brief, practice lab,
  assert.equal(count("Path"),7);
  assert.equal(count("Practice lab"),7);
  assert.equal(count("Review brief"),7);
- assert.equal(count("Workspace"),12);assert.equal(count("Decision case"),21);
+ assert.equal(count("Workspace"),15);assert.equal(count("Decision case"),21);
  assert.equal(new Set(list.map(x=>x.href)).size,list.length);
  for(const t of w.TRACKS){
   const base="#/path/"+t.id;
@@ -107,7 +107,7 @@ test("keyboard/select/close use native dialog, restore the origin, and never rou
  assert.equal(dlg.hasAttribute("open"),true);
  assert.equal(doc.activeElement,input);
  assert.equal(count.textContent,"Start here");
- assert.equal(doc.querySelector("[data-find-result]").getAttribute("href"),"#/session");
+ assert.equal(doc.querySelector("[data-find-result]").getAttribute("href"),"#/atlas");
  input.value="zxyqlm";
  input.signal("input");
  assert.equal(count.textContent,"0 results");

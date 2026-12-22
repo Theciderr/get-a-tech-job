@@ -9,8 +9,11 @@ const pages=[
  ["Decision practice","#/practice","Predict, check the worked trace, and revisit due cases","quiz practise recall review drills scenarios decision cases today spaced retrieval wrong hint"],
  ["Study plan","#/plan","Planner · Choose milestones and a study cadence","weekly sprint schedule roadmap learning goals"],
  ["Session desk","#/session","Run today’s focused practice session","today timer start session workbench practice timebox"],
- ["Discover","#/atlas","Browse engineering paths","atlas compare career path picker"],
- ["Workspace","#/dashboard","Return to your learning workspace","dashboard progress resume checkpoints"],
+ ["Explore paths","#/atlas","Browse and compare the seven engineering paths","atlas compare career path picker"],
+ ["Learn","#/learn","Open the role curriculum or choose a path","course curriculum lesson gates understanding study"],
+ ["Practice & build","#/build","Find a practice problem, browser lab, or project","activities drills projects labs"],
+ ["My work","#/work","Find your portfolio, career tasks, and study plan","workspace portfolio evidence applications"],
+ ["Progress dashboard","#/dashboard","Review your own checkpoints and progress","dashboard progress resume checkpoints"],
  ["Portfolio","#/portfolio","Collect and export evidence of your work","artifact proof resume markdown export"],
  ["Learner guide","#/guide","Learn how Fieldwork works","help instructions orientation onboarding"],
  ["Reading room","#/resources","Open curated readings and field examples","resources articles bookmarks reference docs library"],
@@ -51,6 +54,10 @@ function buildIndex(tracks, reviews=host.FieldChallenges?.paths||{}){
    const r=reviews[t.id];
    if(r)put(r.name,base+"/review",t.short||t.name,"Review brief","review bench capstone rehearsal "+(r.brief||""),role);
   }
+  const curriculum=host.FieldCurriculumGuides?.[t.id];if(curriculum){
+    put(t.short+" role curriculum","#/curriculum?path="+t.id,"Role, learning gates, field projects and sources","Role curriculum","verified curriculum gate map",role);
+    for(const gate of curriculum.gates)put(gate.title,"#/curriculum?path="+t.id+"&view=learn&gate="+gate.id,t.short+" · curriculum gate","Curriculum gate",gate.outcome,role);
+  }
   for(const item of (host.FieldPracticeBank?.[t.id]||[])){put(item.title,"#/practice?path="+t.id+"&checkpoint="+item.checkpoint,(t.short||t.name)+" · "+item.concept,"Decision case","retrieval review practice "+item.concept,role);}
   (Array.isArray(t.levels)?t.levels:[]).forEach((l,i)=>{
    (Array.isArray(l?.checkpoints)?l.checkpoints:[]).forEach((c,j)=>{
@@ -82,7 +89,7 @@ function rank(index,value){
   return {e,score:1+phrase+stageContext+hits.reduce((a,b)=>a+b,0)};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.e.title.localeCompare(b.e.title)||a.e.href.localeCompare(b.e.href)).map(x=>x.e);
 }
-const initial=["#/session",firstRole,growth,"#/plan","#/atlas"];
+const initial=["#/atlas","#/learn","#/build","#/work","#/session"];
 let controller=null;
 function mount({tracks,navigate}={}){
  if(controller)return controller;

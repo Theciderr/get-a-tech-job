@@ -1,0 +1,96 @@
+
+/* Curriculum pages use the field-manual palette and one task-led content column. */
+.curriculum-shell{max-width:1150px;margin-block:clamp(16px,4vw,44px) 30px}
+.curr-mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(188px,246px);gap:11px 19px;align-items:end;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.curr-mast h1{font:700 clamp(2.25rem,5.8vw,4.55rem)/.98 var(--serif);letter-spacing:-.045em;margin:5px 0 8px;max-width:22ch}
+.curr-mast p:not(.eyebrow),.curr-muted{color:var(--muted)}
+.curr-mast .tag{margin-top:7px}
+.curr-path-picker label,.curr-field label{display:block;margin-bottom:4px}.curr-field{margin-block:8px}
+.curr-nav{display:flex;gap:5px;flex-wrap:wrap;margin-block:10px 16px}
+.curr-nav a{min-height:44px;border:1px solid #d2c1cb;background:#f4e9e2;color:#503a61;border-radius:5px;text-decoration:none;display:inline-flex;gap:7px;align-items:center;padding:6px 9px;font-weight:720;line-height:1.24}
+.curr-nav a[aria-current=page]{background:#e9edb4;border-color:#aeb66b;color:#383b24}
+.curr-nav a:hover:not([aria-current]){background:#eadce9}
+.curr-section-head h2{font:700 clamp(1.9rem,4.3vw,3.3rem)/1.05 var(--serif);margin-block:4px 6px}
+.curr-section-head p:not(.eyebrow){max-width:75ch;color:var(--muted)}
+.curr-actions{margin:8px 0 11px}
+.curr-overview,.curr-project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.curr-overview{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.curr-panel,.curr-context,.curr-teach{min-width:0;padding:clamp(13px,2.3vw,22px);border:1px solid var(--line);border-radius:7px;background:#fffaf1;overflow-wrap:anywhere;margin-block:8px}
+.curr-context,.curr-teach{background:#f0e7db}
+.curr-panel h3,.curr-context h3,.curr-teach h3{margin-bottom:7px}
+.curr-panel h4,.curr-context h4{margin-top:10px}
+.curr-panel dl,.curr-context dl,.curr-detail dl{margin:8px 0}.curr-panel dt,.curr-context dt,.curr-detail dt{font-weight:740;color:#513d62}
+.curr-panel dd,.curr-context dd,.curr-detail dd{margin:0 0 6px}
+.curr-panel p,.curr-teach p,.curr-gate li{max-width:76ch}
+.curr-teach .curr-example,.curr-fixture{background:#fff5e1;border:1px solid #ddcbb1;border-radius:6px;padding:8px 10px;margin-top:8px}
+.curr-fixture p,.curr-example p:not(.eyebrow){white-space:pre-wrap}
+.curr-detail{margin-block:7px;padding-block:3px}.curr-detail summary{min-height:44px;align-content:center}
+.curr-detail[open]{padding-bottom:10px}
+.curr-gate{min-width:0;overflow-wrap:anywhere}
+.curr-result{border:1px solid #c2abc9;border-left:3px solid #79548c;border-radius:5px;margin-top:10px;padding:9px 12px;background:#f1e6ee}
+.curr-result h4{margin:0 0 5px}
+.curr-project-list>.curr-panel{display:flex;flex-direction:column;align-items:start;gap:4px;margin:0}.curr-project-list .button{margin-top:auto}
+.curr-panel .button{margin-top:6px}
+
+@media(max-width:550px){.curr-mast,.curr-overview,.curr-project-list{grid-template-columns:minmax(0,1fr)}.curr-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.curr-nav a{font-size:.87rem}}
+@media(prefers-reduced-motion:reduce){.curriculum-shell *{scroll-behavior:auto}}
+
+.curriculum-workbench-link{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:5px;font-weight:700}
+
+.curr-seed{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;max-height:20rem;overflow:auto;padding:10px;background:#f4ebe0;border:1px solid #dbccbf;border-radius:5px;font-size:.84rem}
+
+/* One course navigation and one progressive lesson list at all widths. */
+.curriculum-shell .button,.curriculum-shell select,.curriculum-shell summary{min-height:44px}
+.curriculum-shell :is(a,button,summary,select,[tabindex="-1"]):focus-visible{outline:2px solid #614284;outline-offset:3px}
+.curriculum-shell :is(#curr-workshop-title,#curr-challenge-title,#curriculum-result){scroll-margin-top:14px}
+.curr-nav{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.curr-nav a:not([aria-current]){background:transparent;border-color:transparent}
+.curr-nav a[aria-current=page]{box-shadow:inset 0 -3px #6d7835}
+.curriculum-shell[data-curriculum-view=learn] .curr-mast{align-items:center}
+.curriculum-shell[data-curriculum-view=learn] .curr-mast h1{font-size:2rem;max-width:100%;line-height:1.1;margin:3px 0 5px}
+.curriculum-shell[data-curriculum-view=learn] .curr-mast p:not(.eyebrow){font-size:.86rem;line-height:1.45}
+.curriculum-shell[data-curriculum-view=learn] .curr-mast .tag{font-size:.69rem}
+.curr-gate{max-width:80ch;margin-inline:auto}
+.curr-lesson-context{display:flex;align-items:flex-start;justify-content:space-between;gap:7px 18px;flex-wrap:wrap;margin-block:0 8px}
+.curr-lesson-context>p{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:.83rem;font-weight:700;margin:0}
+.curr-gate-picker{margin:0;min-width:min(100%,130px);max-width:100%;border:1px solid var(--line);background:#f0e7db;border-radius:5px}
+.curr-gate-picker[open]{width:min(100%,420px)}
+.curr-gate-picker summary{padding:6px 10px;align-content:center;font-size:.87rem}
+.curr-gate-picker-links{list-style:none;display:grid;gap:2px;margin:0;padding:3px 7px 7px}
+.curr-gate-picker-links a{display:flex;gap:6px;align-items:center;padding:5px 7px;min-height:44px;border-radius:4px;color:#503a61;text-decoration:none;overflow-wrap:anywhere}
+.curr-gate-picker-links a:hover:not([aria-current]){background:#eadce9}
+.curr-gate-picker-links a[aria-current=step]{background:#e9edb4;color:#383b24}
+.curr-lesson-stages,.curr-check-alternative{margin-block:8px;color:var(--muted);font-size:.87rem}
+.curr-check-alternative a{display:inline-flex;min-height:44px;align-items:center}
+.curr-apply-links{list-style:decimal;padding-inline-start:24px;margin-block:10px}
+.curr-apply-links li{padding-block:3px;border-bottom:1px solid var(--line)}
+.curr-apply-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:740}
+.curr-apply-links span{display:block;padding-bottom:6px;color:var(--muted);font-size:.87rem}
+.curr-adjacent{border-top:1px solid var(--line);padding-top:10px;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.curr-adjacent a{height:auto;white-space:normal;text-align:left}
+.curr-result{border-left:1px solid #c2abc9}
+@media(max-width:740px){
+ .curriculum-shell[data-curriculum-view=learn]{margin-top:12px}
+ .curriculum-shell[data-curriculum-view=learn] .curr-mast{padding-bottom:8px;gap:6px}
+ .curriculum-shell[data-curriculum-view=learn] .curr-mast h1{font-size:1.58rem}
+ .curr-path-picker label{font-size:.8rem;margin-bottom:2px}
+ .curriculum-shell[data-curriculum-view=learn] .curr-nav{margin-block:6px 9px}
+ .curriculum-shell[data-curriculum-view=learn] .curr-section-head h2{font-size:1.9rem}
+ .curr-gate-picker[open]{width:100%}
+}
+.curr-example dl{display:grid;gap:5px;margin:6px 0 0}.curr-example dt{color:#503963;font-weight:760}.curr-example dd{margin:0;white-space:pre-wrap}
+
+.curr-workshop-steps{padding-inline-start:22px}.curr-workshop-steps>li{margin-block:8px}.curr-workshop-steps>li::marker{font:710 .76rem/1 var(--mono);color:#684c77}.curr-workshop-steps .curr-detail{margin:4px 0 0;background:#f5ecdf}
+
+/* On an open lesson the current path is already printed in the switcher.
+   Keep the course descriptor in role overview; bring the actual lesson above the fold. */
+@media(max-width:550px){
+ .curriculum-shell[data-curriculum-view=learn] .curr-mast{display:block;border-bottom:0}
+ .curriculum-shell[data-curriculum-view=learn] .curr-mast>div:first-child{display:flex;align-items:baseline;gap:6px}
+ .curriculum-shell[data-curriculum-view=learn] .curr-mast>div:first-child h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+ .curriculum-shell[data-curriculum-view=learn] .curr-mast>div:first-child>p{display:none}
+ .curriculum-shell[data-curriculum-view=learn] .curr-mast .tag{margin:0 0 4px}
+ .curriculum-shell[data-curriculum-view=learn] .curr-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding-bottom:6px;margin:1px 0 6px}
+ .curriculum-shell[data-curriculum-view=learn] .curr-nav a{justify-content:center;text-align:center;padding:4px 2px;font-size:.79rem;line-height:1.18}
+ .curriculum-shell[data-curriculum-view=learn] .curr-lesson-context{margin-bottom:3px}
+}

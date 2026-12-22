@@ -26,7 +26,7 @@ function relevant(ctx,t,query,filter){
  const text=[t.id,t.name,t.short,t.tagline,t.description,...array(t.roles),...m.skills,...array(t.skills),...array(t.levels).flatMap(l=>l.checkpoints.map(c=>c.title))].join(" ").toLowerCase();
  return words(query).every(w=>text.includes(w));
 }
-function alias(ctx,t,tab){return ctx.path(t,tab);}
+function alias(ctx,t,tab){return (!tab||tab==="overview")&&window.FieldCurriculumGuides?.[t.id]?"#/curriculum?path="+encodeURIComponent(t.id):ctx.path(t,tab);}
 function label(ctx,t){return ctx.idx(t);}
 function stat(ctx,t){return (Math.min(ctx.done(t),ctx.tot(t))||0)+" / "+ctx.tot(t);}
 function stage(ctx,t){let b=ctx.book(t.id);return t.levels.flatMap((l,i)=>l.checkpoints.map((c,j)=>({id:i+"-"+j,level:l.name,title:c.title,task:c.task}))).find(cp=>!b.checks?.[cp.id]);}
@@ -46,9 +46,10 @@ function compareButton(ctx,t){
  const on=ui.compare.includes(t.id);
  return '<button type="button" class="button ghost" data-atlas-compare="'+attr(ctx,t.id)+'" aria-pressed="'+on+'" aria-label="'+attr(ctx,(on?"Remove from comparison: ":"Add to comparison: ")+t.name)+'">'+(on?"Added to compare":"Compare")+'</button>';
 }
+const plainRole={backend:"Build the code that accepts a request, saves an order, and shows the result.",fde:"Connect a customer’s existing tools so they can exchange information reliably.",ai:"Build a feature that uses a model, and test when its answers can be trusted.",data:"Turn messy files and events into tables people can use and check.",platform:"Keep a service running, spot trouble, and help the team recover.",security:"Decide who may read or change information, then check those rules work.",embedded:"Write software that reads a sensor, handles a fault, and controls a device."};
 function directoryCard(ctx,t){
  const m=trackInfo(t);
- return '<article class="atlas-track" data-path-id="'+t.id+'"><a href="'+attr(ctx,alias(ctx,t))+'" class="track-card"><div class="track-top"><span class="track-id">PATH / '+label(ctx,t)+'</span><span class="track-icon" aria-hidden="true">'+(ctx.pict?ctx.pict(t,36):m.icon)+'</span></div><h3 class="track-title">'+ctx.esc(t.name)+'</h3><p class="track-summary">'+ctx.esc(t.tagline)+'</p><div class="tags">'+m.skills.slice(0,3).map(x=>'<span class="tag">'+ctx.esc(x)+'</span>').join("")+'</div><div class="track-foot"><span>'+stat(ctx,t)+' checkpoints</span><b aria-hidden="true">↗</b></div></a><div class="atlas-track-actions">'+mark(ctx,t)+compareButton(ctx,t)+'</div></article>';
+ return '<article class="atlas-track" data-path-id="'+t.id+'"><a href="'+attr(ctx,alias(ctx,t))+'" class="track-card"><div class="track-top"><span class="track-id">PATH / '+label(ctx,t)+'</span><span class="track-icon" aria-hidden="true">'+(ctx.pict?ctx.pict(t,36):m.icon)+'</span></div><h3 class="track-title">'+ctx.esc(t.name)+'</h3><p class="track-summary">'+ctx.esc(plainRole[t.id]||t.tagline)+'</p><div class="tags">'+m.skills.slice(0,3).map(x=>'<span class="tag">'+ctx.esc(x)+'</span>').join("")+'</div><div class="track-foot"><span>'+(window.FieldCurriculumGuides?.[t.id]?window.FieldCurriculumGuides[t.id].gates.length+' learning stages · View path':stat(ctx,t)+' checkpoints')+'</span><b aria-hidden="true">↗</b></div></a><div class="atlas-track-actions">'+mark(ctx,t)+compareButton(ctx,t)+'</div></article>';
 }
 function find(ctx){
  return ctx.tracks.filter(t=>relevant(ctx,t,ui.query,ui.filter));
@@ -84,8 +85,8 @@ function home(ctx){
 }
 function browse(ctx){
  const results=find(ctx);
- return intro(ctx,"01 / THE DIRECTORY","Path atlas","Compare the day-to-day work, skill foundations and projects before choosing where to start.")+
- '<div class="atlas-controls"><div><label for="atlas-search">Search paths, roles or skills</label><input type="search" id="atlas-search" data-atlas-search value="'+attr(ctx,ui.query)+'" maxlength="120" autocomplete="off" placeholder="Try SQL, APIs or robotics" aria-describedby="atlas-count"></div><div><label for="atlas-filter">Filter paths</label><select id="atlas-filter" data-atlas-filter>'+settings.map(([k,v])=>'<option value="'+k+'"'+(ui.filter===k?' selected':'')+'>'+v+'</option>').join("")+'</select></div></div><div class="section-head"><p class="atlas-results" id="atlas-count" role="status" aria-live="polite">'+count(ctx,results)+'</p><div id="atlas-compare-link">'+compareLink(ctx)+'</div></div><p id="atlas-compare-feedback" class="atlas-results" hidden></p><div id="atlas-results" class="track-grid">'+grid(ctx,results)+'</div>';
+ return intro(ctx,"EXPLORE / SEVEN ENGINEERING PATHS","Choose your path","Start with the kind of work you want to try. Open a path to see its first lesson, what you’ll build, and what beginners need.")+
+ '<p class="atlas-path-hint"><a href="#/explore">Not sure? Choose by interest →</a></p><div class="atlas-controls"><div><label for="atlas-search">Search paths, roles or skills</label><input type="search" id="atlas-search" data-atlas-search value="'+attr(ctx,ui.query)+'" maxlength="120" autocomplete="off" placeholder="Try SQL, APIs or robotics" aria-describedby="atlas-count"></div><div><label for="atlas-filter">Filter paths</label><select id="atlas-filter" data-atlas-filter>'+settings.map(([k,v])=>'<option value="'+k+'"'+(ui.filter===k?' selected':'')+'>'+v+'</option>').join("")+'</select></div></div><div class="section-head"><p class="atlas-results" id="atlas-count" role="status" aria-live="polite">'+count(ctx,results)+'</p><div id="atlas-compare-link">'+compareLink(ctx)+'</div></div><p id="atlas-compare-feedback" class="atlas-results" hidden></p><div id="atlas-results" class="track-grid">'+grid(ctx,results)+'</div>';
 }
 function compare(ctx){
  const selected=ui.compare.map(id=>lookup(ctx,id)).filter(Boolean);
@@ -144,7 +145,7 @@ function onClick(event,ctx){
   mutate(ctx,ui.compare.length+" paths selected for comparison.",comparing?"#main":'[data-atlas-compare="'+t.id+'"]');return true;
  }
  if(d.atlasInterest!==undefined){
-  const t=lookup(ctx,d.atlasInterest);if(t){prefs(ctx).interest=t.id;ctx.persist();location.hash=alias(ctx,t);}
+  const t=lookup(ctx,d.atlasInterest);if(t){location.hash=alias(ctx,t);}
   return true;
  }
  if(d.atlasClear!==undefined){ui.query="";ui.filter="all";mutate(ctx,"Search and filter cleared.","#atlas-search");return true;}

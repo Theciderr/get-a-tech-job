@@ -14,18 +14,18 @@ function fixture(hash) {
  items.set('field-menu-toggle',toggle);items.set('field-menu',panel);
  items.set('entry',{closest:s=>s==='#field-menu a'||s==='#field-menu'});
  items.set('primary',{focus(){document.activeElement=this;}});
- let breakpoint;
- const ctx=vm.createContext({window:{},document,location:{hash},matchMedia:()=>({addEventListener(k,f){breakpoint=f;}})});
+ const ctx=vm.createContext({window:{},document,location:{hash},URLSearchParams});
  vm.runInContext(read('navigation.js'),ctx,{filename:'navigation.js'});
- return {nav:ctx.window.FieldNav,items,toggle,panel,events,document,resize:matches=>breakpoint({matches})};
+ return {nav:ctx.window.FieldNav,items,toggle,panel,events,document};
 }
 const f=fixture('#/path/backend/learn');
-const header=f.nav.header('atlas',{name:'Product & Backend Engineering'});
+const header=f.nav.header('path',{pathId:'backend'});
 assert.match(header,/<a class="skip" href="#main">Skip to content<\/a>/);
 assert.match(header,/id="field-menu-toggle" aria-expanded="false" aria-controls="field-menu"/);
 assert.match(header,/<nav id="field-menu"[^>]* hidden>/);
-assert.match(header,/href="#\/atlas" aria-current="location"/);
-assert.match(header,/Product &amp; Backend Engineering/);
+assert.match(header,/href="#\/learn\?path=backend" aria-current="location"/);
+assert.match(header,/href="#\/resources\?path=backend"/);
+assert.match(header,/aria-label="Tools"/);
 assert.match(f.nav.footer('Device only'),/id="storage-status-link"/);
 console.log('PASS: navigation semantics, path context, skip link, and shared storage link');
 
@@ -40,9 +40,9 @@ assert(cancelled);assert.equal(f.toggle.getAttribute('aria-expanded'),'false');
 assert.equal(f.panel.hidden,true);assert.equal(f.document.activeElement,f.toggle);
 click({target:menuControl});click({target:{closest:()=>null}});
 assert.equal(f.panel.hidden,true);
-click({target:menuControl});f.document.activeElement=f.items.get('entry');f.resize(true);
-assert.equal(f.panel.hidden,true);assert.equal(f.document.activeElement,f.items.get('primary'));
-console.log('PASS: menu disclosure, Escape/focus return, outside click and resize-to-desktop semantics');
+click({target:menuControl});click({target:f.items.get('entry')});
+assert.equal(f.panel.hidden,true);assert.equal(f.document.activeElement,f.toggle);
+console.log('PASS: Tools disclosure, Escape/focus return, outside click and link activation');
 
 function motion(reduced){
  const entries=[],head={classList:{add:s=>entries.push(s)}};

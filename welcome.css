@@ -79,3 +79,15 @@
 
 .welcome-choices [data-welcome-choice=two][aria-pressed=true]{background:#eee9ee!important;border-color:#6d5b70!important;color:#392f3c!important;box-shadow:inset 0 0 0 1px #6d5b70}
 @media(max-width:365px){.welcome-hero h1{font-size:1.7rem;line-height:1.01}.welcome-reassurance{font-size:.72rem}.welcome-case .welcome-case-context{line-height:1.25}.welcome-hero .welcome-lede{font-size:.85rem;line-height:1.25}.welcome-hero h1 em{display:inline}.welcome-hero h1 em:before{content:" "}.welcome-case-head .eyebrow{font-size:.57rem}.welcome-hero .welcome-intro-actions{margin-bottom:2px}}
+
+/* One primary call to action, with a short path diagram instead of a second directory. */
+.welcome-sample-jump{background:transparent!important;border:0!important;color:#dfeaa9!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px;font-weight:650;padding:.5em .1em;min-height:44px;cursor:pointer}
+.welcome-route-map{margin:clamp(1.6rem,4vw,3rem) 0 1.4rem}.welcome-route-map header{margin-bottom:1rem}.welcome-route-map h2{font:550 clamp(1.55rem,3.8vw,2.5rem)/1.08 var(--serif);color:var(--ink);letter-spacing:-.035em}.welcome-route-map ol{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:clamp(.3rem,3vw,2rem)}.welcome-route-map li{border-top:1px solid #a3929f;padding-top:12px}.welcome-route-map small{font:700 .68rem/1.4 var(--mono);color:#654767}.welcome-route-map h3{font:620 1.1rem/1.23 var(--sans);margin:.45rem 0}.welcome-route-map p{font-size:.93rem;color:#57515c;line-height:1.48;max-width:38ch}.welcome-reassurance{margin:6px 0 14px}.welcome-sample-jump:focus-visible{outline:3px solid #e5edb7;outline-offset:3px}
+@media(max-width:640px){.welcome-route-map ol{grid-template-columns:1fr;gap:7px}.welcome-route-map li{display:grid;grid-template-columns:78px 1fr;column-gap:8px}.welcome-route-map small{grid-row:span 2;padding-top:4px}.welcome-route-map h3{margin:0}.welcome-route-map p{grid-column:2;margin:3px 0}.welcome-hero{padding-bottom:12px}}
+
+/* Dark editorial hero: reserve the accent surface for the one real start action. */
+#app .welcome-hero .welcome-stage-actions a.button.primary{color:#28232d;background:#d8ee85;border:1px solid #e1f39f;min-height:46px;font-weight:750;box-shadow:0 2px 0 #191222}
+#app .welcome-hero .welcome-stage-actions a.button.primary:hover{color:#231c28;background:#eafa9b;border-color:#f5ffbe}
+#app .welcome-hero .welcome-stage-actions a.button.primary:focus-visible{outline:3px solid #f5ffbe;outline-offset:4px}
+#app .welcome-hero .welcome-sample-jump{color:#ede0ef!important;font-weight:550}
+#app .folio-task-header .folio-primary a[aria-current]{background:#ebe6db;color:#443454;box-shadow:inset 0 -2px #774a70;border-radius:0}

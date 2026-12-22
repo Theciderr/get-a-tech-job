@@ -1,0 +1,1502 @@
+{
+  "schema": "fieldwork-curriculum-catalog/1",
+  "release": "10.0",
+  "curriculumDate": "2026-12-22",
+  "reviewStatus": "AI-assisted private pilot; human validation not performed",
+  "records": [
+    {
+      "id": "backend-role",
+      "kind": "role",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend",
+      "dependencyIDs": [],
+      "sourceClass": "original role guide informed by handoff; a public original-brief reading",
+      "sha256": "9d61a02be1687467cbb565db4e571f31b344231286d8b919dbf787dac668394a"
+    },
+    {
+      "id": "backend-g1",
+      "kind": "gate",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1",
+      "dependencyIDs": [],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "9f9ee1185a20e6ffce299eac4338b8c5abe9c18771b7c2de572c4e0fe77b8832"
+    },
+    {
+      "id": "backend-g1-practice",
+      "kind": "practice",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1",
+      "dependencyIDs": [
+        "backend-g1"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "4de026797e4a8f11f58f09025c9b8f23d04682a5ac45005ea27b5040e44450ff"
+    },
+    {
+      "id": "backend-g2",
+      "kind": "gate",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g2",
+      "dependencyIDs": [
+        "backend-g1"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "890dad8e2b043bc32d0bd0686ce295ea7e44704bd9ff9cdb9e776f6a775ca465"
+    },
+    {
+      "id": "backend-g2-practice",
+      "kind": "practice",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g2",
+      "dependencyIDs": [
+        "backend-g2"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "da92eff752afbf9731859958edcdaefc198da4538af68871a217aff93ef74d3d"
+    },
+    {
+      "id": "backend-g3",
+      "kind": "gate",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g3",
+      "dependencyIDs": [
+        "backend-g2"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "cbc5b25feb88424d00e9627699765a990e25b6b523a2a6c580dd456e10212f4c"
+    },
+    {
+      "id": "backend-g3-practice",
+      "kind": "practice",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g3",
+      "dependencyIDs": [
+        "backend-g3"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "1756848a39ee9593b12568c1b9870ba70de0ef38ab3723c95dcf84d54f8052ea"
+    },
+    {
+      "id": "backend-g4",
+      "kind": "gate",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g4",
+      "dependencyIDs": [
+        "backend-g3"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "01bda5820b2be2e8a7449caad85ff6f2ca0fd59e2b925bb1623bab9554ca4814"
+    },
+    {
+      "id": "backend-g4-practice",
+      "kind": "practice",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g4",
+      "dependencyIDs": [
+        "backend-g4"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "02562737148c6ef4d4523490d7b8c8179d879eeddb822d1e914da17034a13666"
+    },
+    {
+      "id": "backend-issue-tracker",
+      "kind": "capstone",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-issue-tracker",
+      "dependencyIDs": [
+        "backend-g1",
+        "backend-g2",
+        "backend-g3"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "3f855b397fafb0356f4faa515824c2baea437708f995e3d116990b91567b389d"
+    },
+    {
+      "id": "backend-reservation",
+      "kind": "capstone",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-reservation",
+      "dependencyIDs": [
+        "backend-g2",
+        "backend-g3",
+        "backend-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "d68d6cef4e5d8bf68dea7deca38e4b37ca1a298f319266100ca6e7272b52d683"
+    },
+    {
+      "id": "backend-independent",
+      "kind": "independent-project",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-independent",
+      "dependencyIDs": [
+        "backend-g1",
+        "backend-g2",
+        "backend-g3",
+        "backend-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "8b09af3d479f717f810613012e4cd3ea1e445793f35f4cc1f5f44d88836b7273"
+    },
+    {
+      "id": "backend-slow-list",
+      "kind": "applied-work",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-slow-list",
+      "dependencyIDs": [
+        "backend-g3",
+        "backend-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "a6364a8912f55c6d7509c77ebb237209059cd8cf8bb09fd0c41249b55d15c779"
+    },
+    {
+      "id": "backend-case",
+      "kind": "case",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "attributed first-party report or explicitly labelled documentation",
+      "sha256": "deeee24a0aa7989aaacb0f84333f1e0f2391561559b8a6281e6a569d4fa43fe2"
+    },
+    {
+      "id": "backend-hiring-example",
+      "kind": "hiring-example",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "dated role/career reference; not an asserted current vacancy",
+      "sha256": "bb829c1f0b162c9e728323600c96bf1dab995c27e0948fb9a02c89ad21c921ed"
+    },
+    {
+      "id": "fde-role",
+      "kind": "role",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde",
+      "dependencyIDs": [],
+      "sourceClass": "original role guide informed by handoff; a public original-brief reading",
+      "sha256": "95096903af08ab132ff89155d1e91a9ff88a8436417d3a6f9558699a0ba7f9ed"
+    },
+    {
+      "id": "fde-g1",
+      "kind": "gate",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1",
+      "dependencyIDs": [],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "50794025deceec976d08ee60651190f64a3b056bb2293a3532dad570b88bfd74"
+    },
+    {
+      "id": "fde-g1-practice",
+      "kind": "practice",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1",
+      "dependencyIDs": [
+        "fde-g1"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "b59bfb61de2c8652e7627aee757e013570e0194c397adae51699e109ea8f5860"
+    },
+    {
+      "id": "fde-g2",
+      "kind": "gate",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2",
+      "dependencyIDs": [
+        "fde-g1"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "8f97949455e889d71138bf212d666776d797347caf41f51e269b2f8233a42389"
+    },
+    {
+      "id": "fde-g2-practice",
+      "kind": "practice",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2",
+      "dependencyIDs": [
+        "fde-g2"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "bd1e5563be45bc63d146a5a0d77cffd5cbffc76ae5f531046f7af1be61d47942"
+    },
+    {
+      "id": "fde-g3",
+      "kind": "gate",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3",
+      "dependencyIDs": [
+        "fde-g2"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "88fe67cd75a803ed17110452c55cc86cb4b2ed7dcf59257710ca4bb0a024feae"
+    },
+    {
+      "id": "fde-g3-practice",
+      "kind": "practice",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3",
+      "dependencyIDs": [
+        "fde-g3"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "a3c3afe7ed2d0e5c5ac0a5d954108541f230a026854876bf68ee1cce3cc6cfa2"
+    },
+    {
+      "id": "fde-g4",
+      "kind": "gate",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g4",
+      "dependencyIDs": [
+        "fde-g3"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "3e61517e6715be9afb52da8c258a8d8fc9e147f76bb5f03fe1dee70d8d34e1e9"
+    },
+    {
+      "id": "fde-g4-practice",
+      "kind": "practice",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g4",
+      "dependencyIDs": [
+        "fde-g4"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "efacd34068d9e874cd845c8d39d68dbe58e3820b88a137d38172ae7f44e030c0"
+    },
+    {
+      "id": "fde-g5",
+      "kind": "gate",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g5",
+      "dependencyIDs": [
+        "fde-g4"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "3c96e10db4b58c807c03cdd8ecd9ba78f8438f2b4f30a681d443f13d9dd94681"
+    },
+    {
+      "id": "fde-g5-practice",
+      "kind": "practice",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g5",
+      "dependencyIDs": [
+        "fde-g5"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "94fe078e63b9e1350a545c02dbf74235aed287f8419685e9e90cb534c4a941f3"
+    },
+    {
+      "id": "fde-partner-connector",
+      "kind": "capstone",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-partner-connector",
+      "dependencyIDs": [
+        "fde-g2",
+        "fde-g3"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "105bcfb3e1b1ca3fec6fc5272c1312fd97a7a0975ffc753186c37c2f04f5ecb2"
+    },
+    {
+      "id": "fde-customer-sandbox",
+      "kind": "capstone",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-customer-sandbox",
+      "dependencyIDs": [
+        "fde-g1",
+        "fde-g2",
+        "fde-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "8c993ed3db43321fdc437a5a1bffbe033fd1b68c213e2105ae54c5084feecefa"
+    },
+    {
+      "id": "fde-independent",
+      "kind": "independent-project",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-independent",
+      "dependencyIDs": [
+        "fde-g1",
+        "fde-g2",
+        "fde-g3",
+        "fde-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "456b596cae0abac8f0a681fb23b300c230b30d41be229fc244d41ed885974926"
+    },
+    {
+      "id": "fde-contract-change",
+      "kind": "applied-work",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-contract-change",
+      "dependencyIDs": [
+        "fde-g2",
+        "fde-g3",
+        "fde-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "b1a04127763f2d3ce31ad7b33f82a763c3a28a6c24e836c17a219f6936d61251"
+    },
+    {
+      "id": "fde-case",
+      "kind": "case",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "attributed first-party report or explicitly labelled documentation",
+      "sha256": "4c575cc774a5ccbad3adb3ac027fd68c97fb6aae149c577e0beeb347872141ac"
+    },
+    {
+      "id": "fde-hiring-example",
+      "kind": "hiring-example",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "dated role/career reference; not an asserted current vacancy",
+      "sha256": "7b83818a2eed7416ffb87bec4a75912b5f1f795b3bd17311489b5beadd9e9cb5"
+    },
+    {
+      "id": "ai-role",
+      "kind": "role",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai",
+      "dependencyIDs": [],
+      "sourceClass": "original role guide informed by handoff; a public original-brief reading",
+      "sha256": "1335360623a77f865d4a731450ff5964482bbadb455c246df9893d9dd8593130"
+    },
+    {
+      "id": "ai-g1",
+      "kind": "gate",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1",
+      "dependencyIDs": [],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "9210a39e07b0d81cdb4258a7909f68777d341893a9c341a3f839ebb49b0510ac"
+    },
+    {
+      "id": "ai-g1-practice",
+      "kind": "practice",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1",
+      "dependencyIDs": [
+        "ai-g1"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "7cfd55670c3c8db1bbdc261cbbc7e854ee63b6d6f34c92e5b1dfecac73d773df"
+    },
+    {
+      "id": "ai-g2",
+      "kind": "gate",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g2",
+      "dependencyIDs": [
+        "ai-g1"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "1c615764baf720ab2fd46bae2b4a0a40342defc0c22a851fdb8913bc288d0935"
+    },
+    {
+      "id": "ai-g2-practice",
+      "kind": "practice",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g2",
+      "dependencyIDs": [
+        "ai-g2"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "3496c4b63685ba156e262bd57c78f6b5901e61cbf78c3a96213b4444a7194cbe"
+    },
+    {
+      "id": "ai-g3",
+      "kind": "gate",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g3",
+      "dependencyIDs": [
+        "ai-g2"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "9a3db98e9e0b025f24ab6d8338b621e4318a6deb0466481409d80dab54b08298"
+    },
+    {
+      "id": "ai-g3-practice",
+      "kind": "practice",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g3",
+      "dependencyIDs": [
+        "ai-g3"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "93c4d115822ba88bdf24c4b0933bb749b70d5f6dc657de532aacc834d1ec7cd9"
+    },
+    {
+      "id": "ai-g4",
+      "kind": "gate",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g4",
+      "dependencyIDs": [
+        "ai-g3"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "aa1d98af8464ad766c6c8deb5deed78f41c1f0a3e28c58841bb7fa543241b375"
+    },
+    {
+      "id": "ai-g4-practice",
+      "kind": "practice",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g4",
+      "dependencyIDs": [
+        "ai-g4"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "f7cddfcc88cb3c26dacb115495cec079d92845e7ec0cd38e8a7dd1a775007f9f"
+    },
+    {
+      "id": "ai-g5",
+      "kind": "gate",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g5",
+      "dependencyIDs": [
+        "ai-g4"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "d7fbe571924ad2a895c8b4a3a4f0d651d3faeefc6420c38de50d31196d1e38d0"
+    },
+    {
+      "id": "ai-g5-practice",
+      "kind": "practice",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g5",
+      "dependencyIDs": [
+        "ai-g5"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "a0177020cf63bfa344a94bd346d2d42da7f7a378babb1381bce098ee129b7235"
+    },
+    {
+      "id": "ai-support-triage",
+      "kind": "capstone",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-support-triage",
+      "dependencyIDs": [
+        "ai-g1",
+        "ai-g2",
+        "ai-g3"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "835495a920d9f5c4439754bf3572bd1a045755267a7ab9c1071098f6abf324d0"
+    },
+    {
+      "id": "ai-citation-finder",
+      "kind": "capstone",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-citation-finder",
+      "dependencyIDs": [
+        "ai-g3",
+        "ai-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "4da5ebdeddfe6a2dfe5fe236191cff878522620ce3225411f6faa2b0b4eea63b"
+    },
+    {
+      "id": "ai-independent",
+      "kind": "independent-project",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-independent",
+      "dependencyIDs": [
+        "ai-g1",
+        "ai-g2",
+        "ai-g3",
+        "ai-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "a25faa06a281862a220f3e185dfd34235212c5b8192264548b1966db06f2ae7d"
+    },
+    {
+      "id": "ai-eval-ticket",
+      "kind": "applied-work",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-eval-ticket",
+      "dependencyIDs": [
+        "ai-g3",
+        "ai-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "06c56cf0e19f6b8a16b5ac4e799c7570c526f4b311a23e2084362622ea5b7144"
+    },
+    {
+      "id": "ai-case",
+      "kind": "case",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "attributed first-party report or explicitly labelled documentation",
+      "sha256": "1981de80ea313eca72560177fdac177734d7a9e4d636c6fff282d794ac519b78"
+    },
+    {
+      "id": "ai-hiring-example",
+      "kind": "hiring-example",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "dated role/career reference; not an asserted current vacancy",
+      "sha256": "ac2fccc32054b8905ed065dd76e9176c54612576458a63f586a1e133a1af8ec2"
+    },
+    {
+      "id": "data-role",
+      "kind": "role",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data",
+      "dependencyIDs": [],
+      "sourceClass": "original role guide informed by handoff; a public original-brief reading",
+      "sha256": "09149c8a4943cd493f7a216eaaec0184fa5c9e5a051e4e1e9b26ce137e62e4ee"
+    },
+    {
+      "id": "data-g1",
+      "kind": "gate",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1",
+      "dependencyIDs": [],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "ee17c33ee3465a9aa3def60d374f7d3b08f2e48e30e5c1724392a39b41adf862"
+    },
+    {
+      "id": "data-g1-practice",
+      "kind": "practice",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1",
+      "dependencyIDs": [
+        "data-g1"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "79dfd4feb1d49ee291ed12ce1ace0ef7a6c0a1ad613dfdead13a0ce31db96167"
+    },
+    {
+      "id": "data-g2",
+      "kind": "gate",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2",
+      "dependencyIDs": [
+        "data-g1"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "f55619c0d87ad6ac7193829b9873e35ee45d41f6e94f0919b4358ce033aa85b6"
+    },
+    {
+      "id": "data-g2-practice",
+      "kind": "practice",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2",
+      "dependencyIDs": [
+        "data-g2"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "a83c3e42d78f3805da757cebb1a6470c2a6eb3be37e0e705d760b55068ac7a1f"
+    },
+    {
+      "id": "data-g3",
+      "kind": "gate",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g3",
+      "dependencyIDs": [
+        "data-g2"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "89887879667fd5a4a5fd053551a3820b5738bfc1ccbaf147c3940f20ddf9b489"
+    },
+    {
+      "id": "data-g3-practice",
+      "kind": "practice",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g3",
+      "dependencyIDs": [
+        "data-g3"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "ec50a2e061ca3950d358b7c89fd0ee3606e21c6351bda86c2c6365e122fd8b6d"
+    },
+    {
+      "id": "data-g4",
+      "kind": "gate",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g4",
+      "dependencyIDs": [
+        "data-g3"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "f8d98a0f72fc0f2002feecd042e1db92634bfdf945cc6563e979dd540388bdb9"
+    },
+    {
+      "id": "data-g4-practice",
+      "kind": "practice",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g4",
+      "dependencyIDs": [
+        "data-g4"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "577e4776c25b9a6ff0c183fb7f41122a0254e406e0105fac1ee3d62ef706e0eb"
+    },
+    {
+      "id": "data-g5",
+      "kind": "gate",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g5",
+      "dependencyIDs": [
+        "data-g4"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "f0399d7daac5b387134f673243b2ba2d290fbf583519a5176986c94b81d83467"
+    },
+    {
+      "id": "data-g5-practice",
+      "kind": "practice",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g5",
+      "dependencyIDs": [
+        "data-g5"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "03c8807fc93dca4c7f5b5149f21013957e82a0bac5f9bc658a2705bf43055270"
+    },
+    {
+      "id": "data-retail-pipeline",
+      "kind": "capstone",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-retail-pipeline",
+      "dependencyIDs": [
+        "data-g1",
+        "data-g2",
+        "data-g3",
+        "data-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "e8c0781c74f8b41870f74499adb97790b39e80ccc1609e431ed4be1e9702ca71"
+    },
+    {
+      "id": "data-quality-monitor",
+      "kind": "capstone",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-quality-monitor",
+      "dependencyIDs": [
+        "data-g2",
+        "data-g3",
+        "data-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "c962cb439b88ff1706a8e75ac94e18bda1538027e3c93585acd6d8fe12199fe5"
+    },
+    {
+      "id": "data-independent",
+      "kind": "independent-project",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-independent",
+      "dependencyIDs": [
+        "data-g1",
+        "data-g2",
+        "data-g3",
+        "data-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "30bbe21e2a557702f55cf0557a6207171d0276c77f50d15fb4ca4c4db9792967"
+    },
+    {
+      "id": "data-freshness-incident",
+      "kind": "applied-work",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-freshness-incident",
+      "dependencyIDs": [
+        "data-g3",
+        "data-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "2926d00ce2d15b0af1f38784e1325f1c84f25bb17cedcca99a91c5f3b0923341"
+    },
+    {
+      "id": "data-case",
+      "kind": "case",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "attributed first-party report or explicitly labelled documentation",
+      "sha256": "04d9b8566440f0ed7e676795bf7e0be0d2799f9dbda14bd130b927b774fe2e71"
+    },
+    {
+      "id": "data-hiring-example",
+      "kind": "hiring-example",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "dated role/career reference; not an asserted current vacancy",
+      "sha256": "128c9a2978076cbd436df246be0e738a37de730b14da2fe5d8d0be5ca06e5f37"
+    },
+    {
+      "id": "platform-role",
+      "kind": "role",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform",
+      "dependencyIDs": [],
+      "sourceClass": "original role guide informed by handoff; a public original-brief reading",
+      "sha256": "79fbdbe06d0e6926b72c87f0dd00fd057bc90fd31b0986564dc705b164e649c7"
+    },
+    {
+      "id": "platform-g1",
+      "kind": "gate",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1",
+      "dependencyIDs": [],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "6c85509ee0a55c4c2a9a8cb5d100db64228807d3480772b3be546d291f644e23"
+    },
+    {
+      "id": "platform-g1-practice",
+      "kind": "practice",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1",
+      "dependencyIDs": [
+        "platform-g1"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "737b6079e90994aaa3bea41705c84024e4572eab2ec0ab7ee222ce1552592dcd"
+    },
+    {
+      "id": "platform-g2",
+      "kind": "gate",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2",
+      "dependencyIDs": [
+        "platform-g1"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "70e6f7a8db8b8127e8f272fa4ce69244910f34e2903d7e7aec7ebca2b03e7cee"
+    },
+    {
+      "id": "platform-g2-practice",
+      "kind": "practice",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2",
+      "dependencyIDs": [
+        "platform-g2"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "eda6dbbe9d1e9cc72084b4090ddb201785e3e819387e18bd9620f1649cc71210"
+    },
+    {
+      "id": "platform-g3",
+      "kind": "gate",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3",
+      "dependencyIDs": [
+        "platform-g2"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "fc5c6c4bb9a74c1a2b2f96d761a06edcb966909ce3c016358d12e67b21f58f48"
+    },
+    {
+      "id": "platform-g3-practice",
+      "kind": "practice",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3",
+      "dependencyIDs": [
+        "platform-g3"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "6199fc75bf71d819ed665cf028dd802dd8b9101e5915c16fae86bd35a7a9cbba"
+    },
+    {
+      "id": "platform-g4",
+      "kind": "gate",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g4",
+      "dependencyIDs": [
+        "platform-g3"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "5d49ac4a55bd8f52bc72940136f94aabd626652b2f53262b2e9d4a438621c00d"
+    },
+    {
+      "id": "platform-g4-practice",
+      "kind": "practice",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g4",
+      "dependencyIDs": [
+        "platform-g4"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "ce4c2abdd8f71898f72e81fb97b4ef73de691cccdb69816167a9766e8527dfef"
+    },
+    {
+      "id": "platform-g5",
+      "kind": "gate",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g5",
+      "dependencyIDs": [
+        "platform-g4"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "9a2a25b249c664a081a463bd653049529a99c39f42c1a2b7779f2b289e98db32"
+    },
+    {
+      "id": "platform-g5-practice",
+      "kind": "practice",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g5",
+      "dependencyIDs": [
+        "platform-g5"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "ca0322dd74b16ab138507974ca51fd3e524019b43f6916da70308055ed500743"
+    },
+    {
+      "id": "platform-one-command-release",
+      "kind": "capstone",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-one-command-release",
+      "dependencyIDs": [
+        "platform-g1",
+        "platform-g2",
+        "platform-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "a7eb6c5c278e95e5d7369cbe3bad94c4f5b31d8424e6d6f3a2fbadc9cec7b899"
+    },
+    {
+      "id": "platform-reliability-drill",
+      "kind": "capstone",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-reliability-drill",
+      "dependencyIDs": [
+        "platform-g3",
+        "platform-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "23fcdd26b2079f88915f0eacb28a2b371472c79b2b6aae3ca03dc95a1d26455f"
+    },
+    {
+      "id": "platform-independent",
+      "kind": "independent-project",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-independent",
+      "dependencyIDs": [
+        "platform-g1",
+        "platform-g2",
+        "platform-g3",
+        "platform-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "200e5812367e54decb3e374e71beb900fae920fa3adccaa0e4759ddb6b9477c1"
+    },
+    {
+      "id": "platform-recovery-handoff",
+      "kind": "applied-work",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-recovery-handoff",
+      "dependencyIDs": [
+        "platform-g2",
+        "platform-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "75ac700c8d3796745cbc0d0697a1c7460cea9d120c82681651e48b9d65401145"
+    },
+    {
+      "id": "platform-case",
+      "kind": "case",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "attributed first-party report or explicitly labelled documentation",
+      "sha256": "919ae0b209b4185ec34bfc204014700ee29f3dc516afde46a2b9af4b822e809d"
+    },
+    {
+      "id": "platform-hiring-example",
+      "kind": "hiring-example",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "dated role/career reference; not an asserted current vacancy",
+      "sha256": "791b92c15d33e4ecbc7a117ef315ce645f17d54c47b82d2290e70a672d98fa2f"
+    },
+    {
+      "id": "security-role",
+      "kind": "role",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security",
+      "dependencyIDs": [],
+      "sourceClass": "original role guide informed by handoff; a public original-brief reading",
+      "sha256": "4a3376f97998c8df3ebfd72b1237d2cc8bf409dc39d5228bc5f316b00c1b7a37"
+    },
+    {
+      "id": "security-g1",
+      "kind": "gate",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1",
+      "dependencyIDs": [],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "3769b42ff4dc8ccb693fba967168167381d40fb3ac9ba2e400900c7a467f4666"
+    },
+    {
+      "id": "security-g1-practice",
+      "kind": "practice",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1",
+      "dependencyIDs": [
+        "security-g1"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "62a7db5eb3e3474d810aa274b7647a81c447b96a8587bc0e49e2c3e3ddc755fc"
+    },
+    {
+      "id": "security-g2",
+      "kind": "gate",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2",
+      "dependencyIDs": [
+        "security-g1"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "6a896437b575a313f4742f87c6191a19113c630cc9c8212eddef08352387ea22"
+    },
+    {
+      "id": "security-g2-practice",
+      "kind": "practice",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2",
+      "dependencyIDs": [
+        "security-g2"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "313699b03f5dad313180133124a29258eab825df3e43caeb9dedd90f96956937"
+    },
+    {
+      "id": "security-g3",
+      "kind": "gate",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3",
+      "dependencyIDs": [
+        "security-g2"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "7c9a6195b3ecdba84357b903c2cfc8f6c636643238ea7544513f86b04a268bed"
+    },
+    {
+      "id": "security-g3-practice",
+      "kind": "practice",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3",
+      "dependencyIDs": [
+        "security-g3"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "00b71eefe3793231c093378671e97707660c9f8195461792b293030df5440b86"
+    },
+    {
+      "id": "security-g4",
+      "kind": "gate",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g4",
+      "dependencyIDs": [
+        "security-g3"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "b3abc4cf7b20f93f388b85dbe7d3012bb1a74f3d92817800dd10ab24e77069fb"
+    },
+    {
+      "id": "security-g4-practice",
+      "kind": "practice",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g4",
+      "dependencyIDs": [
+        "security-g4"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "12c5bfa76f03cbd6e20f8fe21535ec3c7e9a5cb2b7c04461d830d327b217e8b0"
+    },
+    {
+      "id": "security-g5",
+      "kind": "gate",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g5",
+      "dependencyIDs": [
+        "security-g4"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "469566561343a19fda4765337d19221f54313ab5a6f0e1106b2a831e9534be20"
+    },
+    {
+      "id": "security-g5-practice",
+      "kind": "practice",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g5",
+      "dependencyIDs": [
+        "security-g5"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "07bb430f6a4b5ebe68e11768949bbf6b0b2efe93c113cecd8a4ca90ac73db200"
+    },
+    {
+      "id": "security-document-portal",
+      "kind": "capstone",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-document-portal",
+      "dependencyIDs": [
+        "security-g1",
+        "security-g2",
+        "security-g3"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "54377a67d3e01ca1ac54dd992cbc8602665abd8102a2ed672b3c3c2b15e74afc"
+    },
+    {
+      "id": "security-ci-defensive",
+      "kind": "capstone",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-ci-defensive",
+      "dependencyIDs": [
+        "security-g2",
+        "security-g3",
+        "security-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "83b0e1447c5be3db11a125b548465f68042eb0c4e8bc9e137ca9e2a2c702bbdb"
+    },
+    {
+      "id": "security-independent",
+      "kind": "independent-project",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-independent",
+      "dependencyIDs": [
+        "security-g1",
+        "security-g2",
+        "security-g3",
+        "security-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "811122eee272c33776d9b503bdc6d7be30d8928d05087995736af824cff02812"
+    },
+    {
+      "id": "security-access-review",
+      "kind": "applied-work",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-access-review",
+      "dependencyIDs": [
+        "security-g1",
+        "security-g3",
+        "security-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "689e6e1a2d3c209974c3b4de6fd0f93a221d630600442d77482e2982d1765668"
+    },
+    {
+      "id": "security-case",
+      "kind": "case",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "attributed first-party report or explicitly labelled documentation",
+      "sha256": "654418a85e00080908be0bbde07f4294d547b0b1ade68b29b52996e7f9661a14"
+    },
+    {
+      "id": "security-hiring-example",
+      "kind": "hiring-example",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "dated role/career reference; not an asserted current vacancy",
+      "sha256": "b5a17b033a059845aeea05d5da87350910b8f9bdc3d8bb9937291dd6637d2e6e"
+    },
+    {
+      "id": "embedded-role",
+      "kind": "role",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded",
+      "dependencyIDs": [],
+      "sourceClass": "original role guide informed by handoff; a public original-brief reading",
+      "sha256": "377c3ddcbcb1384bc1d22679c340b98538dceae7a6039e146acb22469badeb18"
+    },
+    {
+      "id": "embedded-g1",
+      "kind": "gate",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1",
+      "dependencyIDs": [],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "f485b4f0ec8bce4ff8076987ebe37dd3d8d708e355a90e28bdbd489a1dded74e"
+    },
+    {
+      "id": "embedded-g1-practice",
+      "kind": "practice",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1",
+      "dependencyIDs": [
+        "embedded-g1"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "08edf9f2b9fc8f90974c1eddd113cb1b88a843c7efb75e12df61ec3005fbd800"
+    },
+    {
+      "id": "embedded-g2",
+      "kind": "gate",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2",
+      "dependencyIDs": [
+        "embedded-g1"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "0b4320f8606f658f633112ced987d1ec032b062d6efe2b1027ad1e8190f13dcd"
+    },
+    {
+      "id": "embedded-g2-practice",
+      "kind": "practice",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2",
+      "dependencyIDs": [
+        "embedded-g2"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "165b14265f5c341b201a7909850a0c29f2dfcae64451d39ad1b5e756675dd750"
+    },
+    {
+      "id": "embedded-g3",
+      "kind": "gate",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g3",
+      "dependencyIDs": [
+        "embedded-g2"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "2cd64422efbefea46ba6ec704d7718d650e288decdb00dc2ec195f5366acae2b"
+    },
+    {
+      "id": "embedded-g3-practice",
+      "kind": "practice",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g3",
+      "dependencyIDs": [
+        "embedded-g3"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "7885768800515f98215371dd05c4a78330379ead9b90c8484bfe3e18f195d09e"
+    },
+    {
+      "id": "embedded-g4",
+      "kind": "gate",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g4",
+      "dependencyIDs": [
+        "embedded-g3"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "a7ec6f9224331efb7a25930253f3f48ef32f76017551f65b75cd387c839b67e9"
+    },
+    {
+      "id": "embedded-g4-practice",
+      "kind": "practice",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g4",
+      "dependencyIDs": [
+        "embedded-g4"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "1699fce8b3f894bb14b05dbd201f1450c429902fc96dc924d936e22a0534a44e"
+    },
+    {
+      "id": "embedded-g5",
+      "kind": "gate",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g5",
+      "dependencyIDs": [
+        "embedded-g4"
+      ],
+      "sourceClass": "original lesson + labeled primary source",
+      "sha256": "5ccc79e930be274b53ae6cbd455c7233d5535b02d37bf936470ddebe6ddca403"
+    },
+    {
+      "id": "embedded-g5-practice",
+      "kind": "practice",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g5",
+      "dependencyIDs": [
+        "embedded-g5"
+      ],
+      "sourceClass": "original synthetic problem; private-pilot reuse only",
+      "sha256": "e431298e8d9d3236c471b072e0dff34aa1592563800524ee8185914e36521834"
+    },
+    {
+      "id": "embedded-environment-monitor",
+      "kind": "capstone",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-environment-monitor",
+      "dependencyIDs": [
+        "embedded-g1",
+        "embedded-g2",
+        "embedded-g3",
+        "embedded-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "c6d617a561335594dc6c721c0fa14c605bd465797b7ac34cf75bcbe5c759e543"
+    },
+    {
+      "id": "embedded-benign-indoor-map",
+      "kind": "capstone",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-benign-indoor-map",
+      "dependencyIDs": [
+        "embedded-g2",
+        "embedded-g3",
+        "embedded-g4",
+        "embedded-g5"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "7224104e81b9d3a686eed5e2dfe391628e3bee52302e683a5bfce3f074b6cbb7"
+    },
+    {
+      "id": "embedded-independent",
+      "kind": "independent-project",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-independent",
+      "dependencyIDs": [
+        "embedded-g1",
+        "embedded-g2",
+        "embedded-g3",
+        "embedded-g4",
+        "embedded-g5"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "79da9fc99f781920ff133a1e0b5690796a24720aff2f98b5c51cb1faf60965c1"
+    },
+    {
+      "id": "embedded-telemetry-handoff",
+      "kind": "applied-work",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-telemetry-handoff",
+      "dependencyIDs": [
+        "embedded-g2",
+        "embedded-g3",
+        "embedded-g4"
+      ],
+      "sourceClass": "original brief and reproducible fixture",
+      "sha256": "a6c528f1c8c766eb018f7993ddb62ae1120dd7cf1967b83a8980d956ac858753"
+    },
+    {
+      "id": "embedded-case",
+      "kind": "case",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "attributed first-party report or explicitly labelled documentation",
+      "sha256": "32bab7d0f1911a233c2c06168723722514f5df52c52a28ca866f386a6122b292"
+    },
+    {
+      "id": "embedded-hiring-example",
+      "kind": "hiring-example",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=field",
+      "dependencyIDs": [],
+      "sourceClass": "dated role/career reference; not an asserted current vacancy",
+      "sha256": "061036e8a84f39240cd107993a87fb16ca7db8efb1a91a7a5dfcdc072bd1b33e"
+    }
+  ],
+  "observations": {
+    "backend": {
+      "depth": "pilot",
+      "gates": 4,
+      "practice": 4,
+      "capstones": 2,
+      "independentProjects": 1,
+      "appliedWork": 1,
+      "edgeChecks": 7,
+      "rubricCriteria": 8,
+      "case": "company-case",
+      "hiringExample": "program-announcement"
+    },
+    "fde": {
+      "depth": "pilot",
+      "gates": 5,
+      "practice": 5,
+      "capstones": 2,
+      "independentProjects": 1,
+      "appliedWork": 1,
+      "edgeChecks": 7,
+      "rubricCriteria": 8,
+      "case": "company-case",
+      "hiringExample": "program-announcement"
+    },
+    "ai": {
+      "depth": "pilot",
+      "gates": 5,
+      "practice": 5,
+      "capstones": 2,
+      "independentProjects": 1,
+      "appliedWork": 1,
+      "edgeChecks": 7,
+      "rubricCriteria": 8,
+      "case": "company-case",
+      "hiringExample": "historical-profile"
+    },
+    "data": {
+      "depth": "starter",
+      "gates": 5,
+      "practice": 5,
+      "capstones": 2,
+      "independentProjects": 1,
+      "appliedWork": 1,
+      "edgeChecks": 7,
+      "rubricCriteria": 8,
+      "case": "project-history",
+      "hiringExample": "posting-reference"
+    },
+    "platform": {
+      "depth": "starter",
+      "gates": 5,
+      "practice": 5,
+      "capstones": 2,
+      "independentProjects": 1,
+      "appliedWork": 1,
+      "edgeChecks": 7,
+      "rubricCriteria": 8,
+      "case": "documented-pattern",
+      "hiringExample": "posting-reference"
+    },
+    "security": {
+      "depth": "starter",
+      "gates": 5,
+      "practice": 5,
+      "capstones": 2,
+      "independentProjects": 1,
+      "appliedWork": 1,
+      "edgeChecks": 7,
+      "rubricCriteria": 8,
+      "case": "company-case",
+      "hiringExample": "historical-profile"
+    },
+    "embedded": {
+      "depth": "starter",
+      "gates": 5,
+      "practice": 5,
+      "capstones": 2,
+      "independentProjects": 1,
+      "appliedWork": 1,
+      "edgeChecks": 7,
+      "rubricCriteria": 8,
+      "case": "company-case",
+      "hiringExample": "historical-profile"
+    }
+  }
+}

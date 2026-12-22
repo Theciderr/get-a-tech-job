@@ -32,21 +32,21 @@ function careerLinks(ctx,pathId){
  return '<nav class="career-entry-nav actions" aria-label="Career stage">'+link("#/career?mode=first&step=5"+tail,"Ready to apply?","button secondary")+link("#/career?mode=grow"+tail,"Grow while working","button ghost")+'</nav>';
 }
 function home(ctx){
- const tracks=Array.isArray(ctx.tracks)?ctx.tracks:[];
  const predicate=current(ctx);
  return '<div class="field-welcome"><div class="welcome-spread"><section class="welcome-hero" aria-labelledby="welcome-title">'+
- '<p class="eyebrow">FIELDWORK / CAREER START</p><h1 id="welcome-title">From zero to<em>your first tech role.</em></h1>'+
- '<p class="welcome-lede">Try a real decision, learn the basics, build proof, and apply when you’re ready.</p>'+
- '<div class="welcome-stage-actions actions">'+link("#/career?mode=first&step=1","Start from zero","button primary")+link("#/career?mode=grow","Grow while working","button secondary")+link("#/career?mode=first&step=5","Already have work to show?","welcome-atlas-link")+'</div>'+
- '<p class="welcome-reassurance">Start with a shop puzzle. No code or setup needed.</p>'+
- '<div class="welcome-intro-actions"><button type="button" class="welcome-start-button" data-welcome-jump>Try the shop puzzle <span aria-hidden="true">↓</span></button>'+link("#/atlas","Explore all paths","welcome-atlas-link")+'</div></section>'+
+ '<p class="eyebrow">FIELDWORK / ENGINEERING CAREERS</p><h1 id="welcome-title">From zero to<em>your first tech role.</em></h1>'+
+ '<p class="welcome-lede">Explore seven paths through the work engineers actually do. Learn one skill, test it, then build something you can explain to an interviewer.</p>'+
+ '<div class="welcome-stage-actions actions">'+link("#/atlas","Choose a path","button primary")+'<button type="button" class="welcome-atlas-link welcome-sample-jump" data-welcome-jump>Try the quick sample ↓</button></div>'+
+ '<p class="welcome-reassurance">New to this? No code or setup needed for the sample.</p></section>'+
  '<section id="welcome-case" class="welcome-case" aria-labelledby="welcome-case-title">'+caseBody(predicate)+'</section></div>'+
+ '<section class="welcome-route-map" aria-labelledby="welcome-map-title"><header><p class="eyebrow">HOW IT WORKS</p><h2 id="welcome-map-title">One path. Work you can show.</h2></header><ol>'+
+ '<li><small>01 / CHOOSE</small><h3>Find a role you like.</h3><p>Compare the daily work before committing to a path.</p></li>'+
+ '<li><small>02 / LEARN</small><h3>Follow the skill map.</h3><p>Read a worked example, try the guided steps, then check a new case.</p></li>'+
+ '<li><small>03 / BUILD</small><h3>Keep your evidence.</h3><p>Build a project, record what happened, and use it to prepare for a real role.</p></li></ol></section>'+
  '<details class="welcome-start-options"><summary>Not sure where to start?</summary><div class="welcome-intent-grid">'+
- '<article><h3>Find work you’d enjoy</h3><p>Pick an interest and see which paths use it.</p>'+link("#/explore","Use the path finder")+'</article>'+
- '<article><h3>Compare the paths</h3><p>See what people build, what to learn, and what to try.</p>'+link("#/atlas","Open the path catalogue")+'</article>'+
- '<article><h3>Make time to try one</h3><p>Set aside a little time and get a plan you can adjust.</p>'+link("#/plan","Make a study plan")+'</article></div></details>'+
- '<section class="welcome-directory" aria-labelledby="welcome-directory-title"><header><div><p class="eyebrow">INDEX / CAREER PATHS</p><h2 id="welcome-directory-title">The path catalogue</h2></div><p>Select a path to see the work, lessons, and practice labs.</p></header>'+
- '<ul>'+tracks.map((t,i)=>'<li><a href="'+text(route(ctx,t))+'"><span class="welcome-index" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+text(t.name)+'</strong><small>'+text(plain[t.id]||t.tagline)+'</small></span><span class="welcome-arrow" aria-hidden="true">↗</span></a></li>').join("")+'</ul></section></div>';
+ '<article><h3>Choose by interest</h3><p>Start with the kind of problem you want to solve.</p>'+link("#/explore","Try the path finder")+'</article>'+
+ '<article><h3>New to coding</h3><p>Try a first exercise with files, inputs and outputs.</p>'+link("#/career?mode=first&step=2","Try the foundations exercise")+'</article>'+
+ '<article><h3>Already working</h3><p>Fit longer-term skill building around your job.</p>'+link("#/career?mode=grow","Grow while working")+'</article></div></details></div>';
 }
 function onClick(e,ctx){
  const intro=e.target?.closest?.("[data-welcome-jump]");
