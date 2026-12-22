@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const w={};const cx=vm.createContext({window:w,Date});
+for(const f of ['data.js','rhythm.js','practice-bank.js','practice.js','today.js','home-state.js','home-return.js'])vm.runInContext(fs.readFileSync(new URL(f,import.meta.url),'utf8'),cx);
+const state={version:1,last:'backend',paths:{},prefs:{shortlist:['ai']},settings:{}},c={state,tracks:w.TRACKS,esc:String,action:(a,b)=>'<a href="'+a+'">'+b+'</a>'};
+const use=()=>w.FieldReturning.slot(c,w.FieldHomeState.resolve(w.TRACKS,state));
+assert.equal(use().label,'Explore this path');assert.equal(use().href,'#/path/ai/overview');
+state.paths.ai={notes:{'0-1':'A saved question'}};assert.equal(use().href,'#/path/ai/learn?checkpoint=0-1');
+state.paths.ai={evidence:[{id:'x',title:'Evidence',note:'Result',url:''}]};assert.equal(use().href,'#/path/ai/projects');
+state.paths.ai={};state.settings.planner={path:'ai',goal:'portfolio',minutes:15,days:2,planning:false};assert.equal(use().label,'Review your plan');
+state.paths.backend={sessions:{active:{started:'2025-03-01T00:00:00.000Z',budget:15,checkpoint:'0-0'},history:[]}};state.paths.data={sessions:{active:{started:'2025-03-03T00:00:00.000Z',budget:30,checkpoint:'1-0'},history:[]}};assert.equal(use().href,'#/session?path=data');
+state.paths.fde={practice:{'1':{last:'2025-01-01',due:'2025-01-02',attempts:1,level:0,outcome:'miss'}}};
+assert.equal(use().href,'#/practice?path=fde&checkpoint=1-1');assert.match(w.FieldReturning.home(c,w.FieldHomeState.resolve(w.TRACKS,state)),/href="#\/start"/);
+console.log('PASS saved-interest honest copy, paused plan, exact note and project destinations; due before latest active session and safe beginner preview.');

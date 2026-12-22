@@ -1,0 +1,30 @@
+/* Small optional inset, with native keyboard behavior and a visible disclosure marker. */
+.field-starter-help,.field-starter-next{
+  --starter-ink:#332943;--starter-muted:#544960;--starter-line:#cbbcae;
+  min-width:0;margin-block:.7rem;box-sizing:border-box;
+  color:var(--starter-ink);border:1px solid var(--starter-line);border-radius:8px;
+  background:#f9f3e9;overflow-wrap:anywhere;
+}
+.field-starter-help>summary{
+  display:list-item;align-content:center;box-sizing:border-box;min-height:44px;
+  padding:.55rem .7rem;cursor:pointer;color:var(--starter-ink);line-height:1.3;
+  font-size:.92rem;font-weight:700;
+}
+.field-starter-help>summary::marker{color:#654888}
+.field-starter-help>summary:hover{background:#f0e8d7;border-radius:7px}
+.field-starter-inner{padding:0 .75rem .6rem;color:var(--starter-muted)}
+.field-starter-inner p,.field-starter-next>p{margin:.2rem 0 .55rem}
+.field-starter-help dl{margin:.25rem 0 0}
+.field-starter-help dt{font-weight:700;color:var(--starter-ink)}
+.field-starter-help dd{margin:0 0 .35rem}
+.field-starter-help dd:last-child{margin-bottom:0}
+.field-starter-next{padding:.6rem .75rem;background:#f2ecd9}
+.field-starter-next h4{font-size:1.02rem;line-height:1.28;margin:0 0 .3rem}
+.field-starter-next>.field-starter-help{margin:0;background:#fffbf2}
+.field-starter-link{
+  display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;
+  color:#4d326a;font-weight:700;text-underline-offset:.16em;
+}
+.field-starter-help>summary:focus-visible,.field-starter-link:focus-visible{
+  outline:2px solid #68478c;outline-offset:2px;
+}

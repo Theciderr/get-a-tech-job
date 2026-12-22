@@ -70,6 +70,11 @@ function sample(ctx){
  return '<section class="atlas-live" aria-labelledby="atlas-live-title"><div class="specimen-caption"><span class="eyebrow">BENCH TEST / 01</span><span class="specimen-light">Interactive</span></div><div class="sample-plate" aria-hidden="true">'+(window.FieldVisuals?.plate?.()||'')+'</div><h2 id="atlas-live-title">One event, two deliveries.</h2><p>Deliver this order, then replay it. Does the system create it twice?</p><dl class="atlas-live-metrics"><div><dt>Event ID</dt><dd><code>evt-order-001</code></dd></div><div><dt>Deliveries</dt><dd id="atlas-live-deliveries">'+sampleDeliveries+'</dd></div><div><dt>Orders created</dt><dd id="atlas-live-orders">'+(sampleDeliveries>0?1:0)+'</dd></div></dl><p id="atlas-live-log" class="atlas-live-log" aria-live="polite" aria-atomic="true">'+sampleStatus()+'</p><div class="atlas-live-actions actions"><button type="button" class="button primary" data-atlas-deliver>'+ (sampleDeliveries?"Replay same event":"Deliver event")+'</button><button type="button" class="button ghost" data-atlas-reset'+(sampleDeliveries?'':' disabled')+'>Reset</button></div>'+(fde?'<a class="atlas-live-link" href="'+attr(ctx,alias(ctx,fde,"lab"))+'">Open full practice lab <span aria-hidden="true">↗</span></a>':'')+'</section>';
 }
 function home(ctx){
+ if(window.FieldHomeState&&window.FieldWelcome&&window.FieldReturning){
+  if(window.FIELDWORK_HOSTED&&window.FieldworkSync?.status?.().mode==="loading")return '<section id="home-restore" class="home-restore" aria-live="polite"><div class="eyebrow">FIELDWORK / ENGINEERING CAREERS</div><h1>Opening your workspace…</h1><p>Checking whether you have saved progress.</p>'+ctx.action("#/start","Preview the beginner introduction","secondary")+'</section>';
+  const returning=window.FieldHomeState.resolve(ctx.tracks,ctx.state);
+  return returning.returning?window.FieldReturning.home(ctx,returning):window.FieldWelcome.home(ctx);
+ }
  const next=nextPath(ctx);
  const cp=next.t&&stage(ctx,next.t);
  const start=next.t?ctx.action(cp?alias(ctx,next.t,"learn")+"?checkpoint="+cp.id:alias(ctx,next.t,"projects"),cp?"Continue learning":"Open project studio"):ctx.action("#/explore","Find a starting path");

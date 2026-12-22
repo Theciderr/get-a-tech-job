@@ -17,7 +17,7 @@ test("indexes each public path, lesson deep link, rehearsal brief, practice lab,
  assert.equal(count("Path"),7);
  assert.equal(count("Practice lab"),7);
  assert.equal(count("Review brief"),7);
- assert.equal(count("Workspace"),9);assert.equal(count("Decision case"),21);
+ assert.equal(count("Workspace"),10);assert.equal(count("Decision case"),21);
  assert.equal(new Set(list.map(x=>x.href)).size,list.length);
  for(const t of w.TRACKS){
   const base="#/path/"+t.id;

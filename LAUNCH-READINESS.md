@@ -1,5 +1,9 @@
 # Release decision: private learner pilot, not public launch
 
+## V7 release delta
+
+Beginner Home: one unsaved shop-order sample before selecting a career, with optional guided continuation and no progress writes from the demonstration. A private Site may require its authorized owner to sign in before entering; the standalone app and review board don't. Returning Home reads existing workspace state and does not add new database columns, snapshot fields, tracking, or preferences. The learning path, evidence rules, account isolation and V6 review schedule are unchanged. Passing functional and browser checks is not a measured increase in learner activation. See `V7-QA.md` for viewport evidence and `BETA-PILOT.md` for the consent-based next test.
+
 ## V6 release delta
 
 **Private-pilot GO candidates:** answer-first original case bank, specific feedback, deterministic paired experiments, review dates and exact lesson links. See `PLATFORM-BENCHMARK.md` for the evidence behind the choice and `V6-QA.md` for actual checks. The 1/3/7-day intervals are simple product defaults, not a validated psychometric instrument. The cases do not execute submitted code, run an actual model or grade an engineering portfolio. No notifications are sent.

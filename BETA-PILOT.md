@@ -40,3 +40,7 @@ Use observed obstacles to set the visual hierarchy: make the next task the prima
 
 ## V6 observation task
 Ask a consenting tester to open a new decision case, predict before looking at feedback, and explain *why* one distractor fails. On a paired case, ask them to change exactly one input and say what should stay invariant. Can they locate the companion lesson and tell you when a retry is due? Repeat an unscored extra attempt: the date should not move. If you test at a later date, use a different synthetic example to distinguish recognition from transfer. Do not equate correct selections with professional proficiency; do not ask for real private account backups.
+
+
+## V7: a first-minute onboarding test (no analytics)
+Use the standalone reviewer board with a fresh workspace and give only this prompt: **“You’re curious about an engineering career. What would you try first?”** Before helping, ask what they think Fieldwork offers. Note the first chosen action, whether the two numbers make sense, their explanation after the sample, whether they can find a full case or the seven paths, and the first confusing phrase. After they record a full case, revisit Home and ask what is saved. Ask for a concise improvement with their device and viewport. Do not collect account data, associate observer notes with an identifiable learner without consent, or interpret tapping the expected choice as career readiness. Scrolling and keyboard focus are interaction details, not learning completions.

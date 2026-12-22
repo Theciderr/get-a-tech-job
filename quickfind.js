@@ -2,6 +2,7 @@
 (function(host){
 "use strict";
 const pages=[
+ ["Beginner introduction","#/start","Try a no-code order puzzle before choosing an engineering path","start home welcome shop first sample beginner puzzle"],
  ["Decision practice","#/practice","Predict, check the worked trace, and revisit due cases","quiz practise recall review drills scenarios decision cases today spaced retrieval wrong hint"],
  ["Study plan","#/plan","Planner · Choose milestones and a study cadence","weekly sprint schedule roadmap learning goals"],
  ["Session desk","#/session","Run today’s focused practice session","today timer start session workbench practice timebox"],

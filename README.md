@@ -1,19 +1,26 @@
-# Fieldwork · Engineering Field Manual (v6)
+# Fieldwork · Engineering Field Manual (v7)
 
-> **Public source snapshot v6.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> **Public source snapshot v7.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
 > Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
 
-A private, practice-first engineering learning platform. V6 adds 21 original engineering decision cases, seven controllable worked examples, transparent retrieval scheduling and a single Today recommendation, preserving V5’s session desk, curriculum, search, planning, learner notebooks and project evidence. Existing account data and backups remain readable, with no database or identity migration. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
+A private, practice-first engineering learning platform. V7 adds a beginner-first Home with an unsaved receipt puzzle and a separate personalized return view. It preserves V6’s 21 original engineering decision cases, seven controllable worked examples, transparent retrieval scheduling and a single Today recommendation, preserving V5’s session desk, curriculum, search, planning, learner notebooks and project evidence. Existing account data and backups remain readable, with no database or identity migration. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
 
-## Start with one real decision
-On Home, select **Try a decision case**. Read the partner-event fixture and predict the behavior before opening the worked explanation. Change the number of duplicate deliveries, compare the baseline, then visit the actual FDE lesson. Stock races, model evaluation, data grain, SLO thresholds, scoped permissions, and stale sensor readings have separate paired experiments. Controls use synthetic data, not a remote compiler or an AI model.
+## Start here on V7
+Open **Home**, or go to `#/start` if this browser already has saved work. Compare the two message labels and receipt numbers, then choose how many orders the shop should record. The sample explains either choice immediately. It does not write progress, award a credential, start a timer or require a career survey. Select **Try the full practice case** to make an actual scheduled practice attempt. Use the optional plain-language case glossary, then open the linked lesson. Learning the concept here requires no programming environment; implementing all later exercises may need local tools.
+
+You can instead browse any of the seven paths or open **Not sure where to start?**. Actual saved work leads back to a relevant session, lesson, plan or project. A bookmark alone says **Explore this path**, not **Resume**. On a private hosted Site, existing access controls still apply. The standalone HTML and disposable reviewer board need no account.
+
+See **ONBOARDING-REVIEW.md** and **V7-QA.md** for the observed problems, changes and real-browser findings. These observations do not establish conversion or learning gains.
+
+## The V6 case introduced by the V7 sample
+From the V7 sample, select **Try the full practice case**. Read the partner-event fixture and predict the behavior before opening the worked explanation. Change the number of duplicate deliveries, compare the baseline, then visit the actual FDE lesson. Stock races, model evaluation, data grain, SLO thresholds, scoped permissions, and stale sensor readings have separate paired experiments. Controls use synthetic data, not a remote compiler or an AI model.
 
 A recorded miss or hinted correct answer schedules a retry for tomorrow; first unaided recall schedules three days, the next scheduled successful recall seven days. An early repeat does not change your date or increase your scheduled-attempt count. Opening a hint on this visit affects the outcome; this is voluntary study, not an exam or identity-proctored assessment. Nothing automatically completes a lesson or publishes portfolio evidence. Open **Workspace** for a recommended next action or use **Find → Decision practice** for all paths.
 
 **Read the comparison:** [open the printable HTML report](offline/platform-benchmark.html) or read [PLATFORM-BENCHMARK.md](PLATFORM-BENCHMARK.md). It compares 14 first-party references, explains what was reused as a pattern rather than copied, and identifies capabilities not implemented. See [V6-QA.md](V6-QA.md) for release checks and [LAUNCH-READINESS.md](LAUNCH-READINESS.md) for pilot limits.
 
 ## Other learner workflows
-1. Choose **Build a study plan** on Home. Pick a path and time budget, or skip directly to Discover.
+1. Open **Study plan** from the footer, Find, or optional **Not sure where to start?** tools. Pick a path and time budget, or skip directly to Discover.
 2. Go to **Session desk**, start a session, then open the linked guided lesson. Do one concrete step and record what you observed. Use **Save note** before closing the tab.
 3. Return to Home or the learning desk and resume the session. **Finish and log session** keeps your private observation; it does not certify learning or complete a checkpoint. A separate lesson proof is required.
 4. Use the global **Find** button (Ctrl/Cmd+K) to reach an exact lesson, lab, or review bench. On the bench, partial drafts stay private; add a complete, self-checked result and decision to the portfolio only when you choose.
@@ -50,6 +57,7 @@ The app is plain HTML/CSS/JavaScript. Node.js **24+** and Python **3.9+** run th
 For the source preview, visit http://127.0.0.1:8000. For the full local demo, visit http://127.0.0.1:8080. The demo server allows only loopback requests, trusts no incoming identity headers, and uses a fixed synthetic learner label. Its `.dev-data/` database contains your local demo work and should not be shared. To try an isolated synthetic learner, stop the process and run with a different label. **Never expose the development server to a network or use it for real sign-ins.** No public server should accept caller-supplied identity headers.
 
 ## Source map
+- `home-state.js`, `home-return.js`, `welcome.js`, `starter-context.js`: read-only first-visit/return classification, the ephemeral sample, relevant saved-work continuation and context for the linked full case.
 - `practice-bank.js`, `practice.js`, `counterfactual.js`, `today.js`: original curated fixtures, transparent scheduling and learner feedback, paired parameter changes and one grounded next action.
 - `planner.js`, `sessions.js`, `rhythm.js`: time-budgeted work queue, journaled active/finished sessions, and summaries derived from stored learner records.
 - `challenges.js`, `rehearsal.js`, `pilot.js`, `quickfind.js`: practical assessment briefs, deliberate portfolio promotion, local product tour/feedback export, and a keyboard-accessible content index.
