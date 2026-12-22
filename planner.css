@@ -7,7 +7,7 @@
  box-shadow:0 6px 18px #2721390c;margin-block:16px;overflow-wrap:anywhere;
 }
 .planner-head{display:flex;align-items:start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:17px}
-.planner-head h2{font-family:var(--serif);font-size:clamp(1.72rem,3.8vw,2.95rem);line-height:.99;margin:5px 0 8px;letter-spacing:-.04em}
+.planner-head h1{font-family:var(--serif);font-size:clamp(1.72rem,3.8vw,2.95rem);line-height:.99;margin:5px 0 8px;letter-spacing:-.04em}
 .planner-lede{max-width:68ch;color:var(--muted);font-size:.94rem}
 .planner-stamp,.planner-duration{
  color:#463151;background:#efe3ef;border:1px solid #d3bfd6;border-radius:4px;

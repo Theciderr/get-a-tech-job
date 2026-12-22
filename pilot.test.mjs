@@ -14,6 +14,10 @@ const selectors={"[data-pilot-step]":render,"#pilot-current-title":heading,"#pil
 const host={innerHTML:"",addEventListener:(k,fn)=>events[k]=fn,querySelector:q=>selectors[q]};
 const dispose=window.FieldPilot.mount(host,{navigate:h=>routes.push(h)});
 assert.match(host.innerHTML,/Nothing is submitted or saved/);
+for(const href of ["#/plan","#/session","#/path/backend/review"])assert.ok(host.innerHTML.includes('href="'+href+'"'));
+assert.match(host.innerHTML,/Workspace backup/);assert.match(host.innerHTML,/Portfolio export/);
+assert.match(host.innerHTML,/leaves out private applications and interview notes/);
+assert.match(host.innerHTML,/<option>Review bench<\/option>/);assert.match(host.innerHTML,/<option>Session desk<\/option>/);
 assert.match(host.innerHTML,/aria-describedby="pilot-comment-hint"/);
 assert.match(render.innerHTML,/Step 1 of 3/);assert.match(render.innerHTML,/Discover/);
 const click=value=>events.click({target:{closest:sel=>sel==="[data-pilot-action]"?{dataset:{pilotAction:value}}:null}});

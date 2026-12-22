@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);
+globalThis.window={};
+require("./data.js");
+require("./learning.js");
+require("./sessions.js");
+require("./planner.js");
+const {TRACKS,LEARNING,FieldSessions:S,FieldPlanner:P}=window;
+for(const t of TRACKS){
+ const checks={"0-0":true,"1-0":true};
+ const next=S.nextCheckpoint(t,{checks});
+ assert.equal(next.id,"0-1");
+ assert.equal(next.first,LEARNING[t.id].lessons[1].steps[0]);
+ assert.equal(next.check,LEARNING[t.id].lessons[1].check);
+ assert.equal(S.nextCheckpoint(t,{checks:Object.fromEntries(["0-0","0-1","1-0","1-1","2-0","2-1"].map(k=>[k,true]))}),null);
+}
+const t=TRACKS[0], a="2026-04-02T10:20:30.000Z", z="2026-04-02T10:25:30.000Z", fresh=S.readSession({});
+const s=S.startSession(fresh,t,"0-0",30,a);
+assert.deepEqual(s,{active:{checkpoint:"0-0",started:a,budget:30,working:"",next:""},history:[]});
+assert.equal(S.startSession(s,t,"0-0",30,a),null);
+assert.equal(S.startSession(fresh,t,"3-0",30,a),null);
+assert.equal(S.startSession(fresh,t,"0-0",20,a),null);
+assert.equal(S.startSession(fresh,t,"0-0",30,"2026-02-30T10:20:30.000Z"),null);
+assert.equal(S.updateSession(s,"  ","test",true,z),null);
+assert.equal(S.updateSession(s,"Useful","test",true,"2026-04-02T10:15:30.000Z"),null);
+const note=S.updateSession(s,"A".repeat(500),"B".repeat(200),false,z);
+assert.equal(note.active.working.length,450);assert.equal(note.active.next.length,180);
+assert.equal(note.active.started,a);assert(!("ended" in note.active));
+const end=S.updateSession({...s,history:Array.from({length:12},()=>({...s.active,ended:z}))},"Captured a 404 from the missing item.","Add a 400 test.",true,z);
+assert.equal(end.active,null);assert.equal(end.history.length,12);assert.equal(end.history[0].ended,z);assert.equal(end.history[0].checkpoint,"0-0");
+assert.equal(S.chosen(TRACKS,{last:"ai",settings:{planner:{path:"fde"}}},"embedded"),"embedded");
+assert.equal(S.chosen(TRACKS,{last:"ai",settings:{planner:{path:"fde"}}},"bad-path"),"fde");
+assert.equal(S.chosen(TRACKS,{last:"ai"}),"ai");
+const host={innerHTML:"",contains(){return true;},querySelector(){return null;},addEventListener(){},removeEventListener(){}};
+S.mount(host,{tracks:TRACKS,state:{last:"backend",paths:{backend:{sessions:note},ai:{sessions:s}}},saveSession(){},navigate(){}});
+assert.match(host.innerHTML,/ACTIVE CHECKPOINT/);assert.match(host.innerHTML,/Resume Applied AI/);
+assert.match(host.innerHTML,/Finish and log session/);assert.match(host.innerHTML,/do not appear in portfolio exports/);
+P.mount(host,{tracks:TRACKS,state:{last:"backend",prefs:{interest:"ai"}},profile:null,saveProfile(){},navigate(){}});
+assert.match(host.innerHTML,/<h1 id="planner-title">/);assert.match(host.innerHTML,/Skip setup for now/);assert.match(host.innerHTML,/value="ai" selected/);
+P.mount(host,{tracks:TRACKS,state:{},profile:{path:"backend",goal:"explore",minutes:30,days:3,planning:true},saveProfile(){},navigate(){}});
+assert.match(host.innerHTML,/#\/session\?path=backend/);
+console.log("PASS: all 7 lesson first-action/acceptance bindings; true progress filtering; reloadable draft, log, archive bound, path priority, private UI and planner session link.");
+
+const later=S.startSession(fresh,TRACKS[2],"0-0",15,"2026-04-02T11:20:30.000Z");
+const two={last:"data",settings:{planner:{path:"fde"}},paths:{backend:{sessions:s},ai:{sessions:later}}};
+assert.equal(S.chosen(TRACKS,two,null),"ai");assert.equal(S.chosen(TRACKS,two,"backend"),"backend");
+console.log("PASS: generic desk resumes most recent open session, explicit path overrides.");

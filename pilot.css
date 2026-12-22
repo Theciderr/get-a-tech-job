@@ -57,3 +57,9 @@
  .pilot-steps li{font-size:.77rem}
 }
 
+
+.pilot-data-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 4px}
+.pilot-data-types>div{padding:9px 10px;border-block-start:1px solid var(--pilot-line)}
+.pilot-data-types dt{font-weight:700}
+.pilot-data-types dd{margin:4px 0 0;color:var(--muted,#574b63);font-size:.9rem}
+@media(max-width:640px){.pilot-data-types{grid-template-columns:minmax(0,1fr);gap:4px}}

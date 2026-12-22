@@ -32,6 +32,23 @@ const rehearsal=v=>shape(v,{
   next:v=>text(v,180),
   checks:v=>array(v,3,bool)&&v.length===3
 },['observation','decision','next','checks']);
+const canonicalTime=v=>{
+  if(!text(v,24,24)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v))return false;
+  const ms=Date.parse(v);
+  return Number.isFinite(ms)&&new Date(ms).toISOString()===v;
+};
+const journalFields={
+  checkpoint:v=>typeof v==='string'&&checkpoint(v),
+  started:canonicalTime,
+  budget:yes([15,30,60]),
+  working:v=>text(v,450),
+  next:v=>text(v,180)
+};
+const activeSession=v=>v===null||shape(v,journalFields,Object.keys(journalFields));
+const finishedSession=v=>shape(v,{
+  ...journalFields,working:v=>text(v,450,1)&&v.trim().length>0,ended:canonicalTime
+},[...Object.keys(journalFields),'ended'])&&v.ended>=v.started;
+const sessions=v=>shape(v,{active:activeSession,history:v=>array(v,12,finishedSession)},['active','history']);
 const pathState=v=>shape(v,{
   checks:v=>dict(v,6,checkpoint,bool),
   proofs:v=>dict(v,6,checkpoint,x=>text(x,700)),
@@ -44,7 +61,8 @@ const pathState=v=>shape(v,{
   interviews:v=>dict(v,2,idx(1),x=>text(x,2400)),
   notes:v=>dict(v,6,checkpoint,x=>text(x,3500)),
   favoriteResources:v=>dict(v,6,idx(5),bool),
-  rehearsal
+  rehearsal,
+  sessions
 });
 const prefs=v=>shape(v,{
   onboarded:bool,

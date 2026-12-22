@@ -1,12 +1,19 @@
-# Fieldwork · Engineering Field Manual (v4)
+# Fieldwork · Engineering Field Manual (v5)
 
-> **Public source snapshot v4.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> **Public source snapshot v5.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
 > Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
 
-A private, practice-first engineering learning platform. This edition adds a voluntary weekly study planner, seven review briefs with a private-draft-to-portfolio handoff, and a learner guide with export-only feedback. Existing learner snapshots remain readable; new fields are optional. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
+A private, practice-first engineering learning platform. V5 adds a session desk, searchable curriculum and evidence-based progress view to V4’s schedule planner, private review bench and learner guide. Existing account data and backups remain readable, with no database or identity migration. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
+
+## A first ten-minute run
+1. Choose **Build a study plan** on Home. Pick a path and time budget, or skip directly to Discover.
+2. Go to **Session desk**, start a session, then open the linked guided lesson. Do one concrete step and record what you observed. Use **Save note** before closing the tab.
+3. Return to Home or the learning desk and resume the session. **Finish and log session** keeps your private observation; it does not certify learning or complete a checkpoint. A separate lesson proof is required.
+4. Use the global **Find** button (Ctrl/Cmd+K) to reach an exact lesson, lab, or review bench. On the bench, partial drafts stay private; add a complete, self-checked result and decision to the portfolio only when you choose.
+5. **Learner guide** includes an optional tour and a feedback draft you can copy or download. Nothing is transmitted. Account saves are still explicit.
 
 ## For a designer or UI/UX reviewer
-Open **offline/designer-review.html**. It previews the real interface at 320, 390, 768 or 1440 CSS pixels with a fresh in-memory workspace. The five-minute test brief and optional Markdown feedback form are included. This file can be shared without granting access to a learner’s private account. See **DESIGN.md**, **V3-visual-QA.md**, **DESIGN-ASSETS.md** and **FONTS-LICENSE.txt**.
+Open **offline/designer-review.html**. It previews the real interface at 320, 390, 768 or 1440 CSS pixels with a fresh in-memory workspace. The beta feedback brief and optional Markdown form are included; the frame has disposable example data and cannot write to any learner account. This file can be shared without granting access to a learner’s private account. See **BETA-PILOT.md**, **LAUNCH-READINESS.md**, **V4-RELEASE.md**, **V4-QA.md**, **V5-QA.md**, **DESIGN.md**, **V3-visual-QA.md**, **DESIGN-ASSETS.md** and **FONTS-LICENSE.txt**.
 
 To regenerate the board after rebuilding the app: run `py make-review.py` on Windows or `python3 make-review.py` on macOS/Linux. Then run `node verify.mjs`.
 
@@ -36,6 +43,8 @@ The app is plain HTML/CSS/JavaScript. Node.js **24+** and Python **3.9+** run th
 For the source preview, visit http://127.0.0.1:8000. For the full local demo, visit http://127.0.0.1:8080. The demo server allows only loopback requests, trusts no incoming identity headers, and uses a fixed synthetic learner label. Its `.dev-data/` database contains your local demo work and should not be shared. To try an isolated synthetic learner, stop the process and run with a different label. **Never expose the development server to a network or use it for real sign-ins.** No public server should accept caller-supplied identity headers.
 
 ## Source map
+- `planner.js`, `sessions.js`, `rhythm.js`: time-budgeted work queue, journaled active/finished sessions, and summaries derived from stored learner records.
+- `challenges.js`, `rehearsal.js`, `pilot.js`, `quickfind.js`: practical assessment briefs, deliberate portfolio promotion, local product tour/feedback export, and a keyboard-accessible content index.
 - `data.js`: base path definitions and documented case links.
 - `learning.js`: 42 taught lessons, 126 lab steps, prerequisites, outcomes, progression examples, guided primary-source readings and interview rubrics.
 - `atlas.js`: landing demo, onboarding, search, bookmarks, comparisons and dashboard.
@@ -43,10 +52,10 @@ For the source preview, visit http://127.0.0.1:8000. For the full local demo, vi
 - `app.js`, `styles.css`, `index.html`: routing, accessible forms, project/career/portfolio operations, theme and responsive UI.
 - `validation.js`, `sync.js`, `worker.mjs`, `drizzle/`: shared schema, manual sync, authenticated storage API and schema migration. See **SYNC.md** for the security model and conflict behavior.
 - `build.py`: emits `offline/index.html` (no API) and a single private-Sites Worker `dist/server/index.js`. The included distribution has been generated and tested; modify source files and rerun the build rather than editing generated ones.
-- `tests.js`, `v2-tests.js`, `labs-tests.js`, `backend-tests.mjs`, `erase-tests.mjs`, and `distribution-tests.mjs` form the repeatable suite. QA.md distinguishes simulated tests from actual browser checks.
+- `verify.mjs` runs the complete release suite: legacy behavior, planner, rehearsals, guide, session flows, privacy, search and keyboard events, Worker/SQLite/CAS, erase and release distribution metrics. `V5-QA.md` separates actual browser checks from code-driven tests. Earlier QA reports document their respective versions.
 
 ## Data boundaries
-The app uses no analytics, ad scripts, tracking pixels, external fonts, or inference service. Illustrative company scenarios and lab fixtures are labeled; documented industry cases link to their original publications. Resource links open other sites. The Markdown portfolio omits job tracking, lesson notes, and interview drafts. JSON backups contain private work in plaintext; do not share them or paste secrets, confidential code or client data into exercises.
+The app uses no analytics, ad scripts, tracking pixels, external fonts, or inference service. Illustrative company scenarios and lab fixtures are labeled; documented industry cases link to their original publications. Resource links open other sites. The Markdown portfolio omits job tracking, lesson notes, session log observations, review follow-ups, and interview drafts. JSON backups contain private work in plaintext; do not share them or paste secrets, confidential code or client data into exercises.
 
 The account-backed Worker must sit behind the hosting platform’s trusted identity dispatcher. The downloadable project has a placeholder deployment project ID, not a live credential. Configure a legitimate Site ID and a **private** access policy before deploying. The published Site keeps its separately managed identity and access settings; building this source does not publish anything.
 

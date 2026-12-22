@@ -62,23 +62,24 @@ function exportPortfolio(){const lines=["# Fieldwork | Engineering portfolio",""
 function syncHooks(){return {getState:()=>state,applyState:(value)=>{state=window.FieldState?window.FieldState.validate(value):value;lastGood=JSON.stringify(state);ops?.clear();render(false);}};}
 function ctx(){return {tracks,state,book,done,tot,path,card,esc,ext,action,idx,notice,section,render,persist,updated,currentCheckpoint,activePage,syncHooks,pict,replaceState:(v)=>{const checked=window.FieldState.validate(v);state=checked;if(!persist())throw Error(pendingNotice||"Could not save the backup.");render(false);}};}
 let teardown=null;
-const validPages=["","atlas","dashboard","explore","compare","resources","portfolio","settings","plan","guide"];
+const validPages=["","atlas","dashboard","explore","compare","resources","portfolio","settings","plan","guide","session"];
 function render(scroll=false){let parts=location.hash.replace(/^#\/?/,"").split("?"),[page,id,tab]=parts[0].split("/");const oldPage=activePage;activePage=page||"";if(oldPage==="settings"&&page!=="settings")ops?.clear();if(page==="main"){location.hash="#/";return;}
  currentCheckpoint=typeof URLSearchParams==="function"?new URLSearchParams(parts[1]||"").get("checkpoint")||"":"";const t=byId(id);here=page==="path"&&t?t:null;const bad=here?!validTabs.includes(tab||"overview"):!validPages.includes(page||"");
  const c=ctx();let view;
  if(bad)view=wrap("atlas",section("NAVIGATION","Page not found","That path or page may have moved.")+action("#/atlas","Open the path atlas"));
  else if(here){state.last=here.id;view=workspace(here,tab||"overview");}
- else if(page==="plan"||page==="guide")view=wrap(page,'<div id="startup-host"></div>');
+ else if(["plan","guide","session"].includes(page))view=wrap(page,'<div id="startup-host"></div>');
  else if(page==="portfolio")view=portfolio();
  else if(page==="resources"&&learner)view=wrap("resources",learner.library(c));
  else if(page==="settings"&&ops)view=wrap("settings",ops.view(c));
  else if(atlasV2){const k=page==="dashboard"?"dashboard":"atlas";view=wrap(k,page==="dashboard"?atlasV2.dashboard(c):["explore","compare","atlas"].includes(page)?atlasV2.discover(c,page==="explore"?"onboarding":page==="atlas"?"browse":"compare"):atlasV2.home(c));}
  else view=page==="explore"?explore():atlas();
  if(typeof teardown==="function")teardown();teardown=null;
- root.innerHTML=view;const host=(page==="plan"||page==="guide")?$("#startup-host"):null,navigate=hash=>{location.hash=hash;};
+ root.innerHTML=view;const host=["plan","guide","session"].includes(page)?$("#startup-host"):null,navigate=hash=>{location.hash=hash;};
  if(host&&page==="plan"&&window.FieldPlanner)window.FieldPlanner.mount(host,{tracks,state,profile:state.settings?.planner||null,navigate,saveProfile:profile=>{state.settings={...(state.settings||{}),planner:profile};return persist();}});
+ if(host&&page==="session"&&window.FieldSessions){const requested=new URLSearchParams(parts[1]||"").get("path");teardown=window.FieldSessions.mount(host,{tracks,state,pathId:byId(requested)?.id||null,navigate,saveSession:(id,sessions)=>{if(!byId(id))return false;book(id).sessions=sessions;return persist();}});}
  if(host&&page==="guide"&&window.FieldPilot)teardown=window.FieldPilot.mount(host,{navigate});
-if(root.dataset){root.dataset.page=here?"path":page||"home";root.dataset.section=here?tab||"overview":"";}window.FieldNav?.afterRender?.();window.FieldMotion?.afterRender?.(root);document.title=(bad?"Page not found":here?here.short:({"":"Engineering studio",atlas:"Discover paths",dashboard:"My workspace",explore:"Find a path",compare:"Compare paths",portfolio:"My portfolio",resources:"Reading room",settings:"Data & sync",plan:"Study plan",guide:"Learner guide"})[page||""]||"Engineering studio")+" · Fieldwork";
+if(root.dataset){root.dataset.page=here?"path":page||"home";root.dataset.section=here?tab||"overview":"";}window.FieldNav?.afterRender?.();window.FieldMotion?.afterRender?.(root);document.title=(bad?"Page not found":here?here.short:({"":"Engineering studio",atlas:"Discover paths",dashboard:"My workspace",explore:"Find a path",compare:"Compare paths",portfolio:"My portfolio",resources:"Reading room",settings:"Data & sync",plan:"Study plan",guide:"Learner guide",session:"Session desk"})[page||""]||"Engineering studio")+" · Fieldwork";
  if(scroll){window.scrollTo(0,0);const target=here&&tab==="learn"&&/^[0-2]-[01]$/.test(currentCheckpoint)?$("#lesson-"+currentCheckpoint+" summary"):null;if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"center"});}else $("#main")?.focus({preventScroll:true});}
  atlasV2?.afterRender?.(c);}
 function updated(msg,focusSelector){const y=window.scrollY;if(!persist()){msg=pendingNotice||"Could not save your work.";pendingNotice=null;}else if(!persistent){msg+=" Browser storage unavailable. Export a backup before leaving.";}else if(sync&&["offline","loading","error","signed-out","conflict"].includes(sync.status().mode)){msg+=" "+sync.status().message;}
@@ -95,5 +96,5 @@ root.addEventListener("submit",e=>{const f=e.target;if(here&&window.FieldRehears
 switch(f.dataset.form){case "note":b.notes[f.dataset.id]=a.note;updated("Personal lesson notes saved.","#note-"+f.dataset.id);break;case "proof":b.proofs[f.dataset.id]=a.proof;b.checks[f.dataset.id]=true;updated("Checkpoint proof saved.",'#pr-'+f.dataset.id);break;case "interview":b.interviews[f.dataset.id]=a.answer;updated("Interview answer saved.",'#int-'+f.dataset.id);break;case "custom":b.custom=a.custom;b.project="custom";updated("Independent project selected.","#custom-project");break;case "evidence":b.evidence.push({id:uid(),title:a.title,note:a.note,url:a.url});updated("Portfolio evidence saved.","#ev-title");break;case "application":b.applications.push({id:uid(),company:a.company,role:a.role,url:a.url,status:statuses.includes(a.status)?a.status:statuses[0]});updated("Role added. No application was sent.","#company");break;}});
 window.addEventListener("hashchange",()=>render(true));
 window.addEventListener("fieldwork-sync",()=>{const label=$("#storage-status-link");if(label&&ops)label.textContent=ops.statusText();if(activePage==="settings"&&ops){const slot=$("#sync-controls");if(slot)slot.innerHTML=ops.syncCard();}});
-render();if(sync)void sync.start(syncHooks());
+render();window.FieldFind?.mount({tracks,navigate:hash=>{if(location.hash!==hash)location.hash=hash;else render(true);}});if(sync)void sync.start(syncHooks());
 })();
