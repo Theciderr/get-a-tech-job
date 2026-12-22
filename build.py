@@ -2,16 +2,19 @@
 Uses only Python's standard library. Keep file order; every classroom script is dependency-free.
 """
 from pathlib import Path
-import json, shutil
+import json, shutil, runpy
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
 OFF = ROOT / "offline"
 OFF.mkdir(exist_ok=True)
 (OUT/"server").mkdir(parents=True,exist_ok=True)
 (OUT/".openai").mkdir(parents=True,exist_ok=True)
-scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","app.js")
+scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","visuals.js","navigation.js","interactions.js","app.js")
 html=(ROOT/"index.html").read_text(encoding="utf-8")
-html=html.replace('<link rel="stylesheet" href="styles.css">','<style>\n'+(ROOT/'styles.css').read_text(encoding='utf-8')+'\n</style>')
+for name in ("styles.css","design-system.css","editorial.css","interactions.css","navigation.css"):
+    tag='<link rel="stylesheet" href="'+name+'">'
+    assert tag in html, "Missing style: "+name
+    html=html.replace(tag,"<style>\n"+(ROOT/name).read_text(encoding="utf-8")+"\n</style>")
 for s in scripts:
     tag='<script defer src="'+s+'"></script>'
     if tag not in html: raise ValueError('Script missing from index.html: '+s)
@@ -30,5 +33,6 @@ if src.exists(): shutil.copy2(src,OUT/'.openai'/'hosting.json')
 for f in (ROOT/'drizzle').glob('*.sql'):
     (OUT/'drizzle').mkdir(exist_ok=True)
     shutil.copy2(f,OUT/'drizzle'/f.name)
+if (ROOT/'make-review.py').is_file(): runpy.run_path(str(ROOT/'make-review.py'),run_name='__main__')
 print('Built offline/index.html and dist/server/index.js.')
 

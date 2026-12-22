@@ -1,9 +1,14 @@
-# Fieldwork · Engineering Studio (v2)
+# Fieldwork · Engineering Field Manual (v3)
 
-> **Public source snapshot v2.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> **Public source snapshot v3.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
 > Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
 
-A private, practice-first engineering learning platform. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
+A private, practice-first engineering learning platform. This edition introduces an editorial design system, redesigned navigation and a portable designer review board without changing the saved progress format or account boundary. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
+
+## For a designer or UI/UX reviewer
+Open **offline/designer-review.html**. It previews the real interface at 320, 390, 768 or 1440 CSS pixels with a fresh in-memory workspace. The five-minute test brief and optional Markdown feedback form are included. This file can be shared without granting access to a learner’s private account. See **DESIGN.md**, **V3-visual-QA.md**, **DESIGN-ASSETS.md** and **FONTS-LICENSE.txt**.
+
+To regenerate the board after rebuilding the app: run `py make-review.py` on Windows or `python3 make-review.py` on macOS/Linux. Then run `node verify.mjs`.
 
 ## For learners
 1. **Try the work.** On the landing page, deliver a sample event, then replay it. Compare deliveries with created records. This is a deterministic local example, not live customer traffic.

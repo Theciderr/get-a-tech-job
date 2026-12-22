@@ -1,0 +1,154 @@
+/* Microinteraction layer: loaded after Fieldwork's layout and V3 theme. */
+:root {
+  --motion-quick: 120ms;
+  --motion-short: 190ms;
+  --motion-ease: cubic-bezier(.22,.71,.26,1);
+  --control-accent: #d5ef78;
+  --control-ink: #272139;
+  --control-paper: #fffaf1;
+  --control-muted: #574b63;
+  --control-edge: #887791;
+  --control-focus: #6636a4;
+  --control-hover: #f2e9fa;
+  --control-success: #edf2ce;
+  --control-danger: #7c2c48;
+}
+:where(.site-header, .hero) { --control-context-focus: var(--control-accent); }
+#app :is(button, a, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--control-context-focus, var(--control-focus));
+  outline-offset: 3px;
+}
+#app :is(.track-card,.resource-card):focus-visible { outline-offset: -4px; }
+#app :is(.button,.btn,.answer,.check-row, .tabs a, details > summary) { min-block-size: 44px; }
+#app .check-row, #app details > summary { cursor: pointer; }
+#app .guided-lesson > summary { align-content: center; }
+#app :is(button,.button,.btn,.answer)[disabled] {
+  cursor: not-allowed;
+  background: #e9e1e8;
+  color: #604f65;
+  border-color: #a898ae;
+  opacity: 1;
+  box-shadow: none;
+  transform: none;
+}
+#app :is(button,.button,.btn)[aria-busy="true"][data-state="loading"] {
+  cursor: progress;
+}
+#app :is(button,.button,.btn)[aria-busy="true"][data-state="loading"]::before {
+  content: "" / "";
+  display: inline-block;
+  flex: 0 0 auto;
+  inline-size: .8em;
+  block-size: .8em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  opacity: .9;
+}
+#app :is(button,.button,.btn,.answer)[aria-pressed="true"]:not([disabled]) {
+  border-color: #665370;
+  background: var(--control-success);
+  color: var(--control-ink);
+  box-shadow: inset 0 0 0 1px #665370;
+  font-weight: 750;
+}
+#app :is(.answer,[data-atlas-save],[data-resource],[data-project])[aria-pressed="true"]::before {
+  content: "" / "";
+  display: inline-block;
+  flex: 0 0 auto;
+  block-size: .55em;
+  inline-size: .35em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: 42deg;
+  margin-inline-end: .5em;
+  margin-block-end: .15em;
+}
+#app :is(.site-nav,.tabs) [aria-current="page"] {
+  font-weight: 760;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+#app :is(.guided-lesson, .notebook)[open] > summary { color: var(--control-focus); }
+#app .feedback-toast:not([hidden]) {
+  z-index: 40;
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inline-size: max-content;
+  max-inline-size: min(calc(100vw - 32px), 25rem);
+  min-block-size: 44px;
+  padding: 12px 15px;
+  border: 1px solid #d0c1da;
+  border-radius: 12px;
+  background: var(--control-ink);
+  color: var(--control-paper);
+  box-shadow: 0 6px 20px #27213936;
+  font-size: .9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#app .feedback-toast:not([hidden])::before {
+  content: "" / "";
+  display: inline-block;
+  inline-size: .5em;
+  block-size: .5em;
+  border-radius: 100%;
+  background: var(--control-accent);
+  margin-inline-end: .65em;
+  vertical-align: .08em;
+}
+#app :is(.status-banner,.feedback,.lab-message) { overflow-wrap: anywhere; }
+#app :is(.status-banner,.feedback,.lab-message)[data-state="error"] { border-color: #a7576b; }
+#app :is(.status-banner,.feedback,.lab-message)[data-state="error"] .badge { color: var(--control-danger); }
+#app .badge { font-weight: 750; }
+#app .badge[data-state="complete"], #app .tag[data-state="complete"] {
+  color: #292432;
+  background: var(--control-success);
+  border-color: #7b864a;
+}
+@media (hover:hover) and (pointer:fine) {
+  #app :is(.button,.btn,.answer):not(.primary,[disabled],[aria-pressed="true"]):hover {
+    border-color: var(--control-edge);
+    background-color: var(--control-hover);
+    color: var(--control-ink);
+  }
+  #app :is(.header-inner,.hero) :is(.button,.btn):not(.primary,[disabled],[aria-pressed="true"]):hover {
+    background-color: #443456;
+    border-color: #a18aaf;
+    color: var(--control-paper);
+  }
+  #app :is(.button,.btn).primary:not([disabled],[aria-pressed="true"]):hover {
+    filter: none;
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #app :is(.button,.btn,.answer,.tabs a,.track-card,.atlas-track,.resource-card) {
+    transition-property: transform, background-color, border-color;
+    transition-duration: var(--motion-quick);
+    transition-timing-function: var(--motion-ease);
+  }
+  #app :is(.button,.btn,.answer):not([disabled],[aria-busy="true"]):active { transform: scale(.98); }
+  @media (hover:hover) and (pointer:fine) {
+    #app :is(.atlas-track,.resource-card):has(:where(a,button):hover) { transform: translateY(-2px); }
+  }
+  /* No visibility gating. A painted surface moves into its final position once. */
+  #app .field-route-arrival { animation: field-route-arrival var(--motion-short) var(--motion-ease) both; }
+  #app .field-toast-arrival:not([hidden]) { animation: field-toast-arrival var(--motion-short) var(--motion-ease) both; }
+  @keyframes field-route-arrival { from { transform: translateY(5px); opacity:.88; } to { transform:none; opacity:1; } }
+  @keyframes field-toast-arrival { from { transform: translateY(6px); opacity:.6; } to { transform:none; opacity:1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app :is(.field-route-arrival,.field-toast-arrival,.atlas-track,.resource-card,.track-card,.answer,.btn,.button,.tabs a) {
+    animation:none!important;
+    transition:none!important;
+    transform:none!important;
+    scroll-behavior:auto;
+  }
+}
+@media (forced-colors:active) {
+  #app :is(button,a,summary,input,select,textarea,[tabindex="0"]):focus-visible { outline-color: Highlight; }
+  #app :is(button,.button,.btn,.answer)[aria-pressed="true"]:not([disabled]) { border-color: Highlight; color: ButtonText; }
+  #app .feedback-toast:not([hidden]) { border:2px solid CanvasText; }
+}

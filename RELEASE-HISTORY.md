@@ -6,5 +6,6 @@ Source was AI-assisted. These commits reconstruct real saved implementation snap
 |---|---|---|
 | [v1](https://github.com/Theciderr/get-a-tech-job/tree/v1) | Prototype the seven-role engineering atlas | Keep seven engineering careers independent. A learner can try a role, collect evidence locally and keep private career notes without a production server. |
 | [v2](https://github.com/Theciderr/get-a-tech-job/tree/v2) | Add structured lessons and private learner state | Preserve local use while adding a Worker API and revision-checked per-account storage. Keep offline state and account publishing distinct; do not invent vacancies or hiring outcomes. |
+| [v3](https://github.com/Theciderr/get-a-tech-job/tree/v3) | Establish the Fieldwork design system | Use a coordinated type scale, self-contained fonts, path illustrations and consistent responsive interaction states instead of adding a heavy runtime framework. Keep font licenses. |
 
 See the versioned README, design, QA and release notes alongside the implementation for additional documented decisions. The history reports recorded decisions, not a fabricated transcript of every discussion.
