@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const sources=["data.js","challenges.js","quickfind.js"].map(name=>[name,readFileSync(new URL(name,import.meta.url),"utf8")]);
+const sources=["data.js","challenges.js","practice-bank.js","quickfind.js"].map(name=>[name,readFileSync(new URL(name,import.meta.url),"utf8")]);
 function runtime(window={}){
  const sandbox=vm.createContext({window});
  for(const [name,source] of sources)vm.runInContext(source,sandbox,{filename:name});
@@ -17,7 +17,7 @@ test("indexes each public path, lesson deep link, rehearsal brief, practice lab,
  assert.equal(count("Path"),7);
  assert.equal(count("Practice lab"),7);
  assert.equal(count("Review brief"),7);
- assert.equal(count("Workspace"),8);
+ assert.equal(count("Workspace"),9);assert.equal(count("Decision case"),21);
  assert.equal(new Set(list.map(x=>x.href)).size,list.length);
  for(const t of w.TRACKS){
   const base="#/path/"+t.id;

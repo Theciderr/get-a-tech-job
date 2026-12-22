@@ -1,0 +1,39 @@
+
+/* Retrieval worksheet, built around fixture → prediction → explanation. */
+.field-practice{max-width:980px;margin-block:clamp(22px,4.5vw,56px)}
+.practice-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,250px);gap:9px 20px;align-items:end;margin-bottom:15px}
+.practice-head h1{font:700 clamp(2.4rem,6.2vw,4.55rem)/.98 var(--serif);letter-spacing:-.042em;max-width:17ch;margin-block:5px 8px}
+.practice-head p:not(.eyebrow),.practice-muted{font-size:.93rem;color:var(--muted);max-width:68ch}
+.practice-filter label{display:block;margin-bottom:4px}
+.practice-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 14px;border:1px solid #d5c8bc;border-radius:8px;background:#eee7db}
+.practice-counts>div{padding:9px 11px;min-width:0}
+.practice-counts>div+div{border-left:1px solid #d5c8bc}
+.practice-counts dt{font:700 .71rem/1.3 var(--mono);color:#574b63}
+.practice-counts dd{font-family:var(--sans);font-size:1.5rem;font-weight:720;line-height:1.2;margin:4px 0 0}
+.practice-card{min-width:0;background:var(--white);border:1px solid var(--line);border-top:3px solid #79548c;border-radius:8px;padding:clamp(15px,2.7vw,25px);overflow-wrap:anywhere}
+.practice-card-head{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}
+.practice-card h2{font:700 clamp(1.7rem,4vw,2.85rem)/1.05 var(--serif);margin:5px 0 9px}
+.practice-card h3{font-size:1.24rem}
+.practice-fixture{padding:10px 12px;margin-block:5px 11px;background:#f7ebd7;border:1px solid #dfccac;border-radius:6px}
+.practice-fixture p:nth-child(2){font-family:var(--mono);font-size:.86rem;line-height:1.48;margin-top:5px;white-space:pre-wrap}
+.practice-question fieldset{padding:0;border:0;display:grid;gap:6px;margin-top:12px}
+.practice-question legend{font-family:var(--sans);font-size:1.03rem;font-weight:740;margin-bottom:7px}
+.practice-option{display:flex;align-items:center;gap:9px;padding:8px 10px;min-height:44px;border:1px solid #d9cad6;border-radius:6px;background:#f8f0f5;cursor:pointer;font-size:.93rem}
+.practice-option input{flex:none}
+.practice-option:has(input:checked){border-color:#91679e;background:#eee0f1;box-shadow:inset 3px 0 #91679e}
+.practice-hint,.practice-feedback details{margin-block:9px;background:#f4ede2}
+.practice-hint summary,.practice-feedback summary,.practice-later summary{align-content:center;min-height:44px}
+.practice-hint:not([open]),.practice-feedback details:not([open]),.practice-later:not([open]){padding-block:4px}
+.practice-feedback{margin-top:12px;padding:12px;border:1px solid #d5c6d4;border-left:3px solid #76518e;background:#f1e7f0;border-radius:7px}
+.practice-feedback h3{margin:4px 0 8px}
+.practice-feedback p{max-width:72ch}
+.practice-transfer{padding:8px;background:#fff8ec;border:1px solid #e4d4c3;border-radius:6px;margin-bottom:8px}
+.practice-schedule{font-weight:740;margin-bottom:9px}
+.practice-later{margin-top:12px;border-radius:8px}
+.practice-later ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.practice-later li{display:flex;justify-content:space-between;gap:7px 12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:6px}
+.practice-later li p{color:var(--muted);font-size:.85rem}
+.practice-notice{margin-top:8px;color:#574063;font-size:.89rem}
+.practice-notice:empty{display:none}
+@media(max-width:640px){.practice-head{grid-template-columns:minmax(0,1fr)}.practice-head h1{font-size:clamp(2.24rem,9vw,3.6rem)}}
+@media(max-width:360px){.practice-counts>div{padding:8px 6px}.practice-counts dt{font-size:.65rem}.practice-option{padding-inline:7px}}

@@ -1,6 +1,14 @@
 # Release decision: private learner pilot, not public launch
 
-## What changed between the two iterations
+## V6 release delta
+
+**Private-pilot GO candidates:** answer-first original case bank, specific feedback, deterministic paired experiments, review dates and exact lesson links. See `PLATFORM-BENCHMARK.md` for the evidence behind the choice and `V6-QA.md` for actual checks. The 1/3/7-day intervals are simple product defaults, not a validated psychometric instrument. The cases do not execute submitted code, run an actual model or grade an engineering portfolio. No notifications are sent.
+
+A V5 workspace is read unchanged. V6 optionally adds up to three bounded practice entries per path, without changing the Worker, SQL schema or trusted identity boundary. A rollback must retain a validator capable of round-tripping those optional fields. Use a current private backup before migration; never discard practice history as a silent downgrade.
+
+**Not release gates this update can satisfy:** independently measured learning gains or retention, job outcomes, licensed assessment, paid/public operational readiness, real multi-user load, and assistive-technology/device certification.
+
+## What changed between V4 and V5
 
 | Observed friction | V4 response | V5 response and validation |
 |---|---|---|

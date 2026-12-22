@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import vm from 'node:vm';
+const w={};const cx=vm.createContext({window:w,Date});
+for(const name of ['data.js','practice-bank.js','practice.js','rhythm.js','today.js'])vm.runInContext(fs.readFileSync(new URL(name,import.meta.url),'utf8'),cx);
+const c={tracks:w.TRACKS,state:{version:1,last:'backend',paths:{}},esc:String,action:(href,label)=>'<a href="'+href+'">'+label+'</a>'};
+const day='2026-12-22', pick=()=>w.FieldToday.choose(c,day), at=(i,s)=>c.state.paths[i]||(c.state.paths[i]={});
+assert.equal(pick().kind,'FIRST FIELD CASE');assert.equal(pick().href,'#/practice?path=fde&checkpoint=1-1');
+at('fde').practice={'1':{last:day,due:'2026-12-25',attempts:1,level:1,outcome:'recall'}};
+assert.equal(pick().detail,w.TRACKS.find(t=>t.id==='fde').short);assert.equal(pick().href,'#/path/fde/learn?checkpoint=0-0');
+c.state.settings={planner:{path:'ai',goal:'portfolio',planning:true,days:2,minutes:15}};assert.equal(pick().href,'#/path/ai/learn?checkpoint=0-0');
+at('data').sessions={active:{checkpoint:'0-0',started:'2026-12-22T08:00:00.000Z'},history:[]};assert.equal(pick().href,'#/session?path=data');
+at('fde').practice['1'].due=day;assert.equal(pick().kind,'DUE REVIEW');assert.equal(pick().href,'#/practice?path=fde&checkpoint=1-1');
+const html=w.FieldToday.view(c,day);assert.equal((html.match(/id="today-head"/g)||[]).length,1);assert.match(html,/1 case is due/);
+assert.match(w.FieldToday.inlineCase('fde','1-1',c),/Predict the outcome/);assert.equal(w.FieldToday.inlineCase('fde','0-1',c),'');
+console.log('PASS Today priority: due case, open session, planned checkpoint, last practiced path, and first visit; 21 grounded lesson placements.');

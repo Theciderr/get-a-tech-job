@@ -1,0 +1,29 @@
+/* Post-answer teaching bench. A stacked comparison on small screens, no chart required. */
+.field-counterfactual{
+  --cf-edge:#c8bd9a;--cf-text:#2b2538;--cf-muted:#594e65;
+  color:var(--cf-text);background:#f3eedb;border:1px solid var(--cf-edge);
+  border-radius:12px;padding:clamp(.75rem,3vw,1.15rem);margin-block:1rem;
+  display:grid;gap:.8rem;line-height:1.45;min-width:0;overflow-wrap:anywhere;
+}
+.field-counterfactual :is(h4,p,dl,dd){margin:0}
+.counterfactual-intro :is(h4,p)+p{margin-top:.35rem}
+.counterfactual-intro h4{font-size:clamp(1.08rem,2.65vw,1.36rem);line-height:1.2;margin-top:.2rem}
+.counterfactual-control{display:grid;gap:.3rem;justify-items:start}
+.counterfactual-control label{font-size:.92rem;font-weight:700}
+.counterfactual-control select{
+  box-sizing:border-box;width:min(100%,28rem);max-width:100%;min-width:0;
+  min-height:44px;margin:0;padding:.4rem .55rem;font:inherit;
+  color:var(--cf-text);border:1px solid #95829d;border-radius:7px;background:#fffaf2;
+}
+.counterfactual-control select:focus-visible{outline:2px solid #64508e;outline-offset:2px}
+.counterfactual-help{font-size:.86rem;color:var(--cf-muted)}
+.counterfactual-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.counterfactual-pair>div{padding:.65rem .75rem;background:#fffaf1;border:1px solid var(--cf-edge);border-radius:8px}
+.counterfactual-pair>div+div{background:#eef0d4;border-color:#b8be94}
+.counterfactual-pair dt{font-family:var(--mono,monospace);font-weight:650;font-size:.74rem;color:#50445c}
+.counterfactual-pair dd{display:grid;gap:.17rem}
+.counterfactual-pair dd strong{padding-top:.24rem;font-size:1rem;line-height:1.28}
+.counterfactual-pair dd span,.counterfactual-notes{font-size:.88rem}
+.counterfactual-notes{border-top:1px solid var(--cf-edge);padding-top:.52rem;color:var(--cf-muted)}
+.counterfactual-notes p+p{margin-top:.36rem}
+@media(max-width:510px){.counterfactual-pair{grid-template-columns:minmax(0,1fr)}}

@@ -9,9 +9,9 @@ OFF = ROOT / "offline"
 OFF.mkdir(exist_ok=True)
 (OUT/"server").mkdir(parents=True,exist_ok=True)
 (OUT/".openai").mkdir(parents=True,exist_ok=True)
-scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","visuals.js","navigation.js","interactions.js","challenges.js","rehearsal.js","planner.js","pilot.js","sessions.js","quickfind.js","rhythm.js","app.js")
+scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","visuals.js","navigation.js","interactions.js","challenges.js","rehearsal.js","planner.js","pilot.js","sessions.js","quickfind.js","rhythm.js","practice-bank.js","counterfactual.js","practice.js","today.js","app.js")
 html=(ROOT/"index.html").read_text(encoding="utf-8")
-for name in ("styles.css","design-system.css","editorial.css","interactions.css","navigation.css","startup.css","planner.css","pilot.css","sessions.css","quickfind.css"):
+for name in ("styles.css","design-system.css","editorial.css","interactions.css","navigation.css","startup.css","planner.css","pilot.css","sessions.css","quickfind.css","practice.css","counterfactual.css","today.css"):
     tag='<link rel="stylesheet" href="'+name+'">'
     assert tag in html, "Missing style: "+name
     html=html.replace(tag,"<style>\n"+(ROOT/name).read_text(encoding="utf-8")+"\n</style>")
@@ -34,5 +34,6 @@ for f in (ROOT/'drizzle').glob('*.sql'):
     (OUT/'drizzle').mkdir(exist_ok=True)
     shutil.copy2(f,OUT/'drizzle'/f.name)
 if (ROOT/'make-review.py').is_file(): runpy.run_path(str(ROOT/'make-review.py'),run_name='__main__')
+if (ROOT/'make-benchmark.py').is_file(): runpy.run_path(str(ROOT/'make-benchmark.py'),run_name='__main__')
 print('Built offline/index.html and dist/server/index.js.')
 

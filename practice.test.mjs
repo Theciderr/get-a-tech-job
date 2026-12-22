@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import {createRequire} from "node:module";
+const require=createRequire(import.meta.url);
+globalThis.window={};
+require("./practice.js");
+const {queue,schedule,today,mount}=window.FieldPractice;
+const make=(level,outcome,attempts,last,due)=>({attempts,last,due,level,outcome});
+assert.deepEqual(schedule(null,{correct:true,day:"2026-03-07"}),{
+ record:make(1,"recall",1,"2026-03-07","2026-03-10"),recorded:true,reason:"scheduled"
+});
+assert.deepEqual(schedule(null,{correct:false,hinted:true,day:"2026-12-31"}).record,make(0,"miss",1,"2026-12-31","2027-01-01"));
+assert.deepEqual(schedule(null,{correct:true,hinted:true,day:"2028-02-28"}).record,make(0,"hint",1,"2028-02-28","2028-02-29"));
+const first=make(1,"recall",1,"2026-03-07","2026-03-10");
+assert.equal(schedule(first,{correct:true,day:"2026-03-08"}).record,first);
+assert.equal(schedule(first,{correct:false,day:"2026-03-07"}).recorded,false);
+const second=schedule(first,{correct:true,day:"2026-03-10"}).record;
+assert.deepEqual(second,make(2,"recall",2,"2026-03-10","2026-03-17"));
+assert.deepEqual(schedule(second,{correct:true,hinted:true,day:"2026-03-20"}).record,make(0,"hint",3,"2026-03-20","2026-03-21"));
+assert.deepEqual(schedule({...second,attempts:999},{correct:true,day:"2026-03-20"}).record,make(2,"recall",999,"2026-03-20","2026-03-27"));
+assert.deepEqual(schedule(make(0,"miss",3,"2026-03-20","2026-03-21"),{correct:true,day:"2026-03-21"}).record,make(1,"recall",4,"2026-03-21","2026-03-24"));
+assert.throws(()=>schedule(null,{day:"2026-02-30"}),TypeError);
+assert.equal(today(new Date(2026,2,9,23,40)),"2026-03-09");
+
+const fixture=id=>({id,checkpoint:"0-"+id,title:"Toy prompt "+id,concept:"Policy",fixture:"<input>",prompt:"Pick one",options:[{text:"A",why:"Reason A"},{text:"B",why:"Reason B"},{text:"C",why:"Reason C"}],answer:0,hint:"Narrow it",worked:"Trace it",limitation:"Toy only",transfer:"Try with another row."});
+const tracks=[{id:"backend",name:"Backend"},{id:"ai",name:"AI"}], bank={backend:["0","1","2"].map(fixture),ai:["0","1","2"].map(fixture)};
+window.FieldPracticeBank=bank;
+const state={paths:{backend:{practice:{"0":first,"2":second}},ai:{practice:{"0":make(0,"hint",1,"2026-03-01","2026-03-02")}}}};
+const q=queue(tracks,state,{day:"2026-03-10",bank});
+assert.deepEqual(q.due.map(x=>x.path+":"+x.item.id),["ai:0","backend:0"]);
+assert.deepEqual(q.new.map(x=>x.path+":"+x.item.id),["backend:1","ai:1","ai:2"]);
+assert.deepEqual(q.upcoming.map(x=>x.path+":"+x.item.id),["backend:2"]);
+assert.deepEqual(queue(tracks,state,{day:"2026-03-10",pathId:"backend",checkpoint:"0-1",bank}).new.map(x=>x.item.id),["1"]);
+
+const handlers={}, host={contains:()=>true,querySelector:()=>null,addEventListener(k,v){handlers[k]=v;},removeEventListener(k){delete handlers[k];},innerHTML:""};
+const calls=[], variant=[];
+window.FieldCounterfactual={view(path,id){variant.push([path,id]);return "<div>worked variant</div>";},input(){return false;}};
+const dispose=mount(host,{tracks,state:{paths:{}},pathId:"backend",checkpoint:"0-0",savePractice(...args){calls.push(args);},navigate(){}});
+assert.match(host.innerHTML,/&lt;input&gt;/);assert.doesNotMatch(host.innerHTML,/worked variant/);
+handlers.input({target:{matches:()=>true,value:"0"}});
+await handlers.submit({target:{matches:()=>true,setAttribute(){},querySelector:()=>null},preventDefault(){}});
+assert.equal(calls.length,1);
+assert.equal(calls[0][0],"backend");
+assert.equal(calls[0][1]["0"].level,1);
+assert.match(host.innerHTML,/worked variant/);
+assert(host.innerHTML.indexOf("worked variant")<host.innerHTML.indexOf("Next exercise"));
+assert.match(host.innerHTML,/#\/path\/backend\/learn\?checkpoint=0-0/);
+assert.deepEqual(variant,[["backend","0"]]);
+dispose();
+assert.equal(Object.keys(handlers).length,0);
+const repeatState={paths:{backend:{practice:{"0":calls[0][1]["0"]}}}};
+mount(host,{tracks,state:repeatState,pathId:"backend",checkpoint:"0-0",savePractice(...args){calls.push(args);},navigate(){}});
+assert.match(host.innerHTML,/Extra practice · not recorded/);
+handlers.input({target:{matches:()=>true,value:"0"}});
+await handlers.submit({target:{matches:()=>true,setAttribute(){},querySelector:()=>null},preventDefault(){}});
+assert.match(host.innerHTML,/existing review date was not changed/);
+assert.equal(calls.length,1);
+
+console.log("PASS: V6 civil dates and leap day, level transitions, due/new/upcoming queue, scoped route, no-credit early repeat, mounted answer and counterfactual.");
+
+const hintState={paths:{}}, hintCtx={tracks,state:hintState,pathId:"backend",checkpoint:"0-0",savePractice(...args){calls.push(args);},navigate(){}};
+mount(host,hintCtx);
+const summary={parentElement:{open:false},hasAttribute:k=>k==="data-practice-hint"};
+handlers.click({target:{closest:()=>summary}});
+mount(host,hintCtx);
+assert.match(host.innerHTML,/<details class="practice-hint" open>/);
+handlers.input({target:{matches:()=>true,value:"0"}});
+await handlers.submit({target:{matches:()=>true,setAttribute(){},querySelector:()=>null},preventDefault(){}});
+assert.equal(calls.at(-1)[1]["0"].outcome,"hint");
+assert.equal(calls.at(-1)[1]["0"].level,0);
+console.log("PASS: hinted reroute in same workspace stays assisted.");

@@ -12,6 +12,6 @@ const book=()=>({favoriteResources:{},notes:{},checks:{},proofs:{}});const ctx={
 const html=w.FieldLearning.library(ctx);assert.equal((html.match(/data-reading-record=/g)||[]).length,9);assert(html.includes('49 readings found'));
 w.FieldLearning.onClick({target:{closest:()=>({dataset:{readingMore:'1'}})}},ctx);assert.equal((region.innerHTML.match(/data-reading-record=/g)||[]).length,18);
 const learn=w.FieldLearning.course(w.TRACKS[0],book(),ctx);assert(learn.includes('aria-label="Jump to a curriculum stage"'));assert(learn.includes('?checkpoint=2-0'));assert.equal((learn.match(/data-form="proof"/g)||[]).length,6);
-const board=f('offline/designer-review.html');assert(board.includes('sandbox="allow-scripts"'));assert(!board.includes('allow-same-origin'));const b=board.match(/id="payload">([A-Za-z0-9+/=]+)<\/script>/);assert(b);assert.equal(Buffer.from(b[1],'base64').toString(),f('offline/index.html'));
+const board=f('offline/designer-review.html');assert(board.includes('sandbox="allow-scripts allow-forms"')&&board.includes("form-action 'none'")&&board.includes("connect-src 'none'"));assert(!board.includes('allow-same-origin'));const b=board.match(/id="payload">([A-Za-z0-9+/=]+)<\/script>/);assert(b);assert.equal(Buffer.from(b[1],'base64').toString(),f('offline/index.html'));
 console.log('PASS 3 design integrity groups: 4 local WOFFs and 7 original glyphs, real reading pagination and syllabus deep links, isolated designer board embeds the exact offline release.');
 

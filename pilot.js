@@ -8,12 +8,13 @@ const catalogue = {
  data:{name:"Data Engineering",skill:"SQL · Pipelines",lesson:"Model events",task:"Ingest synthetic CSVs, document field types and define one row’s grain.",proof:"Sample schema, source notes and data-grain definition.",note:"I saved a sample schema with field types and documented that one row represents one synthetic event, not one customer."}
 };
 const categories=["Problem or bug","Hard to understand","Content correction","Accessibility","Feature idea","Other"];
-const pages=["Discover","Workspace","Path overview","Curriculum","Practice lab","Plan","Session desk","Review bench","Reading room","Portfolio","Career desk","Data & sync","Learner guide","Other"];
+const pages=["Discover","Workspace","Path overview","Curriculum","Practice lab","Plan","Session desk","Decision practice","Review bench","Reading room","Portfolio","Career desk","Data & sync","Learner guide","Other"];
 const esc = value => String(value??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const option=(list, label)=>'<option value="">'+label+'</option>'+list.map(x=>'<option>'+esc(x)+'</option>').join("");
 const link=(href,label,kind="secondary")=>'<a class="button '+kind+'" href="'+href+'" data-pilot-route>'+esc(label)+'</a>';
 const arrow='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M4 10h11M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const tasks=[
+ ["Try a decision case","Make a prediction and then check a worked example. A practice result is not checkpoint proof.","#/practice","Open decision practice"],
  ["Find an engineering path","Search by work, skills or roles, and compare two or three tracks before starting.","#/atlas","Discover paths"],
  ["Make a learning plan","Choose the work that fits the time you have; use the plan to decide what to do next.","#/plan","Open Plan"],
  ["Run a learning session","Open the Session desk when you are ready to do the work. Keep the task small enough to finish and record what you did.","#/session","Open Session desk"],

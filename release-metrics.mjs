@@ -36,7 +36,8 @@ const script=bootstrap(offline,false);
 const reviewMarkup=review.toString('utf8');
 const embedded=reviewMarkup.match(/<script type="application\/octet-stream" id="payload">([A-Za-z0-9+/=]+)<\/script>/);
 assert(embedded&&Buffer.from(embedded[1],'base64').equals(offline),'Review must embed the exact offline release');
-assert.match(reviewMarkup,/<iframe\b[^>]*sandbox="allow-scripts"/,'Review sandbox must not inherit app origin');
+assert.match(reviewMarkup,/<iframe\b[^>]*sandbox="allow-scripts allow-forms"/,'Review sandbox must not inherit app origin');
+assert(reviewMarkup.includes("form-action 'none'")&&reviewMarkup.includes("connect-src 'none'")&&!reviewMarkup.includes('allow-same-origin'));
 assert(!/<script\b[^>]*\bsrc=/i.test(reviewMarkup),'Review must not load a CDN script');
 const remoteCode=bootstrap(hosted,true);
 assert.equal(script.replace('window.FIELDWORK_HOSTED=false;','window.FIELDWORK_HOSTED=true;'),remoteCode);
@@ -101,7 +102,7 @@ for(const n of [limit,limit+1]){
 const metrics=Object.fromEntries(Object.entries({offline,hosted,worker,review}).map(([name,bytes])=>[name,{bytes:bytes.length,gzipEstimateBytes:gzipSync(bytes,{level:9}).length}]));
 if(process.argv.includes('--markdown')){
   const labels={offline:'Standalone HTML',hosted:'HTML response from Worker',worker:'Worker module on disk',review:'Designer review HTML'};
-  console.log('# V5 release measurements');
+  console.log('# V6 release measurements');
   console.log('\nMeasured directly against the generated release artifacts with Node. The gzip figures estimate size using local gzip level 9, not live gateway bytes or timings.\n');
   console.log('| Artifact | Raw bytes | Local gzip estimate (bytes) |\n| --- | ---: | ---: |');
   for(const [key,value] of Object.entries(metrics))console.log('| '+labels[key]+' | '+value.bytes.toLocaleString('en-US')+' | '+value.gzipEstimateBytes.toLocaleString('en-US')+' |');

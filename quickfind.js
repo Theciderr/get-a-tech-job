@@ -2,6 +2,7 @@
 (function(host){
 "use strict";
 const pages=[
+ ["Decision practice","#/practice","Predict, check the worked trace, and revisit due cases","quiz practise recall review drills scenarios decision cases today spaced retrieval wrong hint"],
  ["Study plan","#/plan","Planner · Choose milestones and a study cadence","weekly sprint schedule roadmap learning goals"],
  ["Session desk","#/session","Run today’s focused practice session","today timer start session workbench practice timebox"],
  ["Discover","#/atlas","Browse engineering paths","atlas compare career path picker"],
@@ -46,6 +47,7 @@ function buildIndex(tracks, reviews=host.FieldChallenges?.paths||{}){
    const r=reviews[t.id];
    if(r)put(r.name,base+"/review",t.short||t.name,"Review brief","review bench capstone rehearsal "+(r.brief||""),role);
   }
+  for(const item of (host.FieldPracticeBank?.[t.id]||[])){put(item.title,"#/practice?path="+t.id+"&checkpoint="+item.checkpoint,(t.short||t.name)+" · "+item.concept,"Decision case","retrieval review practice "+item.concept,role);}
   (Array.isArray(t.levels)?t.levels:[]).forEach((l,i)=>{
    (Array.isArray(l?.checkpoints)?l.checkpoints:[]).forEach((c,j)=>{
     if(c)put(c.title,base+"/learn?checkpoint="+i+"-"+j,(t.short||t.name)+" · "+l.name,"Lesson",

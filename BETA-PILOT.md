@@ -36,3 +36,7 @@ Observer note template: `Participant code | build | consent scope | task | resul
 ## 4. Change one thing and retest
 
 Use observed obstacles to set the visual hierarchy: make the next task the primary action, keep guidance close to the control it explains, and place privacy notes next to exports. Fix the first repeated blocker and rerun the same prompt on a later build. Report counts with denominators and examples from the agreed notes; don’t infer retention, demand, or willingness to pay from a short pilot.
+
+
+## V6 observation task
+Ask a consenting tester to open a new decision case, predict before looking at feedback, and explain *why* one distractor fails. On a paired case, ask them to change exactly one input and say what should stay invariant. Can they locate the companion lesson and tell you when a retry is due? Repeat an unscored extra attempt: the date should not move. If you test at a later date, use a different synthetic example to distinguish recognition from transfer. Do not equate correct selections with professional proficiency; do not ask for real private account backups.

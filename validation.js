@@ -49,6 +49,16 @@ const finishedSession=v=>shape(v,{
   ...journalFields,working:v=>text(v,450,1)&&v.trim().length>0,ended:canonicalTime
 },[...Object.keys(journalFields),'ended'])&&v.ended>=v.started;
 const sessions=v=>shape(v,{active:activeSession,history:v=>array(v,12,finishedSession)},['active','history']);
+const civilDay=v=>text(v,10,10)&&!v.startsWith('0000')&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&canonicalTime(v+'T00:00:00.000Z');
+const practiceItem=v=>shape(v,{
+  attempts:v=>Number.isInteger(v)&&v>=1&&v<=999,
+  last:civilDay,
+  due:civilDay,
+  level:yes([0,1,2]),
+  outcome:yes(['miss','hint','recall'])
+},['attempts','last','due','level','outcome'])&&v.due>v.last&&
+  (v.outcome==='recall'?v.level===1||v.level===2:v.level===0);
+const practice=v=>dict(v,3,idx(2),practiceItem);
 const pathState=v=>shape(v,{
   checks:v=>dict(v,6,checkpoint,bool),
   proofs:v=>dict(v,6,checkpoint,x=>text(x,700)),
@@ -62,7 +72,8 @@ const pathState=v=>shape(v,{
   notes:v=>dict(v,6,checkpoint,x=>text(x,3500)),
   favoriteResources:v=>dict(v,6,idx(5),bool),
   rehearsal,
-  sessions
+  sessions,
+  practice
 });
 const prefs=v=>shape(v,{
   onboarded:bool,
