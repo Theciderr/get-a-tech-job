@@ -1,14 +1,34 @@
-"""Create a static deployment plus an optional offline, single-file edition. No dependencies."""
+"""Build Fieldwork, with a standalone offline HTML and private, single-module Sites Worker.
+Uses only Python's standard library. Keep file order; every classroom script is dependency-free.
+"""
 from pathlib import Path
-root = Path(__file__).resolve().parent
-out = root / "dist"
-out.mkdir(exist_ok=True)
-html = (root / "index.html").read_text(encoding="utf-8")
-html = html.replace('<link rel="stylesheet" href="styles.css">', '<style>\n' + (root / "styles.css").read_text(encoding="utf-8") + '\n</style>')
-scripts = []
-for name in ("data.js", "app.js"):
-    html = html.replace(f'<script defer src="{name}"></script>', '')
-    scripts.append((root / name).read_text(encoding="utf-8").replace('</script', '<\\/script'))
-html = html.replace("</body>", "<script>\n"+"\n".join(scripts)+"\n</script>\n</body>")
-(out / "index.html").write_text(html, encoding="utf-8")
-print("Built", out / "index.html")
+import json, shutil
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "dist"
+OFF = ROOT / "offline"
+OFF.mkdir(exist_ok=True)
+(OUT/"server").mkdir(parents=True,exist_ok=True)
+(OUT/".openai").mkdir(parents=True,exist_ok=True)
+scripts=("data.js","learning.js","validation.js","sync.js","atlas.js","course.js","labs.js","operations.js","app.js")
+html=(ROOT/"index.html").read_text(encoding="utf-8")
+html=html.replace('<link rel="stylesheet" href="styles.css">','<style>\n'+(ROOT/'styles.css').read_text(encoding='utf-8')+'\n</style>')
+for s in scripts:
+    tag='<script defer src="'+s+'"></script>'
+    if tag not in html: raise ValueError('Script missing from index.html: '+s)
+    html=html.replace(tag,'')
+source='\n;\n'.join((ROOT/s).read_text(encoding='utf-8').replace('</script','<\\/script') for s in scripts)
+def make_html(hosted):
+    flag="window.FIELDWORK_HOSTED="+("true" if hosted else "false")+";\n"
+    return html.replace("</body>","<script>\n"+flag+source+"\n</script>\n</body>")
+(OFF/"index.html").write_text(make_html(False),encoding="utf-8")
+w=(ROOT/"worker.mjs").read_text(encoding="utf-8")
+assert w.count('/*__FIELDWORK_HTML__*/null')==1
+w=(ROOT/"validation.js").read_text(encoding="utf-8")+'\n'+w.replace('/*__FIELDWORK_HTML__*/null',json.dumps(make_html(True),ensure_ascii=True))
+(OUT/"server"/"index.js").write_text(w,encoding="utf-8")
+src=ROOT/'.openai'/'hosting.json'
+if src.exists(): shutil.copy2(src,OUT/'.openai'/'hosting.json')
+for f in (ROOT/'drizzle').glob('*.sql'):
+    (OUT/'drizzle').mkdir(exist_ok=True)
+    shutil.copy2(f,OUT/'drizzle'/f.name)
+print('Built offline/index.html and dist/server/index.js.')
+

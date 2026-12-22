@@ -1,33 +1,52 @@
-# Fieldwork · Engineering Atlas
+# Fieldwork · Engineering Studio (v2)
 
-> **Public source snapshot v1.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
-> Build locally first: `python3 build.py`, then `node tests.js`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
+> **Public source snapshot v2.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
 
-A private, local-first career workbench with seven independent paths. Enter one from the atlas or pick a problem in the path finder. Try a judgment question, complete six proof-based checkpoints, choose a suggested project or define your own, then carry the evidence into the portfolio. The career desk works on day one: record interview answers and keep your own shortlist of real jobs.
+A private, practice-first engineering learning platform. No account is required to use the offline edition. The private hosted edition can also save to the signed-in learner’s account.
 
-## Run it
-- **No installation:** open `dist/index.html` (or the separately supplied `Fieldwork-Engineering-Atlas.html`) in a modern desktop browser. Some browser/file viewers block scripts or persistence for local files. Prefer the hosted version or a loopback server if so.
-- **From source on Windows:** extract this ZIP, open PowerShell in this folder, run `py -m http.server 8000 --bind 127.0.0.1`, then open http://127.0.0.1:8000 in the same browser each time. On macOS/Linux replace `py` with `python3`. No dependency install or API key required.
-- Run `node tests.js` for six executable QA groups. Requires Node.js 18+.
-- Run `py build.py` (Windows) or `python3 build.py` (macOS/Linux) to regenerate the self-contained `dist/index.html` with the current curriculum, styles, and runtime.
+## For learners
+1. **Try the work.** On the landing page, deliver a sample event, then replay it. Compare deliveries with created records. This is a deterministic local example, not live customer traffic.
+2. **Discover a path.** Search skills such as SQL, compare two or three paths, or bookmark one. The path finder recommends a starting point based on which work interests you, not a diagnostic assessment.
+3. **Learn and build.** Each path has a role guide, a judgment question, a working browser sandbox, six guided lessons, companion readings, a documented industry case, two possible capstones, and space to propose your own. Record the evidence that shows what you achieved.
+4. **Use the work.** The dashboard links to your next incomplete checkpoint. The Reading room links each resource to a practical exercise. Write and review interview responses, log real jobs you find, and export your portfolio as Markdown. No job listings are invented, and no application is sent.
+5. **Keep your progress.** Data & sync shows the current storage mode. On the hosted version, use **Save to account** to place your current work in your verified private account. Saves to the account are manual. Export a private JSON backup for device migration. Restore validates it and asks before replacing anything.
 
-## Three-minute demonstration
-1. Open Product & Backend Engineering. Answer its practice question and read the explanation.
-2. In Curriculum, save a concrete result on the first task. Its progress changes to 1/6.
-3. Switch to Data Engineering: progress starts at 0/6. Switch back and refresh: the original proof and 1/6 remain.
-4. Select a project brief or write an independent one. Add an artifact in Project studio. Open Portfolio and export it as Markdown (includes only projects and saved evidence, not career notes).
-5. Open Career desk, write an interview answer and add a role from a listing you found. Change its stage. No application is sent.
+### Open the offline edition
+Open `offline/index.html` in a normal browser, or use the standalone HTML supplied separately. Some file-preview applications block scripts. If persistence for local files is restricted, serve the extracted folder from the loopback command below. Use the same browser/profile and address when resuming. The primary-source readings need an internet connection; the interface and the seven labs do not.
 
-## What's included
-- Product & Backend, Forward-Deployed, Applied AI & ML, Data, Platform/Infrastructure/Reliability, Security, and Embedded Systems & Robotics.
-- 42 specific checkpoints across foundations, applied and advanced work; 14 project briefs with acceptance checks; self-defined projects; 7 judgment questions with feedback; 14 interview questions. Each path links to primary resources and a documented engineering example. Illustrative field scenarios are labeled separately.
-- Working classification and persistence: all projects, fit notes, checkpoint proof, artifacts, interview responses and applications are scoped to the selected path.
-- Plain HTML, CSS and modern JavaScript with no build-time dependencies. `data.js` is the curriculum; `app.js` implements routing, rendering and state. `tests.js` exercises the production modules using browser stubs. Styles include responsive breakpoints and reduced-motion/keyboard focus treatment.
+## Covers seven independent paths
+Product & Backend Engineering; Forward-Deployed Engineering; Applied AI & ML Engineering; Data Engineering; Platform, Infrastructure & Reliability; Security Engineering; Embedded Systems & Robotics. Each includes distinct foundations, applied and advanced checkpoints. Path switching does not clear another path’s work. Evidence and reflections are self-reported; this is practice, not a certification or automatic grading service.
 
-## Boundaries
-This is a prototype, not a certification, job feed, job application service or validated psychometric assessment. No user account, remote database, multi-device sync, server-side verification, or production authentication. Evidence is self-reported; no repository scraping or independent grading. Progress is saved using browser localStorage, scoped to its origin/profile, not shared across devices or between different copies/origins. Browsers can clear it; don't store sensitive personal information. Export is a readable portfolio, not a full progress backup. Resource links need internet. Source code and standalone page contain no user-specific progress.
+## Developers: no npm installation or API key
+The app is plain HTML/CSS/JavaScript. Node.js **24+** and Python **3.9+** run the complete build and test suite. Commands below run from the extracted source folder.
 
-Built from the available Technical Track engineering-handoff summary, with the Windows UI/UX Pro Max design guidance. The original 14 source documents were not available for file-by-file verification; this independently authored prototype curriculum is not represented as a verbatim transcription.
+| Task | Windows PowerShell | macOS / Linux |
+|---|---|---|
+| Rebuild both editions | `py build.py` | `python3 build.py` |
+| Run every automated suite | `node verify.mjs` | `node verify.mjs` |
+| Browser-only source preview | `py -m http.server 8000 --bind 127.0.0.1` | `python3 -m http.server 8000 --bind 127.0.0.1` |
+| Full local demo, with synthetic account + SQLite | `node dev-server.mjs 8080 demo` | Same |
 
-## Next engineering step
-For multi-device use, migrate the keyed per-path progress to a tested authenticated API and relational model, with server-side validation, per-user access controls, deletion/export, and a versioned content schema. Preserve the offline demo as a regression fixture. Those features are intentionally not simulated in the interface.
+For the source preview, visit http://127.0.0.1:8000. For the full local demo, visit http://127.0.0.1:8080. The demo server allows only loopback requests, trusts no incoming identity headers, and uses a fixed synthetic learner label. Its `.dev-data/` database contains your local demo work and should not be shared. To try an isolated synthetic learner, stop the process and run with a different label. **Never expose the development server to a network or use it for real sign-ins.** No public server should accept caller-supplied identity headers.
+
+## Source map
+- `data.js`: base path definitions and documented case links.
+- `learning.js`: 42 taught lessons, 126 lab steps, prerequisites, outcomes, progression examples, guided primary-source readings and interview rubrics.
+- `atlas.js`: landing demo, onboarding, search, bookmarks, comparisons and dashboard.
+- `course.js`, `labs.js`, `operations.js`: lesson reader and notebooks; seven deterministic simulations; private backup/restore/account data controls.
+- `app.js`, `styles.css`, `index.html`: routing, accessible forms, project/career/portfolio operations, theme and responsive UI.
+- `validation.js`, `sync.js`, `worker.mjs`, `drizzle/`: shared schema, manual sync, authenticated storage API and schema migration. See **SYNC.md** for the security model and conflict behavior.
+- `build.py`: emits `offline/index.html` (no API) and a single private-Sites Worker `dist/server/index.js`. The included distribution has been generated and tested; modify source files and rerun the build rather than editing generated ones.
+- `tests.js`, `v2-tests.js`, `labs-tests.js`, `backend-tests.mjs`, `erase-tests.mjs`, and `distribution-tests.mjs` form the repeatable suite. QA.md distinguishes simulated tests from actual browser checks.
+
+## Data boundaries
+The app uses no analytics, ad scripts, tracking pixels, external fonts, or inference service. Illustrative company scenarios and lab fixtures are labeled; documented industry cases link to their original publications. Resource links open other sites. The Markdown portfolio omits job tracking, lesson notes, and interview drafts. JSON backups contain private work in plaintext; do not share them or paste secrets, confidential code or client data into exercises.
+
+The account-backed Worker must sit behind the hosting platform’s trusted identity dispatcher. The downloadable project has a placeholder deployment project ID, not a live credential. Configure a legitimate Site ID and a **private** access policy before deploying. The published Site keeps its separately managed identity and access settings; building this source does not publish anything.
+
+## Product scope
+This release is designed for a private learner pilot. It does not offer live vacancies, automatic applications, enrollment billing, grading of external code, organizational admin tools, or accreditation. A broad paid/public rollout is a separate step: decide support and retention policies, audit the published sharing settings, establish monitoring/restore drills, test multiple real consenting user accounts and target devices, and validate capacity for the expected audience. No public launch or third-party contact is performed by running this code.
+
+The curriculum was independently authored against the available Technical Track handoff summary; the original 14 project documents were not available for a one-to-one audit. The project’s Windows UI/UX Pro Max guidance was used.
+

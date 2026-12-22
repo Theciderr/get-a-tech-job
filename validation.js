@@ -1,0 +1,65 @@
+/* Browser and Worker: one progress schema for backups, local saves and sync. */
+(function (host) {
+"use strict";
+const pathIDs = ['backend','fde','ai','data','platform','security','embedded'];
+const stages = ['Researching','Ready to apply','Applied','Interviewing','Closed'];
+const maxBytes = 512 * 1024;
+const obj = v => v !== null && typeof v === 'object' && !Array.isArray(v) &&
+  (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
+const has = (v,k)=>Object.prototype.hasOwnProperty.call(v,k);
+const text = (v,max,min=0)=>typeof v === 'string' && v.length>=min && v.length<=max;
+const bool = v=>typeof v === 'boolean';
+const id = v=>typeof v==='string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(v);
+const idx = max=>k=>/^(0|[1-9][0-9]?)$/.test(k)&& Number(k)<=max;
+const checkpoint = k=>/^[0-2]-[01]$/.test(k);
+const okUrl = v=>{
+  if(v==='')return true;
+  if(!text(v,1200)|| v.trim()!==v || /[\u0000-\u001F\u007F]/.test(v)) return false;
+  try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password;}catch{return false;}
+};
+const yes = arr=>v=>arr.includes(v);
+const dict=(v,limit,key,test)=>obj(v)&&Object.keys(v).length<=limit&&Object.entries(v).every(([k,x])=>key(k)&&test(x));
+const array=(v,limit,test)=>Array.isArray(v)&&v.length<=limit&&v.every(test);
+const entryID=(list,limit,validate)=>array(list,limit,validate)&&new Set(list.map(x=>x.id)).size===list.length;
+function shape(v, schema, required=[]) {
+  return obj(v) && required.every(k=>has(v,k)) && Object.entries(v).every(([k,x])=>has(schema,k)&&schema[k](x));
+}
+const evidence=v=>shape(v,{id,title:v=>text(v,140,1),note:v=>text(v,1200,1),url:okUrl},['id','title','note','url']);
+const application=v=>shape(v,{id,company:v=>text(v,120,1),role:v=>text(v,140,1),url:okUrl,status:yes(stages)},['id','company','role','url','status']);
+const pathState=v=>shape(v,{
+  checks:v=>dict(v,6,checkpoint,bool),
+  proofs:v=>dict(v,6,checkpoint,x=>text(x,700)),
+  fits:v=>dict(v,2,idx(1),bool),
+  quiz:v=>v===null||(Number.isInteger(v)&&v>=0&&v<=2),
+  project:v=>v===''||v==='custom'||(typeof v==='string'&&idx(1)(v)),
+  custom:v=>text(v,1200),
+  evidence:v=>entryID(v,96,evidence),
+  applications:v=>entryID(v,96,application),
+  interviews:v=>dict(v,2,idx(1),x=>text(x,2400)),
+  notes:v=>dict(v,6,checkpoint,x=>text(x,3500)),
+  favoriteResources:v=>dict(v,6,idx(5),bool)
+});
+const prefs=v=>shape(v,{
+  onboarded:bool,
+  onboardingDone:bool,
+  bookmarks:v=>array(v,7,yes(pathIDs))&&new Set(v).size===v.length,
+  compare:v=>array(v,7,yes(pathIDs))&&new Set(v).size===v.length,
+  studyMinutes:v=>Number.isInteger(v)&&v>=5&&v<=240,
+  minutes:v=>Number.isInteger(v)&&v>=5&&v<=240,
+  shortlist:v=>array(v,7,yes(pathIDs))&&new Set(v).size===v.length,
+  interest:yes([...pathIDs,""]),
+  goal:v=>text(v,180),
+  lastTab:yes(['overview','learn','projects','career'])
+});
+function validate(v) {
+  if(!obj(v)) throw new Error('The progress snapshot should be a JSON object.');
+  if(![1,2].includes(v.version)) throw new Error('This backup has an unsupported version.');
+  if(!obj(v.paths)||!dict(v.paths,7,yes(pathIDs),pathState)) throw new Error('This backup has invalid paths, lesson fields, activity limits, or links.');
+  if(!shape(v,{version:yes([1,2]),paths:()=>true,last:yes(pathIDs),prefs},['version','paths','last']))
+    throw new Error('This backup contains unknown settings or an invalid last path.');
+  const raw=JSON.stringify(v);
+  if(new TextEncoder().encode(raw).length>maxBytes) throw new Error('This backup is larger than 512 KB.');
+  return JSON.parse(raw);
+}
+host.FieldState=Object.freeze({validate,maxBytes});
+})(globalThis);

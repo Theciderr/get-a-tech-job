@@ -1,3 +1,6 @@
+.dev-data/
+.DS_Store
+
 # Generated builds; Python/Node caches; local account data and deployment secrets
 /dist/
 /offline/
