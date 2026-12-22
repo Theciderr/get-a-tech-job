@@ -1,0 +1,9 @@
+# Release decisions
+
+Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied. No original private brief, chat, review history containing personal data, account state or private deployment configuration is published.
+
+| Snapshot | Change | Decision and trade-off |
+|---|---|---|
+| [v1](https://github.com/Theciderr/get-a-tech-job/tree/v1) | Prototype the seven-role engineering atlas | Keep seven engineering careers independent. A learner can try a role, collect evidence locally and keep private career notes without a production server. |
+
+See the versioned README, design, QA and release notes alongside the implementation for additional documented decisions. The history reports recorded decisions, not a fabricated transcript of every discussion.

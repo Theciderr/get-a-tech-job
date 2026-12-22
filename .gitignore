@@ -1,0 +1,16 @@
+# Generated builds; Python/Node caches; local account data and deployment secrets
+/dist/
+/offline/
+/program-kit-data.js
+__pycache__/
+*.py[cod]
+node_modules/
+.dev-data/
+.dev.vars*
+.env*
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+*.bundle

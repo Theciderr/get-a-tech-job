@@ -1,0 +1,6 @@
+{
+  "project_id": "YOUR_PRIVATE_SITE_ID",
+  "static": {
+    "directory": "dist"
+  }
+}
