@@ -1,0 +1,9 @@
+seq,sensor,kind,c10
+1,west,sample,45,C
+0,west,sample,295
+2,north,sample,0
+3,east,message,2
+4,west,timeout,0
+5,east,sample,299x
+6,west,sample,851
+7,east,sample,-24

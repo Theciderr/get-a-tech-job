@@ -1,0 +1,12 @@
+at_ms,kind,temp_c10,read_ms,process_ms,publish_ms
+0,tick,NA,0,0,0
+100,sample,301,3,4,5
+220,sample,287,3,4,5
+500,timeout,NA,0,0,0
+1000,sample,279,6,5,4
+1200,sample,278,3,4,5
+3699,tick,NA,0,0,0
+3700,tick,NA,0,0,0
+3800,sample,284,3,4,5
+3799,tick,NA,0,0,0
+3900,sample,305,3,4,5

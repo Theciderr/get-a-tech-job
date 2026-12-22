@@ -1,7 +1,16 @@
-# Fieldwork · Role field guides (v10)
+# Fieldwork · engineering learning program (v11)
 
-> **Public source snapshot v10.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
+> **Public source snapshot v11.** Source was AI-assisted. These commits reconstruct real saved implementation snapshots in release order; Git dates record preparation of this history, not the earlier development dates. No human review, signing identity or employment outcome is implied.
 > Build locally first: `python3 build.py`, then `node verify.mjs`. Proprietary planning materials, generated bundles, local/account data, deployment identifiers and credentials are not included. The hosting manifest is intentionally nonfunctional until *you* configure a deployment you control. Public source does not make the private hosted pilot or anyone’s progress public. External coursework and fonts retain their own terms. See [Release decisions](RELEASE-HISTORY.md).
+
+**Start as a learner:** open `offline/index.html`. Choose a role and open Start my learning program. Run the first no-setup exercise inside the program. Select the shorter first-work-sample plan or the sustained route with larger multi-session sprints. Download the source-only learner kit inside the app or extract `offline/fieldwork-learner-labs.zip`; start at `learner-labs/START-HERE.md`. Internet is needed to open linked publisher material; Python and, for Embedded, a C++17 compiler are separate local prerequisites. You can begin with the browser experiment before installing anything.
+
+**Review the program:** `offline/designer-review.html` is an isolated disposable design review board. `offline/program-audit.html` and `PROGRAM-COVERAGE.md` show the exact scope and estimated effort for all seven roles. `V11-CHANGELOG.md`, `V11-BROWSER-QA.md` and the cross-author review reports separate tested software behavior from unvalidated educational outcomes. View the source ledger in `editorial/program-v11.0.json`, alongside the unchanged V10 source ledger and folder rules.
+
+**Build / verify:** in this directory, run `python3 build.py`, then `node verify.mjs`. Full acceptance uses Node 24 with built-in SQLite, Python 3 standard library and a C++17 compiler. No third-party packages or API keys are needed. Normal builds verify pinned content and never create or reseal a release ledger. Offline bootstrap is self-contained; deployment rights and authenticating a public audience are separate from building. Private production hosting identity is removed from portable source archives.
+
+## Preserved V10 role field guides
+
 
 A private engineering career workspace for two different moments: applying for a first internship or junior role now, and developing greater technical ownership while working. All seven paths retain their distinct lessons, projects, practice, interview notes and application tracker.
 

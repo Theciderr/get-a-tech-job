@@ -1,0 +1,6 @@
+display-v1
+seq,c10,quality
+1,295,fresh
+2,295,stale
+3,NA,missing
+4,0,fresh

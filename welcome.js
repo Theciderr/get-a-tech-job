@@ -34,10 +34,10 @@ function careerLinks(ctx,pathId){
 function home(ctx){
  const predicate=current(ctx);
  return '<div class="field-welcome"><div class="welcome-spread"><section class="welcome-hero" aria-labelledby="welcome-title">'+
- '<p class="eyebrow">FIELDWORK / ENGINEERING CAREERS</p><h1 id="welcome-title">From zero to<em>your first tech role.</em></h1>'+
- '<p class="welcome-lede">Explore seven paths through the work engineers actually do. Learn one skill, test it, then build something you can explain to an interviewer.</p>'+
- '<div class="welcome-stage-actions actions">'+link("#/atlas","Choose a path","button primary")+'<button type="button" class="welcome-atlas-link welcome-sample-jump" data-welcome-jump>Try the quick sample ↓</button></div>'+
- '<p class="welcome-reassurance">New to this? No code or setup needed for the sample.</p></section>'+
+ '<p class="eyebrow">FIELDWORK / ENGINEERING CAREERS</p><h1 id="welcome-title">Build toward<em>your first tech role.</em></h1>'+
+ '<p class="welcome-lede">Choose a role and get a weekly program you can start from zero. Learn to code, practise on changing problems, and build work you can explain in an internship interview.</p>'+
+ '<div class="welcome-stage-actions actions">'+link("#/atlas","Choose a path and start learning","button primary")+'<button type="button" class="welcome-atlas-link welcome-sample-jump" data-welcome-jump>Try the quick sample ↓</button></div>'+
+ '<p class="welcome-reassurance">Your first win: run two inputs and explain why the output changes. No code or setup needed to start.</p></section>'+
  '<section id="welcome-case" class="welcome-case" aria-labelledby="welcome-case-title">'+caseBody(predicate)+'</section></div>'+
  '<section class="welcome-route-map" aria-labelledby="welcome-map-title"><header><p class="eyebrow">HOW IT WORKS</p><h2 id="welcome-map-title">One path. Work you can show.</h2></header><ol>'+
  '<li><small>01 / CHOOSE</small><h3>Find a role you like.</h3><p>Compare the daily work before committing to a path.</p></li>'+

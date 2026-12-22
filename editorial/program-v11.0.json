@@ -1,0 +1,4175 @@
+{
+  "schema": "fieldwork-program-catalog/2",
+  "release": "11.0",
+  "verifiedSourceBaseline": "2026-12-22",
+  "sourceScope": "Authored program source and original text/code learner kit. External material is linked, not bundled; raw handoff is not bundled.",
+  "editorialScope": "AI-authored private pilot; human review and measured learner outcomes pending. Link validation here is structural, not live HTTP reachability.",
+  "counts": {
+    "modelModules": 68,
+    "studyUnits": 56,
+    "foundationPlacements": 42,
+    "fluencySprints": 28,
+    "secondProjectStages": 35,
+    "careerProfiles": 7,
+    "plans": 7,
+    "scheduleModes": 14
+  },
+  "planNotes": {
+    "backend": {
+      "scheduledActivities": 42,
+      "estimatedActiveMinutes": 5082,
+      "modes": {
+        "full": {
+          "scheduledActivities": 42,
+          "estimatedActiveMinutes": 5082
+        },
+        "initial": {
+          "scheduledActivities": 30,
+          "estimatedActiveMinutes": 2383
+        }
+      },
+      "optionalActivities": 2
+    },
+    "fde": {
+      "scheduledActivities": 44,
+      "estimatedActiveMinutes": 5166,
+      "modes": {
+        "full": {
+          "scheduledActivities": 44,
+          "estimatedActiveMinutes": 5166
+        },
+        "initial": {
+          "scheduledActivities": 32,
+          "estimatedActiveMinutes": 2468
+        }
+      },
+      "optionalActivities": 2
+    },
+    "ai": {
+      "scheduledActivities": 44,
+      "estimatedActiveMinutes": 5380,
+      "modes": {
+        "full": {
+          "scheduledActivities": 44,
+          "estimatedActiveMinutes": 5380
+        },
+        "initial": {
+          "scheduledActivities": 30,
+          "estimatedActiveMinutes": 2720
+        }
+      },
+      "optionalActivities": 2
+    },
+    "data": {
+      "scheduledActivities": 44,
+      "estimatedActiveMinutes": 5644,
+      "modes": {
+        "full": {
+          "scheduledActivities": 44,
+          "estimatedActiveMinutes": 5644
+        },
+        "initial": {
+          "scheduledActivities": 32,
+          "estimatedActiveMinutes": 3064
+        }
+      },
+      "optionalActivities": 2
+    },
+    "platform": {
+      "scheduledActivities": 44,
+      "estimatedActiveMinutes": 5409,
+      "modes": {
+        "full": {
+          "scheduledActivities": 44,
+          "estimatedActiveMinutes": 5409
+        },
+        "initial": {
+          "scheduledActivities": 32,
+          "estimatedActiveMinutes": 2551
+        }
+      },
+      "optionalActivities": 2
+    },
+    "security": {
+      "scheduledActivities": 44,
+      "estimatedActiveMinutes": 5312,
+      "modes": {
+        "full": {
+          "scheduledActivities": 44,
+          "estimatedActiveMinutes": 5312
+        },
+        "initial": {
+          "scheduledActivities": 30,
+          "estimatedActiveMinutes": 2529
+        }
+      },
+      "optionalActivities": 2
+    },
+    "embedded": {
+      "scheduledActivities": 44,
+      "estimatedActiveMinutes": 4390,
+      "modes": {
+        "full": {
+          "scheduledActivities": 44,
+          "estimatedActiveMinutes": 4390
+        },
+        "initial": {
+          "scheduledActivities": 32,
+          "estimatedActiveMinutes": 2110
+        }
+      },
+      "optionalActivities": 2
+    }
+  },
+  "sourceHashes": [
+    {
+      "file": "curriculum-guides.js",
+      "byteLength": 43091,
+      "sha256": "f07805ea085da3145b945181416daaae50412a58f66e82712efb02dc5200b15c"
+    },
+    {
+      "file": "curriculum-projects.js",
+      "byteLength": 34511,
+      "sha256": "e30b2a7370a6b071f05fd19aaea1b148e701c1923cf3e6eb86f310dd81e59e33"
+    },
+    {
+      "file": "data.js",
+      "byteLength": 28857,
+      "sha256": "b0dc38f158510998ce1426832513fd99ae3f28251797c1984f7dc05f149e6b3f"
+    },
+    {
+      "file": "editorial/catalog-v10.0.json",
+      "byteLength": 48796,
+      "sha256": "dd4b5139d4bb685709d8520d3a7cdd89b067316e8da984f9254e629065b69eb4"
+    },
+    {
+      "file": "editorial/folder-rules.json",
+      "byteLength": 3697,
+      "sha256": "216eab5658660044bcae30b3a39759087dcec58d9875a7cff18571fa0116966d"
+    },
+    {
+      "file": "fluency-ai-data.js",
+      "byteLength": 19280,
+      "sha256": "351a62424de6acd3dba5795b22eb2bf896911d21fb26c4ac0850c68c457cf105"
+    },
+    {
+      "file": "fluency-embedded.js",
+      "byteLength": 20081,
+      "sha256": "b5b17349f2e96a0feff1e35ac402e22464bb46c037f04161ea974b041631b97a"
+    },
+    {
+      "file": "fluency-platform-security.js",
+      "byteLength": 29785,
+      "sha256": "6b471657d7299da2d794eed0a2efe4077d339767e4b83b42d126dfbab14feb2b"
+    },
+    {
+      "file": "fluency-web.js",
+      "byteLength": 25829,
+      "sha256": "5c1d36c15646454781014b2626f5a8c14f4972afca308deba5ce1cf3ab02bca7"
+    },
+    {
+      "file": "foundation-ai-data.js",
+      "byteLength": 21487,
+      "sha256": "c330fa64b849dbf627cce395f515f917e4f7ec09b7c23866c800a10dac585ee4"
+    },
+    {
+      "file": "foundation-embedded.js",
+      "byteLength": 26096,
+      "sha256": "9afe21747aa3e8bdda033c242264d6a335fd617cd9d5fa3528e8d54f577cee2e"
+    },
+    {
+      "file": "foundation-platform-security.js",
+      "byteLength": 24445,
+      "sha256": "3eb02c2e2e1abe95ff60c836b0b3840ef9296eb570330cf52bc8c041108e3de4"
+    },
+    {
+      "file": "foundation-web.js",
+      "byteLength": 21760,
+      "sha256": "0859b042020f262c38eb8a9d1d643046ae9c406f09717620b5405dbaac2d689d"
+    },
+    {
+      "file": "learner-labs/START-HERE.md",
+      "byteLength": 2511,
+      "sha256": "2050e6757eed6c7879c156a7f7709b9d1030e8199778d2c5d486294f7a0f7315"
+    },
+    {
+      "file": "learner-labs/ai/README.md",
+      "byteLength": 1127,
+      "sha256": "eaca5cc539b8f96ee72fb33d9239fdb494776561cdfa0a221632609ff85054db"
+    },
+    {
+      "file": "learner-labs/ai/build/README.md",
+      "byteLength": 1563,
+      "sha256": "bc9eeebb118de42592d0fe55582e66a3ebe43bd26779efb1fcb297d40d2d374d"
+    },
+    {
+      "file": "learner-labs/ai/build/reference.py",
+      "byteLength": 673,
+      "sha256": "24f6fce1d2c2b119528b831fe47530f7036d4c6c59adb18d7fefa2c1d63cf4ba"
+    },
+    {
+      "file": "learner-labs/ai/build/starter.py",
+      "byteLength": 300,
+      "sha256": "c26bcfa0e8aecbafa01ba3e86e6c1dcc1b7f1e42c48147381ba379b19b0c7870"
+    },
+    {
+      "file": "learner-labs/ai/build/test_build.py",
+      "byteLength": 1089,
+      "sha256": "172f1b68f0c063a1ace30d68034e1f5c33de973951ac183adefba600b5ed00bc"
+    },
+    {
+      "file": "learner-labs/ai/experiment.py",
+      "byteLength": 2525,
+      "sha256": "f8e5eb6f66b677691bbc6437367c475b6ba8d838d1c85a48c1d158ea0d423570"
+    },
+    {
+      "file": "learner-labs/ai/gates.py",
+      "byteLength": 3887,
+      "sha256": "6e883781c6755b27a5bb5bd11452120f71a7698d10e5053968e87ba7af31a20a"
+    },
+    {
+      "file": "learner-labs/backend/README.md",
+      "byteLength": 954,
+      "sha256": "dcebcc007fb8aa41b426bb6401648d53b53e5ee4e5cc94331ce104a022eef4c0"
+    },
+    {
+      "file": "learner-labs/backend/build/README.md",
+      "byteLength": 1839,
+      "sha256": "fbab1b8c458c212ddcd2b65ddc69dec0ac6955ff0746b8a99041657649822a29"
+    },
+    {
+      "file": "learner-labs/backend/build/reference.py",
+      "byteLength": 728,
+      "sha256": "9aed0b755805938e456d9cad8da94bc0ae357136094e99b78c92813782452634"
+    },
+    {
+      "file": "learner-labs/backend/build/starter.py",
+      "byteLength": 498,
+      "sha256": "c2e18e01e6cc256c5761288532a00cbf0b5fea2b7d7b6723b0af5e22413baa69"
+    },
+    {
+      "file": "learner-labs/backend/build/test_contract.py",
+      "byteLength": 1566,
+      "sha256": "82a2fad2ed7d88aaf564aabf09dfafc358ba6ffb7230e7b4fd31a2b801faef93"
+    },
+    {
+      "file": "learner-labs/backend/lab.py",
+      "byteLength": 9556,
+      "sha256": "c487b87837e67518a732016405bc4affc6b3219f9a1c5cbe49db65505e56b428"
+    },
+    {
+      "file": "learner-labs/backend/test_lab.py",
+      "byteLength": 3506,
+      "sha256": "094209582eca3b87a4765077516c9cce1a755eab23c19d4ffdaba5eaadb1e0eb"
+    },
+    {
+      "file": "learner-labs/career/interview-rehearsal.md",
+      "byteLength": 1100,
+      "sha256": "af617f0cbb5ca794651474760e5baf083838fd5477d68681cf88df98b39b89ed"
+    },
+    {
+      "file": "learner-labs/career/real-posting-review.md",
+      "byteLength": 1792,
+      "sha256": "fcaf2477762b06d7d39eca254899dc09b227f28cff94c53f111e5a3c8cbd8054"
+    },
+    {
+      "file": "learner-labs/career/work-sample.md",
+      "byteLength": 1775,
+      "sha256": "d862a22763409a4625d5ff1dd9eb88aa20314d8ebd7a5ce327d57ba10eca5e0b"
+    },
+    {
+      "file": "learner-labs/data/README.md",
+      "byteLength": 1053,
+      "sha256": "202ca299831e7882a39feb64a5cd31b21d245d5c2ab599da8b4edd00a01b32df"
+    },
+    {
+      "file": "learner-labs/data/build/README.md",
+      "byteLength": 1600,
+      "sha256": "e78caac7e752939647d05711ac01994d0c8e91197c60a8bcf09679d81d7200d4"
+    },
+    {
+      "file": "learner-labs/data/build/reference.py",
+      "byteLength": 554,
+      "sha256": "2d387ef8657bf758a866fe27ab6caf4f74c74d640d5b0f09ed5b7a3dbb02078c"
+    },
+    {
+      "file": "learner-labs/data/build/starter.py",
+      "byteLength": 275,
+      "sha256": "cabac9d84fd869dfd05e3af4c5cd0b7956080aab3b0317cc5fc120f2a2b023cb"
+    },
+    {
+      "file": "learner-labs/data/build/test_build.py",
+      "byteLength": 1301,
+      "sha256": "569fb72ca0e038390c0ce98bdf4067240caee880d8bde4cc081cf729bee76799"
+    },
+    {
+      "file": "learner-labs/data/experiment.py",
+      "byteLength": 3235,
+      "sha256": "c9c4d18f78d57aaa56bcfc311c4e3ea673d4a11c82fd4034b69ad20fc1821c82"
+    },
+    {
+      "file": "learner-labs/data/gates.py",
+      "byteLength": 4709,
+      "sha256": "1696eb5229329d8443a0a0428da7d335156c90ec4a78a317e2e00c35a0a0a153"
+    },
+    {
+      "file": "learner-labs/embedded/README.md",
+      "byteLength": 5605,
+      "sha256": "66391de1baf01b737b95647b8c1cdfe7186c4b243d7dfca866b12715f6e32f27"
+    },
+    {
+      "file": "learner-labs/embedded/build/README.md",
+      "byteLength": 3223,
+      "sha256": "3622e17f1de9f5e1120d9215d2a4bcf9267ddb8bbced017dc1af681c7575c923"
+    },
+    {
+      "file": "learner-labs/embedded/build/reference.cpp",
+      "byteLength": 963,
+      "sha256": "af03e08db391bbff6f0d383a8bc059da8dfd5ead063599a2ca461d8cfec6c306"
+    },
+    {
+      "file": "learner-labs/embedded/build/spec.hpp",
+      "byteLength": 866,
+      "sha256": "a8e1960c11350446e3a786b4cb0e7ed9447875e90521c3cac890bb2f6beb9c7b"
+    },
+    {
+      "file": "learner-labs/embedded/build/starter.cpp",
+      "byteLength": 608,
+      "sha256": "f2d244e01a9532dbe852d5905da5dd46774b4fb30834f629feda6226791af4aa"
+    },
+    {
+      "file": "learner-labs/embedded/build/test.cpp",
+      "byteLength": 2818,
+      "sha256": "3a0d63470f0a631d9d2e9479ee8153d48bd361b4046246a2ee75a6396b82eed5"
+    },
+    {
+      "file": "learner-labs/embedded/fixtures/boundaries.csv",
+      "byteLength": 218,
+      "sha256": "01def8665a79662a0df0802f465c3d8f8c2829a7c0cadba151b7f8404f7dd7f3"
+    },
+    {
+      "file": "learner-labs/embedded/fixtures/codec.csv",
+      "byteLength": 185,
+      "sha256": "fd1b1bc6f66f9e1ed2b228b980fc3dbce9c195e91ad2599cc425817aacb95144"
+    },
+    {
+      "file": "learner-labs/embedded/fixtures/normal.csv",
+      "byteLength": 168,
+      "sha256": "c6cc5c26f4c89d5f548d7b8e6a9b8d677319591f626f41d648f5eb39f81ff506"
+    },
+    {
+      "file": "learner-labs/embedded/fixtures/project.csv",
+      "byteLength": 274,
+      "sha256": "79df1485911028da2171d67a0dc4431a9442d9a3c891db692b22369537134757"
+    },
+    {
+      "file": "learner-labs/embedded/fixtures/recovery.csv",
+      "byteLength": 290,
+      "sha256": "c9c925e80b1607cfb68caf3828b21ef9eb6242bbdc9adc2e810295f6b6737a5d"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/README.md",
+      "byteLength": 5737,
+      "sha256": "1ce7482c57a7b5c9b4266d20e1b12e8f3892da19f577bfaf330a06fb8a6dda04"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/cases.json",
+      "byteLength": 2117,
+      "sha256": "b1711fd843300cdbe3ecec2059f7f64923006367af256c70de7efd31773ca659"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/age-errors.txt",
+      "byteLength": 86,
+      "sha256": "83455f585b95f2776d8a495b830218b6332905e5798686c0637ca661d2e0ee3b"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/age-ordered.txt",
+      "byteLength": 101,
+      "sha256": "b55ac3aedc60bb84d8a1791fe9cb813fe11a6db57cc9a19a83f5ea2acebe9b25"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/decoder-invalid.csv",
+      "byteLength": 163,
+      "sha256": "164d0aca9ae9734c61bf1c46309d171f3dea7afeb31ca33d79e4eeab0395bd0b"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/decoder-normal.csv",
+      "byteLength": 109,
+      "sha256": "a83d10c332c4eb6afd251041975d6ecd45429df76716532e7e240719e0007cb3"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/display-bad-status.csv",
+      "byteLength": 66,
+      "sha256": "d9e09e3b109d1cc2f1cf854d407bdc4faffb908af1e41a3d65637e98c82567c7"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/display-v1.csv",
+      "byteLength": 74,
+      "sha256": "cb54ce2db254bbdf16eda66dfdc692f7a32aa35d4f2ce9150b0beadfd934eb53"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/display-v2.csv",
+      "byteLength": 101,
+      "sha256": "253f69cfab3cc2e2e7520e4181b77648b7b767473c30229327d6ca31c1a56ceb"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/display-v3.csv",
+      "byteLength": 49,
+      "sha256": "d67abbc9d13d920a6f329ac497cc5311225973c3fab2c350cf8ef347587ec890"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/history-errors.csv",
+      "byteLength": 75,
+      "sha256": "9ce9be5f32d63511aca42d4142277341e756e0cb8e94feadc661fe9052800b5e"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/fixtures/history.csv",
+      "byteLength": 80,
+      "sha256": "e476f9f03f1a7f80b57c820defd91a8da4aa052eb835ff6eb7b269a54af91898"
+    },
+    {
+      "file": "learner-labs/embedded/fluency/verify_sprints.py",
+      "byteLength": 1930,
+      "sha256": "ebf73423f27a604755c04b1c9064e3ef53e0334a37a7bb2a38f77d512178d188"
+    },
+    {
+      "file": "learner-labs/embedded/foundation/README.md",
+      "byteLength": 3494,
+      "sha256": "56ebb790274a09c8c6126e6713eb007efe8e5f246e5d3d88e8e5293ba95e4f27"
+    },
+    {
+      "file": "learner-labs/embedded/foundation/check_foundations.py",
+      "byteLength": 6506,
+      "sha256": "30af9c914e1452a7877a0fcda8665dd8810a4a2bc8dfbb80b6e06f19ba2bf540"
+    },
+    {
+      "file": "learner-labs/embedded/main.cpp",
+      "byteLength": 1229,
+      "sha256": "0124d636ad617c5fa814c7fb6fe74e72fd807283b3fe8f8668b6132870e756c3"
+    },
+    {
+      "file": "learner-labs/embedded/monitor.cpp",
+      "byteLength": 5170,
+      "sha256": "8b53c03369518b8abe347dc3a2925074d1ece229f6a6ad4ea62dd0389babee1f"
+    },
+    {
+      "file": "learner-labs/embedded/monitor.hpp",
+      "byteLength": 1971,
+      "sha256": "324c257bb0b52de55d2563b916e0ab6761360d33cd9ecf12d9885f1fbfb730c1"
+    },
+    {
+      "file": "learner-labs/embedded/study/README.md",
+      "byteLength": 3363,
+      "sha256": "2f31684f6b7db7571ac2d423c5db357526751da683ef2d5ff1cf9beebdb9f38a"
+    },
+    {
+      "file": "learner-labs/embedded/study/u05_seed.cpp",
+      "byteLength": 357,
+      "sha256": "81fedd9c5bc8718fe62af738e354307b69897529a3c7794259982adcd689b5fe"
+    },
+    {
+      "file": "learner-labs/embedded/study/verify_study.py",
+      "byteLength": 5691,
+      "sha256": "f22311d42a4281113eacad3050942d1984e01df2bb9051fa20454288f2b872c8"
+    },
+    {
+      "file": "learner-labs/embedded/subscriber.py",
+      "byteLength": 2272,
+      "sha256": "3707bf61ce03c7df8c4f7a2678f38835e25d8e9ab4c6457d83225351b87efc23"
+    },
+    {
+      "file": "learner-labs/embedded/test_monitor.py",
+      "byteLength": 6127,
+      "sha256": "fd9466816717167025e5224f3ee6d4bda257813deea3b6faf01c3ebc2f54c669"
+    },
+    {
+      "file": "learner-labs/fde/README.md",
+      "byteLength": 1129,
+      "sha256": "da7fc403420475c902ab3495c520a3e4a11fd2e7396bcc8af14c43705abcf12a"
+    },
+    {
+      "file": "learner-labs/fde/build/README.md",
+      "byteLength": 1900,
+      "sha256": "e22357a4173cf9274ddfe39ebb178d3b7325ab253a5c7a8e1ff59cc0a6e8836a"
+    },
+    {
+      "file": "learner-labs/fde/build/reference.py",
+      "byteLength": 881,
+      "sha256": "8ff2ed0d69ca5ca9997977da46e7d23455b1ae642f27bcd098ad845f1f82241c"
+    },
+    {
+      "file": "learner-labs/fde/build/starter.py",
+      "byteLength": 439,
+      "sha256": "4b5acba0f3e0a00fdbc357e45edd9a95def6ac9854371d30a1f04a5ce3f81389"
+    },
+    {
+      "file": "learner-labs/fde/build/test_contract.py",
+      "byteLength": 1633,
+      "sha256": "a50b737cfbb119d4e3e80b27e0b635ca5e6a41c1038b9853e4bd32bcd6e52b0c"
+    },
+    {
+      "file": "learner-labs/fde/lab.py",
+      "byteLength": 9215,
+      "sha256": "23a7d615ef521a8d5db953bc80b5b4be568785470e382e286d3220532f29331b"
+    },
+    {
+      "file": "learner-labs/fde/test_lab.py",
+      "byteLength": 3174,
+      "sha256": "b7df41f572c74dc3a2443d5b763ef5599fd2d38dd89bc2bb305a73b1c421c654"
+    },
+    {
+      "file": "learner-labs/platform/build/README.md",
+      "byteLength": 2193,
+      "sha256": "e46b279e83f73081bc5ec70112792f47399c0462a4ebcda09b1e5f298740e363"
+    },
+    {
+      "file": "learner-labs/platform/build/reference_solution.py",
+      "byteLength": 628,
+      "sha256": "a0bf4c9ead4533f63ee16dbe44286911edf9080f90b42b059d47f97b7d889ca1"
+    },
+    {
+      "file": "learner-labs/platform/build/starter.py",
+      "byteLength": 230,
+      "sha256": "770ffc35ff3ace6b13bbcfb644b3954dc33dda937c162b956a9b422f165b73cb"
+    },
+    {
+      "file": "learner-labs/platform/build/test_build.py",
+      "byteLength": 1818,
+      "sha256": "608853fd7be61c89b5833c33a0d8844a997fa69b9e7d684c0bbd166e75779d2b"
+    },
+    {
+      "file": "learner-labs/platform/lab.py",
+      "byteLength": 7442,
+      "sha256": "49239d3f834879d36fb1a53103a848fb782d75afc702a9900daa54c84e13746b"
+    },
+    {
+      "file": "learner-labs/security/build/README.md",
+      "byteLength": 2136,
+      "sha256": "23fb6d4f25fda829e9ae9e95c05624a5a3c07b86de1f013cc260faafc47bc1c3"
+    },
+    {
+      "file": "learner-labs/security/build/reference_solution.py",
+      "byteLength": 855,
+      "sha256": "42a237dc9ceaa9e0d41a5236d3b2af7c387284cd804c7a36fc1a562327b25307"
+    },
+    {
+      "file": "learner-labs/security/build/starter.py",
+      "byteLength": 355,
+      "sha256": "8e0e8de0f050f88a934b44a7df7ba47600006a89295b483736aff9a22e1e2a9d"
+    },
+    {
+      "file": "learner-labs/security/build/test_build.py",
+      "byteLength": 2266,
+      "sha256": "cab687504cdd2bace943de0337384d7b85c2f0fe8cab8d3435dfabd88d6ffc31"
+    },
+    {
+      "file": "learner-labs/security/lab.py",
+      "byteLength": 8741,
+      "sha256": "c215f68868f046f2d8017ec4b8715eaf161fef257ac40b65950146e147ed4c88"
+    },
+    {
+      "file": "learner-labs/start/counts.csv",
+      "byteLength": 25,
+      "sha256": "1a07ba14f18709c49f8c44ea7c3cdf655d5198c29b5213fee1dc5a60a33e210e"
+    },
+    {
+      "file": "learner-labs/start/kit_count.py",
+      "byteLength": 770,
+      "sha256": "4bdb03d161b92ecb04e2fb62e6e0ddd567bdfa488a031143dfadefe333a5623c"
+    },
+    {
+      "file": "learner-labs/start/test_first.py",
+      "byteLength": 463,
+      "sha256": "2e17e489e110b39f4855da35074909444f1ce2dfa28aac4bb3636b74b2a69b30"
+    },
+    {
+      "file": "make-program-kit.py",
+      "byteLength": 1242,
+      "sha256": "f7933606294ed9752d101eb70018dc8ebae3617c0488fe251f5227bf2b6ca64a"
+    },
+    {
+      "file": "program-ai-data.js",
+      "byteLength": 59498,
+      "sha256": "3a66f7671e3ba985ecbd84e641491df0c0da3e067b4a823b5f6e0f871d32605c"
+    },
+    {
+      "file": "program-apprenticeship.js",
+      "byteLength": 25535,
+      "sha256": "b1fc4a56fd9a6e88c9f523672112a80d29c8dba8451db6fa76b6807bafa10132"
+    },
+    {
+      "file": "program-backend-fde.js",
+      "byteLength": 49748,
+      "sha256": "7c686dcbf2d49cbbf2b9e5dfe87f2ee8e6e28ecb6c174b2fb627d1d68550b534"
+    },
+    {
+      "file": "program-career.js",
+      "byteLength": 13498,
+      "sha256": "78380d4bd670dfd9ab38eaa1f58c51c191c07cb991d476a1f58bcd5810a30ea9"
+    },
+    {
+      "file": "program-catalog.mjs",
+      "byteLength": 27622,
+      "sha256": "d01998f4003632b799c00c0e89b2a1f092e02f47cfbb73371a0a89f6fc1c2b2e"
+    },
+    {
+      "file": "program-core.js",
+      "byteLength": 4669,
+      "sha256": "4896f31b4d79619f3ba5a3f4eea578887f3f3beb98829d274b1038a75033dcc6"
+    },
+    {
+      "file": "program-embedded.js",
+      "byteLength": 58939,
+      "sha256": "b1dd13c2ef2143b42c15719cb2e7424e00d22cdeeba8e965934f87cd5197a4b5"
+    },
+    {
+      "file": "program-plan.js",
+      "byteLength": 14281,
+      "sha256": "2ef276868f6ad43fa4a150ab8dd78fea70f41ce7d2612073e824af13d6587a45"
+    },
+    {
+      "file": "program-platform-security.js",
+      "byteLength": 85224,
+      "sha256": "c7f9924abab67b83a2de8aefae250f69a71cc334c79d0381c4af1834ece0b7ef"
+    },
+    {
+      "file": "study-ai-data.js",
+      "byteLength": 25368,
+      "sha256": "707bc3eae57a8a18f1e1a153ec2c501ad4b042bb3be9967ffe6548e9c08e170b"
+    },
+    {
+      "file": "study-backend-fde.js",
+      "byteLength": 26687,
+      "sha256": "8edd440afb0f89df6c17b36cff4164403db3b97db4a7d4063cffa40f8158b374"
+    },
+    {
+      "file": "study-embedded.js",
+      "byteLength": 21692,
+      "sha256": "a2d3dea9f4b8cda1c137e2bcf0733d80f80cb3afdc8a1603be33f037be24eb52"
+    },
+    {
+      "file": "study-platform-security.js",
+      "byteLength": 27920,
+      "sha256": "79d167be21d4b009391ec12d51fa45a44a729f212e09c3a3ac5446c983e4649f"
+    }
+  ],
+  "records": [
+    {
+      "id": "backend-g1-m1",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "3a5b85e503556e6a270971a42b694430d6e7f76027b866bc5223bd705851cd0d"
+    },
+    {
+      "id": "backend-g1-m2",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m2",
+      "dependencies": [
+        "backend-g1",
+        "backend-g1-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "ab98c4e5c1b5324258c2026c6aa48e86b958971e09218bee46f5e39423d50ed8"
+    },
+    {
+      "id": "backend-g2-m1",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g2&module=backend-g2-m1",
+      "dependencies": [
+        "backend-g2",
+        "backend-g1-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "5d881fa360f2f6dae6556c642691d7216c2574eae243b29b2c88c980c3bd2a11"
+    },
+    {
+      "id": "backend-g2-m2",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g2&module=backend-g2-m2",
+      "dependencies": [
+        "backend-g2",
+        "backend-g2-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "10d2f13b271a76bd5634cf4c4428657c09f2b45ede2ce596ec8cdee635bd7c99"
+    },
+    {
+      "id": "backend-g3-m1",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g3&module=backend-g3-m1",
+      "dependencies": [
+        "backend-g3",
+        "backend-g2-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "e5ad8ae1840b576f8ac5505cd6bbf278bd31894ff6dd3661c1b436a16631ed1a"
+    },
+    {
+      "id": "backend-g3-m2",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g3&module=backend-g3-m2",
+      "dependencies": [
+        "backend-g3",
+        "backend-g3-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "51e4fe2935c5620476bf30aa5bca0fbea460edb282887f836a0e20cb04952792"
+    },
+    {
+      "id": "backend-g4-m1",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g4&module=backend-g4-m1",
+      "dependencies": [
+        "backend-g4",
+        "backend-g3-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "6d6be244a997e63ea64b995a99ee2b9eecb028ea4e5ef39d7306cdc0214c0634"
+    },
+    {
+      "id": "backend-g4-m2",
+      "kind": "module",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g4&module=backend-g4-m2",
+      "dependencies": [
+        "backend-g4",
+        "backend-g4-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "a90c3a176760e51f6a98a77bf743fb22809b34fde5dc3243a5eb5bbe1d5beb3f"
+    },
+    {
+      "id": "backend-study-01",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1-m1"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "9f5e12cb2b332282730ffbdb551f837f28e1905e02e2532e7961fca425b930cf"
+    },
+    {
+      "id": "backend-study-02",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m2",
+      "dependencies": [
+        "backend-g1-m2",
+        "backend-study-01"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "bacd7908fdd26d0710b6279f527e307e57c730aec26bb4ac511e76af0cac67d8"
+    },
+    {
+      "id": "backend-study-03",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m2",
+      "dependencies": [
+        "backend-g1-m2",
+        "backend-study-02"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "cffb833df54585e84835274c30c6f33ecfff2810daf217e8379ff87b97a12d6c"
+    },
+    {
+      "id": "backend-study-04",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1-m1",
+        "backend-study-03"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "96275e620df6c87c926b412f4f88963455bd560e10c119149a61fd103b0e53e2"
+    },
+    {
+      "id": "backend-study-05",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g2&module=backend-g2-m1",
+      "dependencies": [
+        "backend-g2-m1",
+        "backend-study-04"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "4ca92201e6673e226e286fbebe189d4d80911aef518d551c77f4913454abcdc5"
+    },
+    {
+      "id": "backend-study-06",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g2&module=backend-g2-m2",
+      "dependencies": [
+        "backend-g2-m2",
+        "backend-study-05"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "14e219a359acdbfd33f85ec5fd5ca388d16b5f7ad62ff7e14f38e3a2544041f5"
+    },
+    {
+      "id": "backend-study-07",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g3&module=backend-g3-m1",
+      "dependencies": [
+        "backend-g3-m1",
+        "backend-study-06"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "531cb817d7f6123e4db66c553d12d8ae2365c0f50848e700936c9fd97cd195a9"
+    },
+    {
+      "id": "backend-study-08",
+      "kind": "directed-study",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g4&module=backend-g4-m1",
+      "dependencies": [
+        "backend-g4-m1",
+        "backend-study-07"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "f345c617f11b6c503a89286f5918b0b50f2bff4f1083bc861171724ec467c357"
+    },
+    {
+      "id": "backend-fnd-01",
+      "kind": "foundation-placement",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1-m1"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "a9ae8755c21e70730b90610c7f1a836c7fcb98edabf57c452604f83e7c574429"
+    },
+    {
+      "id": "backend-fnd-02",
+      "kind": "foundation-placement",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1-m1",
+        "backend-fnd-01"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "3689bed793057f944960f8ffb86e8034e2c0a21f776d6e99a689897e27d045b0"
+    },
+    {
+      "id": "backend-fnd-03",
+      "kind": "foundation-placement",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1-m1",
+        "backend-fnd-02"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "d8fa8bc965486cb33efd0753207714a5284850c8d0979669e1267dd1ac57e06f"
+    },
+    {
+      "id": "backend-fnd-04",
+      "kind": "foundation-placement",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1-m1",
+        "backend-fnd-03"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "45805ee0b7ababb085abd0f20c5b4b0e57353784fbbdd7c62650dea8cbfac352"
+    },
+    {
+      "id": "backend-fnd-05",
+      "kind": "foundation-placement",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m2",
+      "dependencies": [
+        "backend-g1-m2",
+        "backend-fnd-04"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "14bf32acea56eec221a4063056d2ab5b1947353ad8361b9229533a2b8f34a84c"
+    },
+    {
+      "id": "backend-fnd-06",
+      "kind": "foundation-placement",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m2",
+      "dependencies": [
+        "backend-g1-m2",
+        "backend-fnd-05"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "b59446ee1b3fa3f3b487cb1723878be48b2b88c0140f01fa44d980f4c885b8c6"
+    },
+    {
+      "id": "backend-flu-01",
+      "kind": "fluency-sprint",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m1",
+      "dependencies": [
+        "backend-g1-m1"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "ca2ca631d12457b0d7f86cb8ac62bb615350ecabaf3aba453027f9f94502cdb7"
+    },
+    {
+      "id": "backend-flu-02",
+      "kind": "fluency-sprint",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g1&module=backend-g1-m2",
+      "dependencies": [
+        "backend-g1-m2",
+        "backend-flu-01"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "79f810dbc7a77761fcb6aff0cf552e9176fccbf0d9dd2667048e7056967b35ed"
+    },
+    {
+      "id": "backend-flu-03",
+      "kind": "fluency-sprint",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g2&module=backend-g2-m2",
+      "dependencies": [
+        "backend-g2-m2",
+        "backend-flu-02"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "0a97251c6d557b313a6963f99659870e3613141e33228c0e82e1f701f9fa5733"
+    },
+    {
+      "id": "backend-flu-04",
+      "kind": "fluency-sprint",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=learn&gate=backend-g4&module=backend-g4-m1",
+      "dependencies": [
+        "backend-g4-m1",
+        "backend-flu-03"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "f26c2fa6fe195e2fdc1fad7d95489d1a3acd9e4022b286a4bc07da854cfc171e"
+    },
+    {
+      "id": "backend-apprentice-scope",
+      "kind": "second-project-stage",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-reservation",
+      "dependencies": [
+        "backend-reservation"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "c57dc524e53b71d7729540f80bb634306709622edf759f82f2031de99efe4732"
+    },
+    {
+      "id": "backend-apprentice-build",
+      "kind": "second-project-stage",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-reservation",
+      "dependencies": [
+        "backend-reservation",
+        "backend-apprentice-scope"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "4972a7bdaebf57b70e87ef1657a5de9ca4de3c1ec4d11c5b680768bcb72a2f57"
+    },
+    {
+      "id": "backend-apprentice-test",
+      "kind": "second-project-stage",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-reservation",
+      "dependencies": [
+        "backend-reservation",
+        "backend-apprentice-build"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "79a247fa9adc8e297b0aa20a2a88dc143886c0e831aadcb67bacfec46ff4db78"
+    },
+    {
+      "id": "backend-apprentice-revise",
+      "kind": "second-project-stage",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-reservation",
+      "dependencies": [
+        "backend-reservation",
+        "backend-apprentice-test"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "b74f1b249b242ae4879f59e9bff58d7d26c39ce4cf3dca26d9282470e995a0b6"
+    },
+    {
+      "id": "backend-apprentice-handoff",
+      "kind": "second-project-stage",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/curriculum?path=backend&view=projects&project=backend-reservation",
+      "dependencies": [
+        "backend-reservation",
+        "backend-apprentice-revise"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "137a085cacda492c2636be2d5b51573c6354de1d5a1bd5b1bcfab2ec3b6c0216"
+    },
+    {
+      "id": "backend-program-career",
+      "kind": "career-signals",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/career?mode=first&path=backend",
+      "dependencies": [],
+      "sourceBoundary": "authored evidence milestones, not employer requirements or job guarantees",
+      "sha256": "fabd37ec570332b02af7366ce066d5573d504fb48253f74acb5a4a835ada4906"
+    },
+    {
+      "id": "backend-program-plan",
+      "kind": "authored-plan",
+      "path": "backend",
+      "revision": 1,
+      "route": "#/plan?view=program&path=backend",
+      "dependencies": [
+        "backend-g1-m1",
+        "backend-g1-m2",
+        "backend-g2-m1",
+        "backend-g2-m2",
+        "backend-g3-m1",
+        "backend-g3-m2",
+        "backend-g4-m1",
+        "backend-g4-m2",
+        "backend-fnd-01",
+        "backend-fnd-02",
+        "backend-fnd-03",
+        "backend-fnd-04",
+        "backend-fnd-05",
+        "backend-fnd-06",
+        "backend-study-01",
+        "backend-study-02",
+        "backend-study-03",
+        "backend-study-04",
+        "backend-study-05",
+        "backend-study-06",
+        "backend-study-07",
+        "backend-study-08",
+        "backend-flu-01",
+        "backend-flu-02",
+        "backend-flu-03",
+        "backend-flu-04",
+        "backend-apprentice-scope",
+        "backend-apprentice-build",
+        "backend-apprentice-test",
+        "backend-apprentice-revise",
+        "backend-apprentice-handoff",
+        "backend-program-career",
+        "backend-issue-tracker"
+      ],
+      "sourceBoundary": "generated schedules separate initial application practice from sustained fluency and are active-study estimates, not completion or employment guarantees",
+      "sha256": "92638996a873be30f569f9479655d883578f668aba0183ecbe2901eecdf20a3c"
+    },
+    {
+      "id": "fde-g1-m1",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1&module=fde-g1-m1",
+      "dependencies": [
+        "fde-g1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "2acd037c3b59b47b8da773cb4a8c16b0139279cee05064cdfc88ab395c4a9358"
+    },
+    {
+      "id": "fde-g1-m2",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1&module=fde-g1-m2",
+      "dependencies": [
+        "fde-g1",
+        "fde-g1-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "cc8ca9b414f9d78cb008ae60e700a6e1f5ca9e994d84e909020bdcff2362b6f7"
+    },
+    {
+      "id": "fde-g2-m1",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2&module=fde-g2-m1",
+      "dependencies": [
+        "fde-g2",
+        "fde-g1-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "826fc9df2290d34386d11064f6e9acd1eeab4abfefce99cf0577c4ec495785e7"
+    },
+    {
+      "id": "fde-g2-m2",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2&module=fde-g2-m2",
+      "dependencies": [
+        "fde-g2",
+        "fde-g2-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "1b7b67aad6426e3ec31d4b0a6faf9ff79af521b46ee21306da1db130f439b402"
+    },
+    {
+      "id": "fde-g3-m1",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3&module=fde-g3-m1",
+      "dependencies": [
+        "fde-g3",
+        "fde-g2-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "4a87f2d511f3416802be7c7f642d2d355bb66e75ebbf56123b038cc26afd09cc"
+    },
+    {
+      "id": "fde-g3-m2",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3&module=fde-g3-m2",
+      "dependencies": [
+        "fde-g3",
+        "fde-g3-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "d5e012629eb30af0a0fc16a4d32e7ce62f3e6dd41d44fa6fc9e24f387c79aeac"
+    },
+    {
+      "id": "fde-g4-m1",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g4&module=fde-g4-m1",
+      "dependencies": [
+        "fde-g4",
+        "fde-g3-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "52d0e4c6fccced18e8d55c150c24d7e98216b4e8768eaa0d7a0d75d1cc9aae23"
+    },
+    {
+      "id": "fde-g4-m2",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g4&module=fde-g4-m2",
+      "dependencies": [
+        "fde-g4",
+        "fde-g4-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "f772487f1e8d282d4e40c105a057e66641d344b1c623dee3ce33717b0722d16c"
+    },
+    {
+      "id": "fde-g5-m1",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g5&module=fde-g5-m1",
+      "dependencies": [
+        "fde-g5",
+        "fde-g4-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "979895bff0e3a47517b13c7eef9a651b695a0b8cd86dffc4eb8638840d09aef4"
+    },
+    {
+      "id": "fde-g5-m2",
+      "kind": "module",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g5&module=fde-g5-m2",
+      "dependencies": [
+        "fde-g5",
+        "fde-g5-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "c9d9d4e0875b65c908c2f3a9251b99bf15511782e2f49119b2b564648a4d8f78"
+    },
+    {
+      "id": "fde-study-01",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1&module=fde-g1-m1",
+      "dependencies": [
+        "fde-g1-m1"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "1191f1fc823a935767a47c7014566fcbe3d187fea6eb5dcc1f914039bd960289"
+    },
+    {
+      "id": "fde-study-02",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1&module=fde-g1-m2",
+      "dependencies": [
+        "fde-g1-m2",
+        "fde-study-01"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "aead997584ea1794f0b48705456bb94c4c10e0367c6d614c350210f30c6c7dcd"
+    },
+    {
+      "id": "fde-study-03",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2&module=fde-g2-m1",
+      "dependencies": [
+        "fde-g2-m1",
+        "fde-study-02"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "c41527b4f6b0902a4f95cde54140e123951106566ab54f551bca2315a3197581"
+    },
+    {
+      "id": "fde-study-04",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2&module=fde-g2-m2",
+      "dependencies": [
+        "fde-g2-m2",
+        "fde-study-03"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "be8e8b4dc39655da3f122b029d258824376b19f0ac05c2b3fbb72c12b2253a32"
+    },
+    {
+      "id": "fde-study-05",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3&module=fde-g3-m1",
+      "dependencies": [
+        "fde-g3-m1",
+        "fde-study-04"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "90fe4d0f0126a7f3c915c5140b9828306912a5518c559e8397858b33ac2a5aa4"
+    },
+    {
+      "id": "fde-study-06",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3&module=fde-g3-m2",
+      "dependencies": [
+        "fde-g3-m2",
+        "fde-study-05"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "7c1f855c755061ea3b484d0e0f0ab2d399d224e46ba097780e0d25db4a4e02c8"
+    },
+    {
+      "id": "fde-study-07",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g4&module=fde-g4-m1",
+      "dependencies": [
+        "fde-g4-m1",
+        "fde-study-06"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "86756616088d4e76a791ce916e7bed6a5e9ec2df0135a63512ba7d7438d14f4c"
+    },
+    {
+      "id": "fde-study-08",
+      "kind": "directed-study",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g5&module=fde-g5-m1",
+      "dependencies": [
+        "fde-g5-m1",
+        "fde-study-07"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "5948a0a4442c3e4a9696471e4b079bb0dc3119fe3ccd2a7925c0cee13d6421c8"
+    },
+    {
+      "id": "fde-fnd-01",
+      "kind": "foundation-placement",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1&module=fde-g1-m1",
+      "dependencies": [
+        "fde-g1-m1"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "0b3913b01899d4af9a67a986a5c4e3c0164ca2869cff2c280af2ba0b2446dc1f"
+    },
+    {
+      "id": "fde-fnd-02",
+      "kind": "foundation-placement",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1&module=fde-g1-m1",
+      "dependencies": [
+        "fde-g1-m1",
+        "fde-fnd-01"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "783f690b0ba489e52741200ff400dcc5a92307b2f481461597c11dacdcf26c65"
+    },
+    {
+      "id": "fde-fnd-03",
+      "kind": "foundation-placement",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2&module=fde-g2-m1",
+      "dependencies": [
+        "fde-g2-m1",
+        "fde-fnd-02"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "a2eb910e550fdce40f325b8f9c9fe86b03d4ff7cba3e6bb11c7cfe430f8a3e9f"
+    },
+    {
+      "id": "fde-fnd-04",
+      "kind": "foundation-placement",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g2&module=fde-g2-m1",
+      "dependencies": [
+        "fde-g2-m1",
+        "fde-fnd-03"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "48ca44a977a605a8fa5d9fd2f7b348ed5713220fd610d27806cfab2c70a5c3bd"
+    },
+    {
+      "id": "fde-fnd-05",
+      "kind": "foundation-placement",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3&module=fde-g3-m1",
+      "dependencies": [
+        "fde-g3-m1",
+        "fde-fnd-04"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "8936f518b748d94e80630a87af3846498d2c4e9444e6ff79d5ea00266c1dbc78"
+    },
+    {
+      "id": "fde-fnd-06",
+      "kind": "foundation-placement",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3&module=fde-g3-m1",
+      "dependencies": [
+        "fde-g3-m1",
+        "fde-fnd-05"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "5c88735c7d5f1864ae35122ee160d83ca194d4e67912c879e9ee05fbdcdcef01"
+    },
+    {
+      "id": "fde-flu-01",
+      "kind": "fluency-sprint",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g1&module=fde-g1-m2",
+      "dependencies": [
+        "fde-g1-m2"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "90d25b51d0a83b1cb4d6f0c3da5bfffa78d56d96551640a4762a8bebc341526e"
+    },
+    {
+      "id": "fde-flu-02",
+      "kind": "fluency-sprint",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g3&module=fde-g3-m1",
+      "dependencies": [
+        "fde-g3-m1",
+        "fde-flu-01"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "bbb8807ea5615eaff3d68ac25beb1d2b20c5c8a4bab8c4eb9f20e5792e83888e"
+    },
+    {
+      "id": "fde-flu-03",
+      "kind": "fluency-sprint",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g4&module=fde-g4-m1",
+      "dependencies": [
+        "fde-g4-m1",
+        "fde-flu-02"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "723bc47b84aafe6f2cd7aaf3fdb2f6f37318892908df9b543b640fa80fbe250d"
+    },
+    {
+      "id": "fde-flu-04",
+      "kind": "fluency-sprint",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=learn&gate=fde-g5&module=fde-g5-m2",
+      "dependencies": [
+        "fde-g5-m2",
+        "fde-flu-03"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "5b17bcc59f2156291d2612c5f34c2ef6236df6e727f158b6eb2cdcc67e485dea"
+    },
+    {
+      "id": "fde-apprentice-scope",
+      "kind": "second-project-stage",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-customer-sandbox",
+      "dependencies": [
+        "fde-customer-sandbox"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "bf657cab2f617fc98307da7197fdb8b35adee393171b53c73735d9de8d74553c"
+    },
+    {
+      "id": "fde-apprentice-build",
+      "kind": "second-project-stage",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-customer-sandbox",
+      "dependencies": [
+        "fde-customer-sandbox",
+        "fde-apprentice-scope"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "b74f5ed1314760c652934c6493bb3d50e50d88abafe7aaf3b5304757695e7222"
+    },
+    {
+      "id": "fde-apprentice-test",
+      "kind": "second-project-stage",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-customer-sandbox",
+      "dependencies": [
+        "fde-customer-sandbox",
+        "fde-apprentice-build"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "a5732f63914b022ea7834a99160de67721469952f3875d35d037b0cff779f0f8"
+    },
+    {
+      "id": "fde-apprentice-revise",
+      "kind": "second-project-stage",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-customer-sandbox",
+      "dependencies": [
+        "fde-customer-sandbox",
+        "fde-apprentice-test"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "7c61119e67b6666cd9563b22dedb0399993e3b79fcf852d470ab5e966cf99eb6"
+    },
+    {
+      "id": "fde-apprentice-handoff",
+      "kind": "second-project-stage",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/curriculum?path=fde&view=projects&project=fde-customer-sandbox",
+      "dependencies": [
+        "fde-customer-sandbox",
+        "fde-apprentice-revise"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "eb131b86ae5113e670b660ede052e7a0084560cd28a61706ef80622aebc92459"
+    },
+    {
+      "id": "fde-program-career",
+      "kind": "career-signals",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/career?mode=first&path=fde",
+      "dependencies": [],
+      "sourceBoundary": "authored evidence milestones, not employer requirements or job guarantees",
+      "sha256": "24c089dc6b44e97d7b4c0389a134822269080dabbf0690bf6b2cf23019806a51"
+    },
+    {
+      "id": "fde-program-plan",
+      "kind": "authored-plan",
+      "path": "fde",
+      "revision": 1,
+      "route": "#/plan?view=program&path=fde",
+      "dependencies": [
+        "fde-g1-m1",
+        "fde-g1-m2",
+        "fde-g2-m1",
+        "fde-g2-m2",
+        "fde-g3-m1",
+        "fde-g3-m2",
+        "fde-g4-m1",
+        "fde-g4-m2",
+        "fde-g5-m1",
+        "fde-g5-m2",
+        "fde-fnd-01",
+        "fde-fnd-02",
+        "fde-fnd-03",
+        "fde-fnd-04",
+        "fde-fnd-05",
+        "fde-fnd-06",
+        "fde-study-01",
+        "fde-study-02",
+        "fde-study-03",
+        "fde-study-04",
+        "fde-study-05",
+        "fde-study-06",
+        "fde-study-07",
+        "fde-study-08",
+        "fde-flu-01",
+        "fde-flu-02",
+        "fde-flu-03",
+        "fde-flu-04",
+        "fde-apprentice-scope",
+        "fde-apprentice-build",
+        "fde-apprentice-test",
+        "fde-apprentice-revise",
+        "fde-apprentice-handoff",
+        "fde-program-career",
+        "fde-partner-connector"
+      ],
+      "sourceBoundary": "generated schedules separate initial application practice from sustained fluency and are active-study estimates, not completion or employment guarantees",
+      "sha256": "4c9770b44f684eb32c36d5554db4f8f2547628fdcf9e33f3bc75bdecbd364108"
+    },
+    {
+      "id": "ai-g1-m1",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m1",
+      "dependencies": [
+        "ai-g1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "2f07294aeef4386b065f73ccaee4e8eed9e76470c5e49312e23ac6bf02a07d3e"
+    },
+    {
+      "id": "ai-g1-m2",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m2",
+      "dependencies": [
+        "ai-g1",
+        "ai-g1-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "d9d07fcef172968cdb58a79feb57ac39d4ce22a17f7b1a502145c404101bfc7c"
+    },
+    {
+      "id": "ai-g2-m1",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g2&module=ai-g2-m1",
+      "dependencies": [
+        "ai-g2",
+        "ai-g1-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "dc732a35314a82561da4ac656ed0d3bec15a8ccdf2b5a1478084b42a71979e0e"
+    },
+    {
+      "id": "ai-g2-m2",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g2&module=ai-g2-m2",
+      "dependencies": [
+        "ai-g2",
+        "ai-g2-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "2201540e155b5ef62f497d46c42accd244f7ec572123386bbacd534a1a8938a0"
+    },
+    {
+      "id": "ai-g3-m1",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g3&module=ai-g3-m1",
+      "dependencies": [
+        "ai-g3",
+        "ai-g2-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "78045eebbee17f98779a245588f50df8d2231077e4973389f41ae3f41fe62740"
+    },
+    {
+      "id": "ai-g3-m2",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g3&module=ai-g3-m2",
+      "dependencies": [
+        "ai-g3",
+        "ai-g3-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "e4d45014f0941b59097adc5805082bcaca83d18f05809137c9fc2dbe9b129a49"
+    },
+    {
+      "id": "ai-g4-m1",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g4&module=ai-g4-m1",
+      "dependencies": [
+        "ai-g4",
+        "ai-g3-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "832d44dec0244578bae64afcd471ebca173062e9feef9cebfcd0906b4d85db13"
+    },
+    {
+      "id": "ai-g4-m2",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g4&module=ai-g4-m2",
+      "dependencies": [
+        "ai-g4",
+        "ai-g4-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "43cff934c0f2f6620e00b1319810f5cf25ef5bf3aa6708bae20636f8265bb78c"
+    },
+    {
+      "id": "ai-g5-m1",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g5&module=ai-g5-m1",
+      "dependencies": [
+        "ai-g5",
+        "ai-g4-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "b8cecd2f789ae74b074eb18fe34788de27277324fe6a963fa2c244c4a634b31b"
+    },
+    {
+      "id": "ai-g5-m2",
+      "kind": "module",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g5&module=ai-g5-m2",
+      "dependencies": [
+        "ai-g5",
+        "ai-g5-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "be12cd8a190bfbc1e6cd3e0cb8be8eadcf8b18a51171236b3c4b579618d657da"
+    },
+    {
+      "id": "ai-study-01",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m1",
+      "dependencies": [
+        "ai-g1-m1"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "f10e50de25710abe4f63fcf965ba272f45a9a5d4a6307d0506e5f3609c930162"
+    },
+    {
+      "id": "ai-study-02",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m2",
+      "dependencies": [
+        "ai-g1-m2",
+        "ai-study-01"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "45c2eee82d75e07af02b684df2df51e0acf1bb94affedb04567e6739e1591eff"
+    },
+    {
+      "id": "ai-study-03",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m2",
+      "dependencies": [
+        "ai-g1-m2",
+        "ai-study-02"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "dc9696beaec78e7f9fdea9432fcf0c017bc4d3a01b4a1f3b641a0783973cb7f4"
+    },
+    {
+      "id": "ai-study-04",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g5&module=ai-g5-m1",
+      "dependencies": [
+        "ai-g5-m1",
+        "ai-study-03"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "c0da06b282217da676908f1b4b8efdd76317114ce0887552e9d803737f8a62ab"
+    },
+    {
+      "id": "ai-study-05",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g3&module=ai-g3-m1",
+      "dependencies": [
+        "ai-g3-m1",
+        "ai-study-04"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "1b4b81b8267d68d99012c674f6402d1a44e658f51fb667c9dc2f677b3d4b60e6"
+    },
+    {
+      "id": "ai-study-06",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g2&module=ai-g2-m1",
+      "dependencies": [
+        "ai-g2-m1",
+        "ai-study-05"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "7a9f98cae681b3d64c1b877206d71409a1fa8684bd5ae360cab6265a6522420d"
+    },
+    {
+      "id": "ai-study-07",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g4&module=ai-g4-m1",
+      "dependencies": [
+        "ai-g4-m1",
+        "ai-study-06"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "8c51aa58e5c4b5dfc81d5d4821874f46ec918421d7cf7c3ac4f88abfc5ba2709"
+    },
+    {
+      "id": "ai-study-08",
+      "kind": "directed-study",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g5&module=ai-g5-m2",
+      "dependencies": [
+        "ai-g5-m2",
+        "ai-study-07"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "e4da579d7d2d1015629e592badc1bf21c18e53d018e502b5c6ad692a89595cf3"
+    },
+    {
+      "id": "ai-fnd-01",
+      "kind": "foundation-placement",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m1",
+      "dependencies": [
+        "ai-g1-m1"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "dd673afd43d6b4e57c9602c91f2261f931a9e1622efc71972d6bcf590b2cb05a"
+    },
+    {
+      "id": "ai-fnd-02",
+      "kind": "foundation-placement",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m2",
+      "dependencies": [
+        "ai-g1-m2",
+        "ai-fnd-01"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "994d55828400281edee3ec65f6924631c84e66736b5ce5d45eed5a818664b33f"
+    },
+    {
+      "id": "ai-fnd-03",
+      "kind": "foundation-placement",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m1",
+      "dependencies": [
+        "ai-g1-m1",
+        "ai-fnd-02"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "6eda34ed78115bc2316633bef4f2e78a849975277495b48782e39b962b1b447c"
+    },
+    {
+      "id": "ai-fnd-04",
+      "kind": "foundation-placement",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g2&module=ai-g2-m1",
+      "dependencies": [
+        "ai-g2-m1",
+        "ai-fnd-03"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "4cd04e63e94c15825657cf3bc866c6e1b8b40ceca03bda5e201fe4ca317efab4"
+    },
+    {
+      "id": "ai-fnd-05",
+      "kind": "foundation-placement",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g3&module=ai-g3-m1",
+      "dependencies": [
+        "ai-g3-m1",
+        "ai-fnd-04"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "c259c36cf97e08d63f4594f7d5657a0a93e18984a5239ad795debb01027ab88b"
+    },
+    {
+      "id": "ai-fnd-06",
+      "kind": "foundation-placement",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m1",
+      "dependencies": [
+        "ai-g1-m1",
+        "ai-fnd-05"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "6bc34b3bf4ff3ce174d33af436f1f3b0ca2d328788922533473075bced5e49e5"
+    },
+    {
+      "id": "ai-flu-01",
+      "kind": "fluency-sprint",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g1&module=ai-g1-m2",
+      "dependencies": [
+        "ai-g1-m2"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "b8554ecb9f5d802189eb0234d2ad00c309390bfa677863a735ad234c47425d71"
+    },
+    {
+      "id": "ai-flu-02",
+      "kind": "fluency-sprint",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g3&module=ai-g3-m2",
+      "dependencies": [
+        "ai-g3-m2",
+        "ai-flu-01"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "6a2e73ad4159a023695e1454e76f2715818845decd84cdaed1d977687ebcb19f"
+    },
+    {
+      "id": "ai-flu-03",
+      "kind": "fluency-sprint",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g4&module=ai-g4-m1",
+      "dependencies": [
+        "ai-g4-m1",
+        "ai-flu-02"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "2ae87bca5b5cc53c0921997f9bbf6e1eea62cce9731ff539a946e0a51b555c4a"
+    },
+    {
+      "id": "ai-flu-04",
+      "kind": "fluency-sprint",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=learn&gate=ai-g5&module=ai-g5-m2",
+      "dependencies": [
+        "ai-g5-m2",
+        "ai-flu-03"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "a7de58007926bdd137e33d539456349af3d4b73322785abc406d92b422b98218"
+    },
+    {
+      "id": "ai-apprentice-scope",
+      "kind": "second-project-stage",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-citation-finder",
+      "dependencies": [
+        "ai-citation-finder"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "6400300276a9a2093bcd045b53214be000a71db5c1ccd442abf949971e91c18c"
+    },
+    {
+      "id": "ai-apprentice-build",
+      "kind": "second-project-stage",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-citation-finder",
+      "dependencies": [
+        "ai-citation-finder",
+        "ai-apprentice-scope"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "c220a4eb68dd902ade0f682312fab45fc40366b17b976cce4f2e2cb24f1d3a33"
+    },
+    {
+      "id": "ai-apprentice-test",
+      "kind": "second-project-stage",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-citation-finder",
+      "dependencies": [
+        "ai-citation-finder",
+        "ai-apprentice-build"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "44ec5aae92becef54ffb802d76029e9d8d2ffb068306b6b04cb768375430f9f3"
+    },
+    {
+      "id": "ai-apprentice-revise",
+      "kind": "second-project-stage",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-citation-finder",
+      "dependencies": [
+        "ai-citation-finder",
+        "ai-apprentice-test"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "80f479fbc0462d5f966d2bb8fc1f9860109421ad9aa86062facb10c01bf5c5dc"
+    },
+    {
+      "id": "ai-apprentice-handoff",
+      "kind": "second-project-stage",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/curriculum?path=ai&view=projects&project=ai-citation-finder",
+      "dependencies": [
+        "ai-citation-finder",
+        "ai-apprentice-revise"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "fdf22f242e2d763c9d6b7b27f929a3713930d287ffa027afa30a6558da4a3073"
+    },
+    {
+      "id": "ai-program-career",
+      "kind": "career-signals",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/career?mode=first&path=ai",
+      "dependencies": [],
+      "sourceBoundary": "authored evidence milestones, not employer requirements or job guarantees",
+      "sha256": "7704b0afc4a6012160dcc79923e71a22db3355b1964d14903257d30e10e36d49"
+    },
+    {
+      "id": "ai-program-plan",
+      "kind": "authored-plan",
+      "path": "ai",
+      "revision": 1,
+      "route": "#/plan?view=program&path=ai",
+      "dependencies": [
+        "ai-g1-m1",
+        "ai-g1-m2",
+        "ai-g2-m1",
+        "ai-g2-m2",
+        "ai-g3-m1",
+        "ai-g3-m2",
+        "ai-g4-m1",
+        "ai-g4-m2",
+        "ai-g5-m1",
+        "ai-g5-m2",
+        "ai-fnd-01",
+        "ai-fnd-02",
+        "ai-fnd-03",
+        "ai-fnd-04",
+        "ai-fnd-05",
+        "ai-fnd-06",
+        "ai-study-01",
+        "ai-study-02",
+        "ai-study-03",
+        "ai-study-04",
+        "ai-study-05",
+        "ai-study-06",
+        "ai-study-07",
+        "ai-study-08",
+        "ai-flu-01",
+        "ai-flu-02",
+        "ai-flu-03",
+        "ai-flu-04",
+        "ai-apprentice-scope",
+        "ai-apprentice-build",
+        "ai-apprentice-test",
+        "ai-apprentice-revise",
+        "ai-apprentice-handoff",
+        "ai-program-career",
+        "ai-support-triage"
+      ],
+      "sourceBoundary": "generated schedules separate initial application practice from sustained fluency and are active-study estimates, not completion or employment guarantees",
+      "sha256": "2c9452336ccfea881dd736fe022511e1b82abe3ad827b7a3cf157d94ae14efe7"
+    },
+    {
+      "id": "data-g1-m1",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1&module=data-g1-m1",
+      "dependencies": [
+        "data-g1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "13f9c3dddcd26e7056bd06a2213f31c16825bd2b55c9e6cff3aec27d5b2bc33b"
+    },
+    {
+      "id": "data-g1-m2",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1&module=data-g1-m2",
+      "dependencies": [
+        "data-g1",
+        "data-g1-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "4fcf563e20d3300eba4bcc3734f3102915bbd1ba861c299def538665631d9b41"
+    },
+    {
+      "id": "data-g2-m1",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m1",
+      "dependencies": [
+        "data-g2",
+        "data-g1-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "c1f6d934bc91d76f255cbb291b2068ec22313d1548c3c34b5f524b0705da4dd9"
+    },
+    {
+      "id": "data-g2-m2",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m2",
+      "dependencies": [
+        "data-g2",
+        "data-g2-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "b3beef15353cf9fd1e8361ee15e78966590f83c006d87eec147d435225d4c129"
+    },
+    {
+      "id": "data-g3-m1",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g3&module=data-g3-m1",
+      "dependencies": [
+        "data-g3",
+        "data-g2-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "33dc4ef53595a72db349121c12648a671a8628928c7c15ed22fae2b16807e25c"
+    },
+    {
+      "id": "data-g3-m2",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g3&module=data-g3-m2",
+      "dependencies": [
+        "data-g3",
+        "data-g3-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "54a8cb03aed9bab0bd6030b56aebd3ad579de9eb9a260e8975ada82403932b95"
+    },
+    {
+      "id": "data-g4-m1",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g4&module=data-g4-m1",
+      "dependencies": [
+        "data-g4",
+        "data-g3-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "efea70a7c07125c1d6eb730abc2377194240d3d55824670ffd263e53a2f8e140"
+    },
+    {
+      "id": "data-g4-m2",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g4&module=data-g4-m2",
+      "dependencies": [
+        "data-g4",
+        "data-g4-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "fa29db884840b153d272e64b7d23b041b6be6cd5559e04bf6d6948f212954184"
+    },
+    {
+      "id": "data-g5-m1",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g5&module=data-g5-m1",
+      "dependencies": [
+        "data-g5",
+        "data-g4-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "63534116b0a3cd41c59c07671bf016c0fa51bf7f02164af0c5f8806beae8a92e"
+    },
+    {
+      "id": "data-g5-m2",
+      "kind": "module",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g5&module=data-g5-m2",
+      "dependencies": [
+        "data-g5",
+        "data-g5-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "d1b2de6d14f6cb38f717ec873141350189ad6f1ca8402235a99d3481daaaf0cc"
+    },
+    {
+      "id": "data-study-01",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1&module=data-g1-m1",
+      "dependencies": [
+        "data-g1-m1"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "8ffa18796f6a4c63bd287391fee3c921ac9b652e84502dbb65897087d92379ae"
+    },
+    {
+      "id": "data-study-02",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1&module=data-g1-m1",
+      "dependencies": [
+        "data-g1-m1",
+        "data-study-01"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "6ec660bce5646e3fe3087c800f8590f557bf046e9272974c2196f3f4bc16715f"
+    },
+    {
+      "id": "data-study-03",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1&module=data-g1-m2",
+      "dependencies": [
+        "data-g1-m2",
+        "data-study-02"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "88a2f3cfe0c00844f77a7f549bde3c37768462a0fc6f847da26821ad4c5a0f05"
+    },
+    {
+      "id": "data-study-04",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m1",
+      "dependencies": [
+        "data-g2-m1",
+        "data-study-03"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "8d816a43090af9e660a398e2f810f82b658b5b254e716bfecf2dd3704730d9a6"
+    },
+    {
+      "id": "data-study-05",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g3&module=data-g3-m1",
+      "dependencies": [
+        "data-g3-m1",
+        "data-study-04"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "ab95199e72a88ebb1c2cbe3a8ccaabdcee4ac1089664b790d3241356b35af82a"
+    },
+    {
+      "id": "data-study-06",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g4&module=data-g4-m2",
+      "dependencies": [
+        "data-g4-m2",
+        "data-study-05"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "c8f9e9cbf74bb1a89fd883d469958e458c9d4eb492064e785a14f99f63c95386"
+    },
+    {
+      "id": "data-study-07",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g5&module=data-g5-m1",
+      "dependencies": [
+        "data-g5-m1",
+        "data-study-06"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "798265e9ebed0a64dcbc56bc6e2dbd0c93841e126c67ae6f482a7f66560ce7bb"
+    },
+    {
+      "id": "data-study-08",
+      "kind": "directed-study",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g5&module=data-g5-m2",
+      "dependencies": [
+        "data-g5-m2",
+        "data-study-07"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "a9f7e1cde0f9deff6d8c5dd4c0b460875e779299ba0937525e53554258fe4c95"
+    },
+    {
+      "id": "data-fnd-01",
+      "kind": "foundation-placement",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1&module=data-g1-m1",
+      "dependencies": [
+        "data-g1-m1"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "03c2b508ae538e08661991dd2df1b3d1ea41356440313ce7a5082d3cf0f9f1fc"
+    },
+    {
+      "id": "data-fnd-02",
+      "kind": "foundation-placement",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m1",
+      "dependencies": [
+        "data-g2-m1",
+        "data-fnd-01"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "af0cca82d0e9f63bf83514fd6e4420d2106dd582e9d19b497b8d13914866c124"
+    },
+    {
+      "id": "data-fnd-03",
+      "kind": "foundation-placement",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m2",
+      "dependencies": [
+        "data-g2-m2",
+        "data-fnd-02"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "05a0c99d7e8b39962cb391d21570df9a772756edc0d23eebcfbea1f46bcbd3e5"
+    },
+    {
+      "id": "data-fnd-04",
+      "kind": "foundation-placement",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m1",
+      "dependencies": [
+        "data-g2-m1",
+        "data-fnd-03"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "7ba76682a61dae17d473709533c5bdecdef65702bb003fa8793ac96374248dfb"
+    },
+    {
+      "id": "data-fnd-05",
+      "kind": "foundation-placement",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m1",
+      "dependencies": [
+        "data-g2-m1",
+        "data-fnd-04"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "53081698e906dbd9da68da705d93eaf5435c57e3c2c6ea2959fd9c977b4bfa9e"
+    },
+    {
+      "id": "data-fnd-06",
+      "kind": "foundation-placement",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g1&module=data-g1-m2",
+      "dependencies": [
+        "data-g1-m2",
+        "data-fnd-05"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "6a3a3e64fbf7f36fea2f7c732e521d98cd1817cad9ab25f310cff7a2dd40d6d9"
+    },
+    {
+      "id": "data-flu-01",
+      "kind": "fluency-sprint",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g2&module=data-g2-m2",
+      "dependencies": [
+        "data-g2-m2"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "0b7302d7c606f179754754cff97bab4e70d6b9244e9645dfdce0b999c9b6fffd"
+    },
+    {
+      "id": "data-flu-02",
+      "kind": "fluency-sprint",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g3&module=data-g3-m2",
+      "dependencies": [
+        "data-g3-m2",
+        "data-flu-01"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "20156ef694038708b03bf81607f4c238a6baa8fe9b4c412c9b8011916c48499a"
+    },
+    {
+      "id": "data-flu-03",
+      "kind": "fluency-sprint",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g4&module=data-g4-m1",
+      "dependencies": [
+        "data-g4-m1",
+        "data-flu-02"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "420a74b1d0008dc7ad566eb6c425b49387772c662c88100c81057a6156156ec5"
+    },
+    {
+      "id": "data-flu-04",
+      "kind": "fluency-sprint",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=learn&gate=data-g5&module=data-g5-m2",
+      "dependencies": [
+        "data-g5-m2",
+        "data-flu-03"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "91b8a36abf1064eda38893506a6b71eb94b2b03c75377669de363237ef65aa99"
+    },
+    {
+      "id": "data-apprentice-scope",
+      "kind": "second-project-stage",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-quality-monitor",
+      "dependencies": [
+        "data-quality-monitor"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "769c2ac3463fd7429851d301ce1b1cb6486bdd6dd9df5d949c4b0fcb8eaee0fa"
+    },
+    {
+      "id": "data-apprentice-build",
+      "kind": "second-project-stage",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-quality-monitor",
+      "dependencies": [
+        "data-quality-monitor",
+        "data-apprentice-scope"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "1ed15026fd3edc97b788f9df715616d88dfd7ce0ce612626f50a1feaefa03987"
+    },
+    {
+      "id": "data-apprentice-test",
+      "kind": "second-project-stage",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-quality-monitor",
+      "dependencies": [
+        "data-quality-monitor",
+        "data-apprentice-build"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "328b52cb2ee6bc463aacd55de5853a9191a70ad66dd51342f5f96b47e3c334db"
+    },
+    {
+      "id": "data-apprentice-revise",
+      "kind": "second-project-stage",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-quality-monitor",
+      "dependencies": [
+        "data-quality-monitor",
+        "data-apprentice-test"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "a09e6184e0479004cd9a380435fb4c8ac8b7ea26b933df2d5fdb892120c118ac"
+    },
+    {
+      "id": "data-apprentice-handoff",
+      "kind": "second-project-stage",
+      "path": "data",
+      "revision": 1,
+      "route": "#/curriculum?path=data&view=projects&project=data-quality-monitor",
+      "dependencies": [
+        "data-quality-monitor",
+        "data-apprentice-revise"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "5ded03cae6796262e07d4790d1408995419a64635a40ae4830f722152d495b26"
+    },
+    {
+      "id": "data-program-career",
+      "kind": "career-signals",
+      "path": "data",
+      "revision": 1,
+      "route": "#/career?mode=first&path=data",
+      "dependencies": [],
+      "sourceBoundary": "authored evidence milestones, not employer requirements or job guarantees",
+      "sha256": "0841e4cb02589575ef9891b6b860618dba904963cc4d5670272fc6396c048df8"
+    },
+    {
+      "id": "data-program-plan",
+      "kind": "authored-plan",
+      "path": "data",
+      "revision": 1,
+      "route": "#/plan?view=program&path=data",
+      "dependencies": [
+        "data-g1-m1",
+        "data-g1-m2",
+        "data-g2-m1",
+        "data-g2-m2",
+        "data-g3-m1",
+        "data-g3-m2",
+        "data-g4-m1",
+        "data-g4-m2",
+        "data-g5-m1",
+        "data-g5-m2",
+        "data-fnd-01",
+        "data-fnd-02",
+        "data-fnd-03",
+        "data-fnd-04",
+        "data-fnd-05",
+        "data-fnd-06",
+        "data-study-01",
+        "data-study-02",
+        "data-study-03",
+        "data-study-04",
+        "data-study-05",
+        "data-study-06",
+        "data-study-07",
+        "data-study-08",
+        "data-flu-01",
+        "data-flu-02",
+        "data-flu-03",
+        "data-flu-04",
+        "data-apprentice-scope",
+        "data-apprentice-build",
+        "data-apprentice-test",
+        "data-apprentice-revise",
+        "data-apprentice-handoff",
+        "data-program-career",
+        "data-retail-pipeline"
+      ],
+      "sourceBoundary": "generated schedules separate initial application practice from sustained fluency and are active-study estimates, not completion or employment guarantees",
+      "sha256": "5c421cc24148c346b08ff0968f3c5216116ee1ab6f1e4443b5994805c02fd878"
+    },
+    {
+      "id": "platform-g1-m1",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1&module=platform-g1-m1",
+      "dependencies": [
+        "platform-g1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "fb12e86204e9d1701d1de814c36e0f056aa6d6a61945c566e9badb61cfcd7cc2"
+    },
+    {
+      "id": "platform-g1-m2",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1&module=platform-g1-m2",
+      "dependencies": [
+        "platform-g1",
+        "platform-g1-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "9e24ef6fe09cc23460b29151305f631797fd6f34a56575770fee805c5603e953"
+    },
+    {
+      "id": "platform-g2-m1",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2&module=platform-g2-m1",
+      "dependencies": [
+        "platform-g2",
+        "platform-g1-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "ab37a26970859e7bf819a6a350f451a8629de5a2291020c3dad996ce8ac792ac"
+    },
+    {
+      "id": "platform-g2-m2",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2&module=platform-g2-m2",
+      "dependencies": [
+        "platform-g2",
+        "platform-g2-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "d66b7e8795369dbeded6f5c310404b4fe1c481753f51171c00f9419b8b996cb1"
+    },
+    {
+      "id": "platform-g3-m1",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3&module=platform-g3-m1",
+      "dependencies": [
+        "platform-g3",
+        "platform-g2-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "c0c9c69759a2be8389aa605f5fe826131b9c33e4964fb26f3cccb405d620b037"
+    },
+    {
+      "id": "platform-g3-m2",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3&module=platform-g3-m2",
+      "dependencies": [
+        "platform-g3",
+        "platform-g3-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "468966f5b893e8424fc8145e55f72db36ac8687b28de58f299c16bc012d05a67"
+    },
+    {
+      "id": "platform-g4-m1",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g4&module=platform-g4-m1",
+      "dependencies": [
+        "platform-g4",
+        "platform-g3-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "ea49f36edda619e5b0e092f77a4eac694216d883005cb068273d1ed3854e6b60"
+    },
+    {
+      "id": "platform-g4-m2",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g4&module=platform-g4-m2",
+      "dependencies": [
+        "platform-g4",
+        "platform-g4-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "bcbd864f9103c22d2ce44483056328cbe7da642ae9792d20dde61bbcf38deb91"
+    },
+    {
+      "id": "platform-g5-m1",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g5&module=platform-g5-m1",
+      "dependencies": [
+        "platform-g5",
+        "platform-g4-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "49fb3c7e3765dfffdef6582fbcf8f329c45da2d5b3ca8282c1cde00bad29b7dc"
+    },
+    {
+      "id": "platform-g5-m2",
+      "kind": "module",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g5&module=platform-g5-m2",
+      "dependencies": [
+        "platform-g5",
+        "platform-g5-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "5323a1fb40fc847fe72c5b9a1046f6d38f450405f4829e40e4bd3ecd43493d9e"
+    },
+    {
+      "id": "platform-study-01",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1&module=platform-g1-m1",
+      "dependencies": [
+        "platform-g1-m1"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "50f44d251d36ab47a3d028a168c31ce494c62de772883a3f6bacdb068e9974da"
+    },
+    {
+      "id": "platform-study-02",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1&module=platform-g1-m2",
+      "dependencies": [
+        "platform-g1-m2",
+        "platform-study-01"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "940ad2c7a2fbc508652a4ac4d9484f09c31b6fd9a149362d2414aa9dbbf20156"
+    },
+    {
+      "id": "platform-study-03",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2&module=platform-g2-m1",
+      "dependencies": [
+        "platform-g2-m1",
+        "platform-study-02"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "ae12534e3c447dbd63769b800b6aeb2884e0c279d61a080976506f067254850f"
+    },
+    {
+      "id": "platform-study-04",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2&module=platform-g2-m2",
+      "dependencies": [
+        "platform-g2-m2",
+        "platform-study-03"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "baf619f2464c241ab997f72449d2712ce3c9bba98c765b7efe795379ed76e5e8"
+    },
+    {
+      "id": "platform-study-05",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3&module=platform-g3-m1",
+      "dependencies": [
+        "platform-g3-m1",
+        "platform-study-04"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "cb40ca6788155311c0dd9f197863489551c4f823716e6471b5bb0ab864246d83"
+    },
+    {
+      "id": "platform-study-06",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3&module=platform-g3-m2",
+      "dependencies": [
+        "platform-g3-m2",
+        "platform-study-05"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "24a3ccc988fc5f43983c1584b339cc6c3755d77c2990417ed2244bc8f9193a0b"
+    },
+    {
+      "id": "platform-study-07",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g4&module=platform-g4-m1",
+      "dependencies": [
+        "platform-g4-m1",
+        "platform-study-06"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "624e4e07833931bea49a708277e08bce76a2ba4a42f31f804017fcf02b81d97e"
+    },
+    {
+      "id": "platform-study-08",
+      "kind": "directed-study",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g5&module=platform-g5-m1",
+      "dependencies": [
+        "platform-g5-m1",
+        "platform-study-07"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "00d474def6c7f5ccb4dfa9329c0ddc44e148c14ecb0510cfb1dc6cc808222980"
+    },
+    {
+      "id": "platform-fnd-01",
+      "kind": "foundation-placement",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1&module=platform-g1-m1",
+      "dependencies": [
+        "platform-g1-m1"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "32ee243e6511906e82d25f99261e95685a75d627449d2a6ebdb5f3e75c7a5642"
+    },
+    {
+      "id": "platform-fnd-02",
+      "kind": "foundation-placement",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2&module=platform-g2-m1",
+      "dependencies": [
+        "platform-g2-m1",
+        "platform-fnd-01"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "f75cb523cc0d2b197d7cc5fc3115ede0b2869d80002bd3788c2e19268f99e81c"
+    },
+    {
+      "id": "platform-fnd-03",
+      "kind": "foundation-placement",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1&module=platform-g1-m2",
+      "dependencies": [
+        "platform-g1-m2",
+        "platform-fnd-02"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "8e9c6b86023fcd122a68c02a781c0bae04cc82a7a65d93ed70c4055d1947c3bd"
+    },
+    {
+      "id": "platform-fnd-04",
+      "kind": "foundation-placement",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3&module=platform-g3-m2",
+      "dependencies": [
+        "platform-g3-m2",
+        "platform-fnd-03"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "45017eda648c2e487f19d4363a26a0f63e44b99d6a99d1d910ee09b0b1388d57"
+    },
+    {
+      "id": "platform-fnd-05",
+      "kind": "foundation-placement",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2&module=platform-g2-m2",
+      "dependencies": [
+        "platform-g2-m2",
+        "platform-fnd-04"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "b0341edbb77649e99c4f5bece94e1c9be10888286683a453fe6672cde3b25495"
+    },
+    {
+      "id": "platform-fnd-06",
+      "kind": "foundation-placement",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g1&module=platform-g1-m2",
+      "dependencies": [
+        "platform-g1-m2",
+        "platform-fnd-05"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "87d8b0278b2e9b0325253f7a01d339f8919d99fa5134519684efd2cbd542251b"
+    },
+    {
+      "id": "platform-flu-01",
+      "kind": "fluency-sprint",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g2&module=platform-g2-m2",
+      "dependencies": [
+        "platform-g2-m2"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "74dbe11667b62212d2702f53c7b1bd13322935a04ff1538128bdbdec59b3ec3e"
+    },
+    {
+      "id": "platform-flu-02",
+      "kind": "fluency-sprint",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g3&module=platform-g3-m2",
+      "dependencies": [
+        "platform-g3-m2",
+        "platform-flu-01"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "d8bbcd5da57c4718accf337cb8ed0c8968c6d36e7694de107c0559f8e01a996f"
+    },
+    {
+      "id": "platform-flu-03",
+      "kind": "fluency-sprint",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g4&module=platform-g4-m2",
+      "dependencies": [
+        "platform-g4-m2",
+        "platform-flu-02"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "a671a060d0c1a923e6e7b8b88cf435fc50d1550f40eb6f344daac9e23429ad11"
+    },
+    {
+      "id": "platform-flu-04",
+      "kind": "fluency-sprint",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=learn&gate=platform-g5&module=platform-g5-m2",
+      "dependencies": [
+        "platform-g5-m2",
+        "platform-flu-03"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "b46ce2c3496e0dd7db444f6a05cbae38fc1a1ea0786c6e78711196acd4c2532c"
+    },
+    {
+      "id": "platform-apprentice-scope",
+      "kind": "second-project-stage",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-reliability-drill",
+      "dependencies": [
+        "platform-reliability-drill"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "e65775d71af7171e4306d6a518744af07e95dfec2e49c36381638aca114feaa0"
+    },
+    {
+      "id": "platform-apprentice-build",
+      "kind": "second-project-stage",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-reliability-drill",
+      "dependencies": [
+        "platform-reliability-drill",
+        "platform-apprentice-scope"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "c46cb79c4a44e74dee2a7691b875611d05f2324ce9e9890cfa1bde180604fe79"
+    },
+    {
+      "id": "platform-apprentice-test",
+      "kind": "second-project-stage",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-reliability-drill",
+      "dependencies": [
+        "platform-reliability-drill",
+        "platform-apprentice-build"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "b032346112927aad516645def1ef77e6356bc2783ec9796672e034de91026dc5"
+    },
+    {
+      "id": "platform-apprentice-revise",
+      "kind": "second-project-stage",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-reliability-drill",
+      "dependencies": [
+        "platform-reliability-drill",
+        "platform-apprentice-test"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "2e77a184084749f476e945699cc50192d602af09128e870ba8fe87989887cc40"
+    },
+    {
+      "id": "platform-apprentice-handoff",
+      "kind": "second-project-stage",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/curriculum?path=platform&view=projects&project=platform-reliability-drill",
+      "dependencies": [
+        "platform-reliability-drill",
+        "platform-apprentice-revise"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "d24b277a602449033e89f8414b6099f2db5ade351e998dd2b22e82274332553f"
+    },
+    {
+      "id": "platform-program-career",
+      "kind": "career-signals",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/career?mode=first&path=platform",
+      "dependencies": [],
+      "sourceBoundary": "authored evidence milestones, not employer requirements or job guarantees",
+      "sha256": "7f973b3e0a9d23a8a8cbf29fef338c475c9d85553ceedd7bf8e26bff348996f3"
+    },
+    {
+      "id": "platform-program-plan",
+      "kind": "authored-plan",
+      "path": "platform",
+      "revision": 1,
+      "route": "#/plan?view=program&path=platform",
+      "dependencies": [
+        "platform-g1-m1",
+        "platform-g1-m2",
+        "platform-g2-m1",
+        "platform-g2-m2",
+        "platform-g3-m1",
+        "platform-g3-m2",
+        "platform-g4-m1",
+        "platform-g4-m2",
+        "platform-g5-m1",
+        "platform-g5-m2",
+        "platform-fnd-01",
+        "platform-fnd-02",
+        "platform-fnd-03",
+        "platform-fnd-04",
+        "platform-fnd-05",
+        "platform-fnd-06",
+        "platform-study-01",
+        "platform-study-02",
+        "platform-study-03",
+        "platform-study-04",
+        "platform-study-05",
+        "platform-study-06",
+        "platform-study-07",
+        "platform-study-08",
+        "platform-flu-01",
+        "platform-flu-02",
+        "platform-flu-03",
+        "platform-flu-04",
+        "platform-apprentice-scope",
+        "platform-apprentice-build",
+        "platform-apprentice-test",
+        "platform-apprentice-revise",
+        "platform-apprentice-handoff",
+        "platform-program-career",
+        "platform-one-command-release"
+      ],
+      "sourceBoundary": "generated schedules separate initial application practice from sustained fluency and are active-study estimates, not completion or employment guarantees",
+      "sha256": "aa7dee4d2147cd147e36628e242d4829785b55f4461e4425375c3a37f59ab996"
+    },
+    {
+      "id": "security-g1-m1",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1&module=security-g1-m1",
+      "dependencies": [
+        "security-g1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "5b9da232878d6669abb1184b3b2353e62c903f778742f02b296741fdf7dba6fe"
+    },
+    {
+      "id": "security-g1-m2",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1&module=security-g1-m2",
+      "dependencies": [
+        "security-g1",
+        "security-g1-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "466db1ca4d540a769dc8c8cab5cc80a43fad097c3e398d9e22a287b609b41c43"
+    },
+    {
+      "id": "security-g2-m1",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m1",
+      "dependencies": [
+        "security-g2",
+        "security-g1-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "3ae34f833db84789c2dc1f863f17a9acfab8754e16d0a0312278d39ee66e8063"
+    },
+    {
+      "id": "security-g2-m2",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m2",
+      "dependencies": [
+        "security-g2",
+        "security-g2-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "5a4a7fc2c1ed27122356f0c9e467d0c0755a7a4315cc956f37cf5004609e349e"
+    },
+    {
+      "id": "security-g3-m1",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3&module=security-g3-m1",
+      "dependencies": [
+        "security-g3",
+        "security-g2-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "d3415e4cd9ab93b79713cddd83704a4bc4bdde92c3772a96ec103747c4362d9f"
+    },
+    {
+      "id": "security-g3-m2",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3&module=security-g3-m2",
+      "dependencies": [
+        "security-g3",
+        "security-g3-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "c3c001d02d2d0ca1f5b44212b22f1fa7899730bb0ff225745f119b3cf8b98767"
+    },
+    {
+      "id": "security-g4-m1",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g4&module=security-g4-m1",
+      "dependencies": [
+        "security-g4",
+        "security-g3-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "1b0275d9269d6e06c4b1d7b5c1cad75bab3e4c977b376b220a7f2e4127350221"
+    },
+    {
+      "id": "security-g4-m2",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g4&module=security-g4-m2",
+      "dependencies": [
+        "security-g4",
+        "security-g4-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "3c80ad5f3476c1e674b7f43bb101557a3933fb06c50f2a32d3b0d7eb2e32fad9"
+    },
+    {
+      "id": "security-g5-m1",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g5&module=security-g5-m1",
+      "dependencies": [
+        "security-g5",
+        "security-g4-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "72c34f93fa657331de60acdcd336248d493cbdf3b7f522c3936cacbf82acd7ba"
+    },
+    {
+      "id": "security-g5-m2",
+      "kind": "module",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g5&module=security-g5-m2",
+      "dependencies": [
+        "security-g5",
+        "security-g5-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "1cf8e19f8e369960a73ed3daff26475f6b7ac940cb65f052443bac61e6006770"
+    },
+    {
+      "id": "security-study-01",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1&module=security-g1-m1",
+      "dependencies": [
+        "security-g1-m1"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "c2cae346b166bc2225a0049ca4dde16e0d40f9d71d3c7627edd6a0152c2d90f1"
+    },
+    {
+      "id": "security-study-02",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1&module=security-g1-m2",
+      "dependencies": [
+        "security-g1-m2",
+        "security-study-01"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "164aafccf7d8b1eb63d66d84a11707faa246b33935f152e7b5888a91c094039c"
+    },
+    {
+      "id": "security-study-03",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m1",
+      "dependencies": [
+        "security-g2-m1",
+        "security-study-02"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "d293f77b915440db527bb049fa8878f629e25d6d6f1ce7eeadb869869a421fc9"
+    },
+    {
+      "id": "security-study-04",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m2",
+      "dependencies": [
+        "security-g2-m2",
+        "security-study-03"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "062eb00a17b8970c4a9ca65c877be9938cc0c97e077b5fe5265b5fd5fd32c391"
+    },
+    {
+      "id": "security-study-05",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3&module=security-g3-m1",
+      "dependencies": [
+        "security-g3-m1",
+        "security-study-04"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "bb2ce864d84ac0c8b76ddd09e429abc54ab0d18703cec0977ee6d425af8698c8"
+    },
+    {
+      "id": "security-study-06",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3&module=security-g3-m2",
+      "dependencies": [
+        "security-g3-m2",
+        "security-study-05"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "b6ab1ebc630f5af1688b59fad3f318aa74656d79d5d0bdf25dfc7f809aa06f12"
+    },
+    {
+      "id": "security-study-07",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g4&module=security-g4-m1",
+      "dependencies": [
+        "security-g4-m1",
+        "security-study-06"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "60923620d5b50bd036d50b0f5953d3e954501072922ae2ecd00d22ed8a9255a4"
+    },
+    {
+      "id": "security-study-08",
+      "kind": "directed-study",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g5&module=security-g5-m2",
+      "dependencies": [
+        "security-g5-m2",
+        "security-study-07"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "17cf129e4704e54acf113e9314f5a9747a6a39d559c560e98606756eebf0c078"
+    },
+    {
+      "id": "security-fnd-01",
+      "kind": "foundation-placement",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1&module=security-g1-m1",
+      "dependencies": [
+        "security-g1-m1"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "ca01f8a8c1ca3422e42e326906dc9041411c8387812844ae0b572d39782c9297"
+    },
+    {
+      "id": "security-fnd-02",
+      "kind": "foundation-placement",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m1",
+      "dependencies": [
+        "security-g2-m1",
+        "security-fnd-01"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "138710d5936d9d5d3808c14bbae5aef925c159edfe4f25659ceb6b04376937cc"
+    },
+    {
+      "id": "security-fnd-03",
+      "kind": "foundation-placement",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1&module=security-g1-m1",
+      "dependencies": [
+        "security-g1-m1",
+        "security-fnd-02"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "a073a758d1e52e2e2e2d11527e5b96fdcff4e32aede57ba86fe774e679acd5f2"
+    },
+    {
+      "id": "security-fnd-04",
+      "kind": "foundation-placement",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3&module=security-g3-m1",
+      "dependencies": [
+        "security-g3-m1",
+        "security-fnd-03"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "3db0bd8c7744aed58d8db927b4c8e8980957437200e5feedb068a43448b4ee81"
+    },
+    {
+      "id": "security-fnd-05",
+      "kind": "foundation-placement",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m2",
+      "dependencies": [
+        "security-g2-m2",
+        "security-fnd-04"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "9b7ca31866dea3ff879b451c971bc78c5d09ff8ff7a09676316fb8bc620f2659"
+    },
+    {
+      "id": "security-fnd-06",
+      "kind": "foundation-placement",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m1",
+      "dependencies": [
+        "security-g2-m1",
+        "security-fnd-05"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "0bdcbe2f7f3a50ddadd2c0b6d892b4e95674c0b688cf4441f8110ca839be9ada"
+    },
+    {
+      "id": "security-flu-01",
+      "kind": "fluency-sprint",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g1&module=security-g1-m2",
+      "dependencies": [
+        "security-g1-m2"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "67815299775965d750075f741047b90bfd74c902921a22ad4a88232c09a29083"
+    },
+    {
+      "id": "security-flu-02",
+      "kind": "fluency-sprint",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g2&module=security-g2-m2",
+      "dependencies": [
+        "security-g2-m2",
+        "security-flu-01"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "e679fc436351d630b14e8bab06b4a6d15bffa90f66bd4d4e1412222f1f841afa"
+    },
+    {
+      "id": "security-flu-03",
+      "kind": "fluency-sprint",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g3&module=security-g3-m2",
+      "dependencies": [
+        "security-g3-m2",
+        "security-flu-02"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "328213a4475b1bdfb1f8b932a71e1a8df51df3caf709e2c0e968b4eb371e73b2"
+    },
+    {
+      "id": "security-flu-04",
+      "kind": "fluency-sprint",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=learn&gate=security-g5&module=security-g5-m2",
+      "dependencies": [
+        "security-g5-m2",
+        "security-flu-03"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "0139048c76e215d7fce2573dfc90a766fb280bd0f343207eeb7b6f82ce36a1db"
+    },
+    {
+      "id": "security-apprentice-scope",
+      "kind": "second-project-stage",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-ci-defensive",
+      "dependencies": [
+        "security-ci-defensive"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "3cbb52d8e2720e3726b3a9408a27dc76a714c0c0fd95e9f4297a822ff07d51cc"
+    },
+    {
+      "id": "security-apprentice-build",
+      "kind": "second-project-stage",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-ci-defensive",
+      "dependencies": [
+        "security-ci-defensive",
+        "security-apprentice-scope"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "e478cc4a1079a0d86e6539cf7a38d68035cfc4915260ff5524716f9e943d8e2a"
+    },
+    {
+      "id": "security-apprentice-test",
+      "kind": "second-project-stage",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-ci-defensive",
+      "dependencies": [
+        "security-ci-defensive",
+        "security-apprentice-build"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "7d7771bca8f6e40018036090b7e8fb5c10c8739ca99b1075fdf8f75edb500324"
+    },
+    {
+      "id": "security-apprentice-revise",
+      "kind": "second-project-stage",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-ci-defensive",
+      "dependencies": [
+        "security-ci-defensive",
+        "security-apprentice-test"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "ee2c8fe2590f915054682508a35a11f4b739601c4951428b048762612d0cbf7c"
+    },
+    {
+      "id": "security-apprentice-handoff",
+      "kind": "second-project-stage",
+      "path": "security",
+      "revision": 1,
+      "route": "#/curriculum?path=security&view=projects&project=security-ci-defensive",
+      "dependencies": [
+        "security-ci-defensive",
+        "security-apprentice-revise"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "476c170afdc653f5dce571dd3c6a7d80d0e8b45eee62a5785a5aaa7ccec45844"
+    },
+    {
+      "id": "security-program-career",
+      "kind": "career-signals",
+      "path": "security",
+      "revision": 1,
+      "route": "#/career?mode=first&path=security",
+      "dependencies": [],
+      "sourceBoundary": "authored evidence milestones, not employer requirements or job guarantees",
+      "sha256": "8190e836a7cadebe061d785589d90177bab31297208601fba7c0e367d83b4071"
+    },
+    {
+      "id": "security-program-plan",
+      "kind": "authored-plan",
+      "path": "security",
+      "revision": 1,
+      "route": "#/plan?view=program&path=security",
+      "dependencies": [
+        "security-g1-m1",
+        "security-g1-m2",
+        "security-g2-m1",
+        "security-g2-m2",
+        "security-g3-m1",
+        "security-g3-m2",
+        "security-g4-m1",
+        "security-g4-m2",
+        "security-g5-m1",
+        "security-g5-m2",
+        "security-fnd-01",
+        "security-fnd-02",
+        "security-fnd-03",
+        "security-fnd-04",
+        "security-fnd-05",
+        "security-fnd-06",
+        "security-study-01",
+        "security-study-02",
+        "security-study-03",
+        "security-study-04",
+        "security-study-05",
+        "security-study-06",
+        "security-study-07",
+        "security-study-08",
+        "security-flu-01",
+        "security-flu-02",
+        "security-flu-03",
+        "security-flu-04",
+        "security-apprentice-scope",
+        "security-apprentice-build",
+        "security-apprentice-test",
+        "security-apprentice-revise",
+        "security-apprentice-handoff",
+        "security-program-career",
+        "security-document-portal"
+      ],
+      "sourceBoundary": "generated schedules separate initial application practice from sustained fluency and are active-study estimates, not completion or employment guarantees",
+      "sha256": "45e83d367473e99e818f936c258d55c7ba51e55694742d0652253bdea48e61ec"
+    },
+    {
+      "id": "embedded-g1-m1",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m1",
+      "dependencies": [
+        "embedded-g1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "37515b85df019c7abcd94d0d5a62899a9d2d8f378f6bcee36ab8ba5bf93cb5c1"
+    },
+    {
+      "id": "embedded-g1-m2",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m2",
+      "dependencies": [
+        "embedded-g1",
+        "embedded-g1-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "828173ee7f6d918c7d8b7c6db8ddc60857b83bcd3b2a033fb9e1ddccaa8355ac"
+    },
+    {
+      "id": "embedded-g2-m1",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2&module=embedded-g2-m1",
+      "dependencies": [
+        "embedded-g2",
+        "embedded-g1-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "807bf3ed8a62eff58b70ec19e47747af7c5e30461aa2df69f7f5fa9c6c2c1f1d"
+    },
+    {
+      "id": "embedded-g2-m2",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2&module=embedded-g2-m2",
+      "dependencies": [
+        "embedded-g2",
+        "embedded-g2-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "8114de1646ee8a08af952d60da75e8f8be06fcf064e159c54cc85a03853b8411"
+    },
+    {
+      "id": "embedded-g3-m1",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g3&module=embedded-g3-m1",
+      "dependencies": [
+        "embedded-g3",
+        "embedded-g2-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "c0e4280f1795ee4f66f40d9d2074db1e82e66fab9aa8a7dc245ec5e585d078a2"
+    },
+    {
+      "id": "embedded-g3-m2",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g3&module=embedded-g3-m2",
+      "dependencies": [
+        "embedded-g3",
+        "embedded-g3-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "ae2c0a01de5ce70aae071e5de4237109c878d04d3c45e3fc04311c6ff9ef29eb"
+    },
+    {
+      "id": "embedded-g4-m1",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g4&module=embedded-g4-m1",
+      "dependencies": [
+        "embedded-g4",
+        "embedded-g3-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "f2d1978aaa09b3c874531e5bbabda42811b34bfea7c8e1f0dbb2472739ed14a2"
+    },
+    {
+      "id": "embedded-g4-m2",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g4&module=embedded-g4-m2",
+      "dependencies": [
+        "embedded-g4",
+        "embedded-g4-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "8a3ea21e704408e8cb5b52292c196777db9b57d56cc0314c7c424aaf2f2d1fe0"
+    },
+    {
+      "id": "embedded-g5-m1",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g5&module=embedded-g5-m1",
+      "dependencies": [
+        "embedded-g5",
+        "embedded-g4-m2"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "ef171c9fa18bc9ae96fb88ee682b66f97f7974c8cc3df94223baf18f7e534440"
+    },
+    {
+      "id": "embedded-g5-m2",
+      "kind": "module",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g5&module=embedded-g5-m2",
+      "dependencies": [
+        "embedded-g5",
+        "embedded-g5-m1"
+      ],
+      "sourceBoundary": "original module and toy code; read the linked primary source separately",
+      "sha256": "9f37b787e36fe8ba4e45c8c19cf38b32521c8640f3314897b728720b260c8286"
+    },
+    {
+      "id": "embedded-study-01",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m1",
+      "dependencies": [
+        "embedded-g1-m1"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "f48d6cb6f0bddf83ab91da0ef1a1168e910cbe15501631e7ffffabde78f81e46"
+    },
+    {
+      "id": "embedded-study-02",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m2",
+      "dependencies": [
+        "embedded-g1-m2",
+        "embedded-study-01"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "71e6b6aa76bea31642c875033032439abc7838cb2642c20b34a8c859f5aff3ec"
+    },
+    {
+      "id": "embedded-study-03",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m2",
+      "dependencies": [
+        "embedded-g1-m2",
+        "embedded-study-02"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "34835e2d4faf53f45a67ca86f777c97aa1b24938de5d7fea962f7f083ad50ef0"
+    },
+    {
+      "id": "embedded-study-04",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2&module=embedded-g2-m1",
+      "dependencies": [
+        "embedded-g2-m1",
+        "embedded-study-03"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "fda32e9b6cee6f610f9098648d273834aad3d0de344aa0e571baa9357f1d3294"
+    },
+    {
+      "id": "embedded-study-05",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2&module=embedded-g2-m1",
+      "dependencies": [
+        "embedded-g2-m1",
+        "embedded-study-04"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "d9cc88d2f94a72edf55ea3b48cd18db296142a442f31a472e201351d9d2dd82b"
+    },
+    {
+      "id": "embedded-study-06",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2&module=embedded-g2-m2",
+      "dependencies": [
+        "embedded-g2-m2",
+        "embedded-study-05"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "dddc0f237b721b2371eda0fef4519efffcdac3c10aeec4fb2a0e2be591adfbe1"
+    },
+    {
+      "id": "embedded-study-07",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g3&module=embedded-g3-m1",
+      "dependencies": [
+        "embedded-g3-m1",
+        "embedded-study-06"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "157b22d1801308ecefc1b6f116ad64117619cab7eb134486121433db60231186"
+    },
+    {
+      "id": "embedded-study-08",
+      "kind": "directed-study",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g5&module=embedded-g5-m2",
+      "dependencies": [
+        "embedded-g5-m2",
+        "embedded-study-07"
+      ],
+      "sourceBoundary": "original task; selected public reading at publisher, no course completion or enrollment implied",
+      "sha256": "31d1c202da81c4312fb3399a8a888abeae7fff0177c849c774a0c1d63f33d5bf"
+    },
+    {
+      "id": "embedded-fnd-01",
+      "kind": "foundation-placement",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m1",
+      "dependencies": [
+        "embedded-g1-m1"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "b1dd6e5fedcbb77719868a9a992fc36cf3ffb4bb14b553c7905afc8a666fb579"
+    },
+    {
+      "id": "embedded-fnd-02",
+      "kind": "foundation-placement",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m1",
+      "dependencies": [
+        "embedded-g1-m1",
+        "embedded-fnd-01"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "fd688a8e33ab59c9f553c86f2c894d2e2f241820b19294b9b05f749f4479a5d2"
+    },
+    {
+      "id": "embedded-fnd-03",
+      "kind": "foundation-placement",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m2",
+      "dependencies": [
+        "embedded-g1-m2",
+        "embedded-fnd-02"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "fb6a36aa022ab236a43f1807bb88f0870907478df6a8f8e3e2083ee9364c190e"
+    },
+    {
+      "id": "embedded-fnd-04",
+      "kind": "foundation-placement",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m2",
+      "dependencies": [
+        "embedded-g1-m2",
+        "embedded-fnd-03"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "b6d00acfdae062b0e22051587e2ba0f6da720ccda14aba61a68daccd962d7eed"
+    },
+    {
+      "id": "embedded-fnd-05",
+      "kind": "foundation-placement",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2&module=embedded-g2-m1",
+      "dependencies": [
+        "embedded-g2-m1",
+        "embedded-fnd-04"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "7905e3acfd7e588416a92bd44d15e49cfaf16cafff494f07611b40f3de326618"
+    },
+    {
+      "id": "embedded-fnd-06",
+      "kind": "foundation-placement",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g3&module=embedded-g3-m1",
+      "dependencies": [
+        "embedded-g3-m1",
+        "embedded-fnd-05"
+      ],
+      "sourceBoundary": "original from-blank local task paired with selected public publisher coursework; publisher curricula can be shared across roles",
+      "sha256": "0f225e7dc5da0e675954d6d2e2f3854c68e93c1de67b279f5b33ee82805471d6"
+    },
+    {
+      "id": "embedded-flu-01",
+      "kind": "fluency-sprint",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g1&module=embedded-g1-m2",
+      "dependencies": [
+        "embedded-g1-m2"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "ef08af29fc8761b7a56a88cb222d8e613800ce91835ad8c39baa3322273b7cde"
+    },
+    {
+      "id": "embedded-flu-02",
+      "kind": "fluency-sprint",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g2&module=embedded-g2-m2",
+      "dependencies": [
+        "embedded-g2-m2",
+        "embedded-flu-01"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "964741ceea8715ceb904ed2934e04f98387982a3a193f8d3760f33a11ea33e62"
+    },
+    {
+      "id": "embedded-flu-03",
+      "kind": "fluency-sprint",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g4&module=embedded-g4-m2",
+      "dependencies": [
+        "embedded-g4-m2",
+        "embedded-flu-02"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "a5ba4174765469cc7538cde7001877029a67f07688d1a5fca64e15dc8437f819"
+    },
+    {
+      "id": "embedded-flu-04",
+      "kind": "fluency-sprint",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=learn&gate=embedded-g5&module=embedded-g5-m1",
+      "dependencies": [
+        "embedded-g5-m1",
+        "embedded-flu-03"
+      ],
+      "sourceBoundary": "original sustained practice, independently changed input and learner review; first-party reading remains with publisher",
+      "sha256": "da3dfc06310c886b253b00b0e59faaeb22ea68bc105fb03a34d68f7c47790970"
+    },
+    {
+      "id": "embedded-apprentice-scope",
+      "kind": "second-project-stage",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-benign-indoor-map",
+      "dependencies": [
+        "embedded-benign-indoor-map"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "46f648d3e484537878b8e532bea944db3f8dfd6e990ca8635f605601bd94f1c4"
+    },
+    {
+      "id": "embedded-apprentice-build",
+      "kind": "second-project-stage",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-benign-indoor-map",
+      "dependencies": [
+        "embedded-benign-indoor-map",
+        "embedded-apprentice-scope"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "11caa63233089ace8e7487486ab2c9cc93ef9f3030cadb7408d16c51a6ee1e22"
+    },
+    {
+      "id": "embedded-apprentice-test",
+      "kind": "second-project-stage",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-benign-indoor-map",
+      "dependencies": [
+        "embedded-benign-indoor-map",
+        "embedded-apprentice-build"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "6a22c376e312629c1fbd20ddbb742b6789e0528f82b71f0a6500ac146b10c496"
+    },
+    {
+      "id": "embedded-apprentice-revise",
+      "kind": "second-project-stage",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-benign-indoor-map",
+      "dependencies": [
+        "embedded-benign-indoor-map",
+        "embedded-apprentice-test"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "0bf64916afd0cc281487ded3bf2e9bfbca175cb2da4a0a2f33fde1274335e700"
+    },
+    {
+      "id": "embedded-apprentice-handoff",
+      "kind": "second-project-stage",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/curriculum?path=embedded&view=projects&project=embedded-benign-indoor-map",
+      "dependencies": [
+        "embedded-benign-indoor-map",
+        "embedded-apprentice-revise"
+      ],
+      "sourceBoundary": "original author scaffold for independently owned or local synthetic projects",
+      "sha256": "30d0e47a83309f83048bccba2548c22539a8f15a7712575ae990e8a09f2c01b4"
+    },
+    {
+      "id": "embedded-program-career",
+      "kind": "career-signals",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/career?mode=first&path=embedded",
+      "dependencies": [],
+      "sourceBoundary": "authored evidence milestones, not employer requirements or job guarantees",
+      "sha256": "c1142ea1667cfc2ffa362b06a0874db4d93c0cb85e7d12ce91cf90a07a83ad2b"
+    },
+    {
+      "id": "embedded-program-plan",
+      "kind": "authored-plan",
+      "path": "embedded",
+      "revision": 1,
+      "route": "#/plan?view=program&path=embedded",
+      "dependencies": [
+        "embedded-g1-m1",
+        "embedded-g1-m2",
+        "embedded-g2-m1",
+        "embedded-g2-m2",
+        "embedded-g3-m1",
+        "embedded-g3-m2",
+        "embedded-g4-m1",
+        "embedded-g4-m2",
+        "embedded-g5-m1",
+        "embedded-g5-m2",
+        "embedded-fnd-01",
+        "embedded-fnd-02",
+        "embedded-fnd-03",
+        "embedded-fnd-04",
+        "embedded-fnd-05",
+        "embedded-fnd-06",
+        "embedded-study-01",
+        "embedded-study-02",
+        "embedded-study-03",
+        "embedded-study-04",
+        "embedded-study-05",
+        "embedded-study-06",
+        "embedded-study-07",
+        "embedded-study-08",
+        "embedded-flu-01",
+        "embedded-flu-02",
+        "embedded-flu-03",
+        "embedded-flu-04",
+        "embedded-apprentice-scope",
+        "embedded-apprentice-build",
+        "embedded-apprentice-test",
+        "embedded-apprentice-revise",
+        "embedded-apprentice-handoff",
+        "embedded-program-career",
+        "embedded-environment-monitor"
+      ],
+      "sourceBoundary": "generated schedules separate initial application practice from sustained fluency and are active-study estimates, not completion or employment guarantees",
+      "sha256": "3c4f54839d0e7d9720074ff531c271bdfd793a930fc950d43d6cf700020eb586"
+    }
+  ],
+  "referenceURLs": [
+    "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+    "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html",
+    "https://asvs.owasp.org/",
+    "https://asvs.owasp.org/downloads/",
+    "https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    "https://cs50.harvard.edu/python/notes/0/",
+    "https://cs50.harvard.edu/python/notes/1/",
+    "https://cs50.harvard.edu/python/notes/2/",
+    "https://cs50.harvard.edu/python/notes/3/",
+    "https://cs50.harvard.edu/python/notes/5/",
+    "https://cs50.harvard.edu/python/notes/6/",
+    "https://cs50.harvard.edu/python/psets/0/einstein/",
+    "https://cs50.harvard.edu/python/psets/0/faces/",
+    "https://cs50.harvard.edu/python/psets/0/indoor/",
+    "https://cs50.harvard.edu/python/psets/0/playback/",
+    "https://cs50.harvard.edu/python/psets/1/bank/",
+    "https://cs50.harvard.edu/python/psets/1/deep/",
+    "https://cs50.harvard.edu/python/psets/1/extensions/",
+    "https://cs50.harvard.edu/python/psets/2/camel/",
+    "https://cs50.harvard.edu/python/psets/2/coke/",
+    "https://cs50.harvard.edu/python/psets/2/nutrition/",
+    "https://cs50.harvard.edu/python/psets/2/twttr/",
+    "https://cs50.harvard.edu/python/psets/3/fuel/",
+    "https://cs50.harvard.edu/python/psets/3/grocery/",
+    "https://cs50.harvard.edu/python/psets/5/test_bank/",
+    "https://cs50.harvard.edu/python/psets/5/test_fuel/",
+    "https://cs50.harvard.edu/python/psets/5/test_twttr/",
+    "https://cs50.harvard.edu/python/psets/6/lines/",
+    "https://cs50.harvard.edu/python/psets/6/scourgify/",
+    "https://cs50.harvard.edu/python/weeks/0/",
+    "https://cs50.harvard.edu/python/weeks/1/",
+    "https://cs50.harvard.edu/python/weeks/2/",
+    "https://cs50.harvard.edu/python/weeks/3/",
+    "https://cs50.harvard.edu/python/weeks/5/",
+    "https://cs50.harvard.edu/python/weeks/6/",
+    "https://cs50.harvard.edu/sql/notes/0/",
+    "https://cs50.harvard.edu/sql/notes/1/",
+    "https://cs50.harvard.edu/sql/psets/0/players/",
+    "https://cs50.harvard.edu/sql/psets/1/moneyball/",
+    "https://cs50.harvard.edu/sql/weeks/0/",
+    "https://cs50.harvard.edu/sql/weeks/1/",
+    "https://cs50.harvard.edu/x/notes/1/",
+    "https://cs50.harvard.edu/x/notes/2/",
+    "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+    "https://design.ros2.org/articles/qos_deadline_liveliness_lifespan.html",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409",
+    "https://devguide.owasp.org/en/04-design/02-web-app-checklist/07-access-controls/",
+    "https://docs.github.com/en/actions/tutorials/build-and-test-code/python",
+    "https://docs.python.org/3/library/csv.html",
+    "https://docs.python.org/3/library/http.server.html",
+    "https://docs.python.org/3/library/json.html",
+    "https://docs.python.org/3/library/logging.html",
+    "https://docs.python.org/3/library/sqlite3.html",
+    "https://docs.python.org/3/library/unittest.html",
+    "https://docs.python.org/3/library/unittest.html#basic-example",
+    "https://docs.python.org/3/tutorial/controlflow.html",
+    "https://docs.python.org/3/tutorial/inputoutput.html",
+    "https://docs.python.org/3/using/index.html",
+    "https://docs.stripe.com/webhooks",
+    "https://docs.zephyrproject.org/latest/boards/native/native_sim/doc/index.html",
+    "https://docs.zephyrproject.org/latest/develop/getting_started/index.html",
+    "https://docs.zephyrproject.org/latest/develop/test/ztest.html",
+    "https://docs.zephyrproject.org/latest/kernel/data_structures/ringq.html",
+    "https://docs.zephyrproject.org/latest/kernel/services/timing/clocks.html",
+    "https://docs.zephyrproject.org/latest/kernel/timeutil.html",
+    "https://docs.zephyrproject.org/latest/samples/basic/blinky/README.html",
+    "https://docs.zephyrproject.org/latest/services/smf/index.html",
+    "https://fastapi.tiangolo.com/tutorial/body/",
+    "https://fastapi.tiangolo.com/tutorial/testing/",
+    "https://fullstackopen.com/en/part0/general_info/",
+    "https://fullstackopen.com/en/part0/general_info/#prerequisites",
+    "https://fullstackopen.com/en/part1/component_state_event_handlers/",
+    "https://fullstackopen.com/en/part1/introduction_to_react/",
+    "https://fullstackopen.com/en/part2/forms/",
+    "https://fullstackopen.com/en/part2/getting_data_from_server/",
+    "https://fullstackopen.com/en/part3/node_js_and_express/",
+    "https://fullstackopen.com/en/part3/validation_and_es_lint/",
+    "https://fullstackopen.com/en/part4/structure_of_backend_application_introduction_to_testing/",
+    "https://fullstackopen.com/en/part4/testing_the_backend/",
+    "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+    "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/01-python-sql-ingestion/README.md",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/02-workflow-orchestration/README.md",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/README.md",
+    "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/06-shipping-operating-pipelines/README.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/01-intro/01-what-is-ml.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/01-intro/03-supervised-ml.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/01-intro/05-model-selection.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/01-intro/README.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/02-regression/README.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/03-classification/README.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/04-evaluation/README.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/05-deployment/README.md",
+    "https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/06-trees/README.md",
+    "https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/interfaces/About-Topics.rst",
+    "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#slcon3-avoid-bounds-errors",
+    "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+    "https://kubernetes.io/docs/tutorials/hello-minikube/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/scale-intro/",
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+    "https://opentelemetry.io/docs/concepts/signals/",
+    "https://opentelemetry.io/docs/languages/python/instrumentation/",
+    "https://scikit-learn.org/stable/common_pitfalls.html",
+    "https://scikit-learn.org/stable/modules/calibration.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+    "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "https://spec.openapis.org/oas/latest.html",
+    "https://spec.openapis.org/oas/latest.html#request-body-object",
+    "https://sre.google/sre-book/handling-overload/",
+    "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "https://sre.google/sre-book/release-engineering/",
+    "https://sre.google/workbook/alerting-on-slos/",
+    "https://sre.google/workbook/canarying-releases/",
+    "https://sre.google/workbook/implementing-slos/",
+    "https://sre.google/workbook/incident-response/",
+    "https://sre.google/workbook/monitoring/",
+    "https://sre.google/workbook/postmortem-culture/",
+    "https://swcarpentry.github.io/git-novice/03-create.html",
+    "https://swcarpentry.github.io/git-novice/04-changes.html",
+    "https://swcarpentry.github.io/shell-novice/02-filedir.html",
+    "https://swcarpentry.github.io/shell-novice/03-create.html",
+    "https://www.learncpp.com/cpp-tutorial/chapter-17-summary-and-quiz/",
+    "https://www.learncpp.com/cpp-tutorial/chapter-2-summary-and-quiz/",
+    "https://www.learncpp.com/cpp-tutorial/compiling-your-first-program/",
+    "https://www.learncpp.com/cpp-tutorial/detecting-and-handling-errors/",
+    "https://www.learncpp.com/cpp-tutorial/for-statements/",
+    "https://www.learncpp.com/cpp-tutorial/function-return-values-value-returning-functions/",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-classes/",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-function-parameters-and-arguments/",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-functions/",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-if-statements/",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-iostream-cout-cin-and-endl/",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-stdarray/",
+    "https://www.learncpp.com/cpp-tutorial/introduction-to-testing-your-code/",
+    "https://www.learncpp.com/cpp-tutorial/lvalue-references-to-const/",
+    "https://www.learncpp.com/cpp-tutorial/member-functions/",
+    "https://www.learncpp.com/cpp-tutorial/public-and-private-members-and-access-specifiers/",
+    "https://www.learncpp.com/cpp-tutorial/stdarray-length-and-indexing/",
+    "https://www.learncpp.com/cpp-tutorial/using-an-integrated-debugger-stepping/",
+    "https://www.learncpp.com/cpp-tutorial/variable-assignment-and-initialization/",
+    "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/occupations-jobs-and-work-roles",
+    "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0067r5.html",
+    "https://www.postgresql.org/docs/current/tutorial-join.html",
+    "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "https://www.sqlite.org/foreignkeys.html",
+    "https://www.sqlite.org/fts5.html",
+    "https://www.sqlite.org/lang_select.html",
+    "https://www.sqlite.org/lang_transaction.html",
+    "https://www.sqlite.org/lang_upsert.html",
+    "https://www.sqlite.org/windowfunctions.html",
+    "https://www.theodinproject.com/lessons/foundations-command-line-basics",
+    "https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals",
+    "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events",
+    "https://www.theodinproject.com/lessons/foundations-etch-a-sketch",
+    "https://www.theodinproject.com/lessons/foundations-function-basics",
+    "https://www.theodinproject.com/lessons/foundations-fundamentals-part-1",
+    "https://www.theodinproject.com/lessons/foundations-git-basics",
+    "https://www.theodinproject.com/lessons/foundations-how-does-the-web-work",
+    "https://www.theodinproject.com/lessons/foundations-how-this-course-will-work",
+    "https://www.theodinproject.com/lessons/foundations-html-boilerplate",
+    "https://www.theodinproject.com/lessons/foundations-installations",
+    "https://www.theodinproject.com/lessons/foundations-intro-to-css",
+    "https://www.theodinproject.com/lessons/foundations-introduction-to-flexbox",
+    "https://www.theodinproject.com/lessons/foundations-introduction-to-html-and-css",
+    "https://www.theodinproject.com/lessons/foundations-landing-page",
+    "https://www.theodinproject.com/lessons/foundations-recipes",
+    "https://www.theodinproject.com/lessons/foundations-rock-paper-scissors",
+    "https://www.theodinproject.com/paths/foundations/courses/foundations"
+  ],
+  "pinState": "frozen"
+}

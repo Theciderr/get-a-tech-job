@@ -70,6 +70,8 @@ for(const track of window.TRACKS){
   for(const r of track.resources)verifyLink(r.url,track.id+' resource');
   verifyLink(track.referenceCase.url,track.id+' case');
   for(const lesson of window.LEARNING[track.id].lessons)verifyLink(lesson.resource.url,track.id+' lesson');
+  for(const m of window.FieldProgram.list(track.id))verifyLink(m.resource.url,track.id+' program module');
+  for(const u of [...window.FieldFoundations[track.id],...window.FieldStudyUnits[track.id],...(window.FieldFluency?.[track.id]||[])])for(const src of [u.source,...(u.support||[])])verifyLink(src.url,track.id+' assigned study');
 }
 const testID='synthetic-release-metrics';
 const marker='SYNTHETIC-SENTINEL-NOT-PUBLIC';
@@ -102,7 +104,7 @@ for(const n of [limit,limit+1]){
 const metrics=Object.fromEntries(Object.entries({offline,hosted,worker,review}).map(([name,bytes])=>[name,{bytes:bytes.length,gzipEstimateBytes:gzipSync(bytes,{level:9}).length}]));
 if(process.argv.includes('--markdown')){
   const labels={offline:'Standalone HTML',hosted:'HTML response from Worker',worker:'Worker module on disk',review:'Designer review HTML'};
-  console.log('# V10 release measurements');
+  console.log('# V11 release measurements');
   console.log('\nMeasured directly against the generated release artifacts with Node. The gzip figures estimate size using local gzip level 9, not live gateway bytes or timings.\n');
   console.log('| Artifact | Raw bytes | Local gzip estimate (bytes) |\n| --- | ---: | ---: |');
   for(const [key,value] of Object.entries(metrics))console.log('| '+labels[key]+' | '+value.bytes.toLocaleString('en-US')+' | '+value.gzipEstimateBytes.toLocaleString('en-US')+' |');

@@ -1,3 +1,7 @@
+# V11 private training pilot
+
+For exact release-specific tests, gates and limits, see V11-QA.md and PROGRAM-COVERAGE.md. The sustained and first-work-sample schedules do not make employment, time-to-hire, accreditation or operator-validation claims. External prerequisites and selected publisher coursework are part of the assigned scope; no publisher grades are imported. An authorized private pilot can test the content and working software. A public launch still needs a genuine novice study, accessibility and content review by humans, real production identity recovery and backup drills, and service/load monitoring.
+
 # Release decision: private learner pilot, not public launch
 
 ## V10 curriculum release delta

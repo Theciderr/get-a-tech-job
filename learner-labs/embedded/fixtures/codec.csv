@@ -1,0 +1,8 @@
+at_ms,kind,temp_c10,read_ms,process_ms,publish_ms
+0,sample,-400,2,1,1
+1,sample,850,2,1,1
+2,sample,-401,2,1,1
+2,sample,850C,2,1,1
+2,sample,25,2,1,1,extra
+2,tick,0,0,0,0
+2,sample,0,2,1,1

@@ -1,0 +1,6 @@
+id,read_ms,filter_ms,publish_ms
+Q,3,3,4
+R,2,3,foo
+T,2,5,4
+U,,2,5
+M,10,10,1

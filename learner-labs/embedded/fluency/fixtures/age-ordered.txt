@@ -1,0 +1,8 @@
+tick 0 -
+sample 100 270
+tick 1099 -
+tick 1100 -
+timeout 1150 -
+sample 1200 0
+tick 3699 -
+tick 3700 -

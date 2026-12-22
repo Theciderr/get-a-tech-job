@@ -3,8 +3,10 @@
 const slot=(c,r)=>{
  const today=w.FieldToday?.choose(c),p=c.tracks.find(t=>t.id===r.pathId),b=c.state.paths?.[r.pathId]||{};
  // The existing Today choice is authoritative for due work and most-recent active sessions.
- if(today&&["DUE REVIEW","OPEN SESSION"].includes(today.kind))return today;
+ if(today&&["DUE REVIEW","OPEN SESSION"].includes(today.kind)&&!["program-module","program-plan"].includes(r.reason))return today;
  const pick=(kind,title,body,href,label)=>({kind,title,body,href,label,detail:p?.short||"Fieldwork"});
+ if(r.reason==='program-module'&&p){const m=w.FieldProgram?.resume(c.state,p.id);if(m)return pick('YOUR STUDY MODULE',m.title,'Open your saved place. Your observations stay private; saving a place is not a completed lesson.',w.FieldProgram.href(p.id,m.id),'Resume study module');}
+ if(r.reason==='program-plan'&&p){const f=b.program?.focusTask,a=f&&w.FieldProgramPlan?.activities(p.id).find(x=>x.key===f.id);return a?pick('YOUR STOPPING POINT',a.title,'Reopen the activity you chose to continue. Your private stopping note is inside.',w.FieldProgram.planHref(p.id,a.key),'Continue this activity'):pick('YOUR STUDY PLAN',p.name,'Find your next learning action, or return to an earlier attempt.',w.FieldProgram.planHref(p.id),'Open my study plan');}
  if(r.reason==='path-bookmark'||r.reason==='saved-interest')return pick('SAVED PATH',p?.name||'Your saved path','You saved an interest in this work. Explore the role before choosing a lesson.',(w.FieldCurriculumGuides?.[p?.id]?'#/curriculum?path='+p.id:'#/path/'+r.pathId+'/overview'),'Explore this path');
  if(r.reason==='weekly-goal')return pick('SAVED GOAL','Your weekly goal','Review the intention you saved, or choose a first path in your workspace.','#/dashboard','Open workspace');
  if(r.reason==='study-plan'&&c.state.settings?.planner?.planning===false)return pick('PAUSED PLAN','Your study plan is paused','Your choices are saved. Review or resume the plan whenever it works for you.','#/plan','Review your plan');

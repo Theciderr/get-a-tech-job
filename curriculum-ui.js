@@ -42,11 +42,15 @@ function overview(t,g,state){
  const signal=saved&&root.FieldHomeState?.resolve?.([t],{paths:{[t.id]:saved},last:t.id});
  const returning=Boolean(resume||signal?.returning&&!["role-fit","reading-bookmark","quiz"].includes(signal.reason));
  const basics="#/career?mode=first&path="+encodeURIComponent(t.id)+"&step=2";
- const lessons=hash(t.id,"learn",resume?.id||first?.id);
- const next=!returning?action(basics,"Start with the basics","primary")+action(lessons,"I know the basics: start lessons","secondary")
-  :action(lessons,resume?"Resume "+resume.title:"Start the first lesson","primary")+action(basics,"Review the basics","ghost");
+ const bookmarked=root.FieldProgram?.resume(state,t.id),lessons=bookmarked?root.FieldProgram.href(t.id,bookmarked.id):hash(t.id,"learn",resume?.id||first?.id);
+ const course=root.FieldProgramPlan?.activities(t.id)||[], stage=course.findIndex(x=>x.key==='career-apply'),guideCount=arr(root.FieldProgram?.list(t.id)).length, intro=arr(root.FieldFoundations?.[t.id]).length,units=arr(root.FieldStudyUnits?.[t.id]).length;
+ const hours=stage<0?null:Math.round(course.slice(0,stage+1).reduce((n,x)=>n+x.minutes,0)/60);
+ const journey=intro&&units?'<section class="program-journey"><p class="eyebrow">YOUR LEARNING ROUTE</p><h3>Start small. Finish with work you can show.</h3><ol><li><b>Learn to code</b><span>'+intro+' introductory course units, with practice between lessons.</span></li><li><b>Learn the role</b><span>'+units+' study-and-build assignments and '+guideCount+' practical modules across '+gates.length+' skill blocks.</span></li><li><b>Build and demonstrate</b><span>Take a project from a failing test to a clear handoff. Rehearse an interview and compare real requirements.</span></li></ol><p>Plan for about '+hours+' active hours to the first project and application decision, not a prediction of job readiness. The longer program adds four multi-session sprints, independent builds and a second project.</p><a href="'+esc(root.FieldProgram.planHref(t.id))+'">Open my full study plan →</a></section>':"";
+ const next=!returning?action(intro?root.FieldProgram.planHref(t.id,"primer-files"):basics,intro?"Start my learning program":"Start with the basics","primary")+action(lessons,"I know the basics: start lessons","secondary")
+  :action(lessons,bookmarked?"Resume "+bookmarked.title:resume?"Resume "+resume.title:"Start the first lesson","primary")+action(basics,"Review the basics","ghost");
  return heading("ROLE / FIELD GUIDE","What you’ll do in this role",g?.workBrief||t.description)+
  '<div class="curr-actions actions">'+next+'</div>'+
+ (journey||(root.FieldProgram?.list(t.id).length?'<p class="program-plan-entry"><a href="'+esc(root.FieldProgram.planHref(t.id))+'">See the full path and plan my week →</a></p>':""))+
  '<div class="curr-overview"><section class="curr-panel"><h3>Is the work a good fit?</h3>'+paras(g?.fit)+
  '<h4>Starting point</h4>'+paras(zero?.prereq||learning?.prerequisites)+(g.fitSignal?'<p><strong>Try a fit check:</strong> '+esc(g.fitSignal)+'</p>':'')+
  '<h4>What you can show</h4>'+list(g?.proof||learning?.outcomes)+(arr(g?.outcomes).length?detail('Curriculum outcomes',list(g.outcomes)):'')+(g.proofLevels?detail('Three ways to build evidence','<dl>'+labeled('Guided exercise',g.proofLevels.guided)+labeled('Independent work',g.proofLevels.independent)+labeled('Own or authorized real work',g.proofLevels.real)+'</dl>'):'')+detail('Entry points and trade-offs','<dl>'+labeled('Other role names',g.aliases)+labeled('Typical entry points',g.entry)+labeled('Trade-offs',g.tradeoffs)+'</dl>')+'</section>'+
@@ -68,10 +72,18 @@ function workshopFor(step){
  const extra=w.depth==="pilot"&&w.deepDive?detail("Why this approach works",'<dl>'+labeled("Mechanism",w.deepDive.mechanism)+labeled("Decision",w.deepDive.decision)+labeled("Pitfall",w.deepDive.pitfall)+'</dl>'):"";
  return '<section class="curr-panel curr-workshop"><h3 id="curr-workshop-title" tabindex="-1">Guided workshop</h3><ol class="curr-workshop-steps">'+rows.map((x,i)=>'<li><p>'+esc(x.action)+'</p>'+detail("Expected observation and why",'<dl>'+labeled("Expect",x.expect)+labeled("Why",x.why)+'</dl>')+'</li>').join("")+'</ol>'+extra+'</section>';
 }
-function renderLearn(t,g,selected,state){
+function renderLearn(t,g,selected,state,moduleId){
  const all=arr(g.gates);
  const step=all.find(s=>s.id===selected)||all[0];
  if(!step)return heading("CURRICULUM","Open the existing lessons")+action(work(t),"Open original lesson navigator","primary");
+ const mod=root.FieldProgram?.find(t.id,moduleId),validModule=mod&&mod.gateId===step.id;
+ if(validModule&&root.FieldProgramUI)return '<p class="tool-return"><a href="'+esc(hash(t.id,"learn",step.id))+'">← '+esc(step.title)+' · lesson overview</a></p>'+root.FieldProgramUI.view({path:t.id,gate:step.id,moduleId:mod.id,state});
+ const syllabus=root.FieldProgramUI?.view({path:t.id,gate:step.id,state,condensed:true})||"";
+ const assigned=arr(root.FieldStudyUnits?.[t.id]).filter(x=>x.gateId===step.id);
+ const zeroCourse=arr(root.FieldFoundations?.[t.id]);
+ const entryCourse=zeroCourse.length&&step===all[0]?'<aside class="program-new-start"><strong>First time writing code?</strong> Begin the '+zeroCourse.length+'-unit starter course before this skill block. <a href="'+esc(root.FieldProgram.planHref(t.id,zeroCourse[0].key))+'">Open '+esc(zeroCourse[0].title)+' →</a></aside>':"";
+ const studyPrelude=assigned.length?'<section class="program-prep"><p class="eyebrow">LEARN THE FOUNDATIONS · STUDY + IMPLEMENT</p><h3>Before the local labs</h3><p>Use the assigned material to learn the idea, then build a new example. Already know it? Each assignment lets you record the work that demonstrates it.</p><ol>'+assigned.map(x=>'<li><a href="'+esc(root.FieldProgram.planHref(t.id,x.key))+'">'+esc(x.title)+'</a><small>'+esc(x.readMinutes)+' min reading · '+esc(x.buildMinutes)+' min hands-on (est.)</small></li>').join('')+'</ol></section>':"";
+
  const i=all.indexOf(step), nxt=all[i+1], prior=all[i-1], source=external(step.source), trace=root.FieldGateTraces?.[step.id];
  const row=(s,j)=>'<li><a href="'+esc(hash(t.id,"learn",s.id))+'" '+(s===step?'aria-current="step" ':'')+'><span>'+(j+1)+'.</span><strong>'+esc(s.title)+'</strong></a></li>';
  const challengeInfo=root.FieldCurriculumPractice?.find(t.id,step.id), stableLab=lab(t.id,step.id);
@@ -79,9 +91,10 @@ function renderLearn(t,g,selected,state){
  const dst={prior:prior?hash(t.id,"learn",prior.id):"",next:nxt?hash(t.id,"learn",nxt.id):links.projects};
  const extended=source||step.review?.status||step.revision?detail("Sources and editorial status",'<dl>'+labeled("Source",step.source?.type)+labeled("Revision",step.revision)+labeled("Editorial status",step.review?.status==="ai-reviewed"?"AI-reviewed for this edition; not independently human-reviewed":step.review?.status)+labeled("Reviewed on",step.review?.reviewedOn)+labeled("Change history",step.changelog)+'</dl>'+(step.example?'<p><strong>Connection to practice:</strong> '+esc(step.example)+'</p>':"")+(source?'<p>'+source+'</p>':"")):"";
  return '<article class="curr-gate">'+
- '<div class="curr-lesson-context"><p>Lesson '+(i+1)+' of '+all.length+'</p><details class="curr-gate-picker"><summary>Lesson list</summary><nav aria-label="Lessons in this path"><ol class="curr-gate-picker-links">'+all.map(row).join("")+'</ol></nav></details></div>'+
+ '<div class="curr-lesson-context"><p>Skill block '+(i+1)+' of '+all.length+'</p><details class="curr-gate-picker"><summary>Skill block list</summary><nav aria-label="Ordered skill blocks in this path"><ol class="curr-gate-picker-links">'+all.map(row).join("")+'</ol></nav></details></div>'+
  '<header class="curr-section-head"><h2 id="curriculum-focus" tabindex="-1">'+esc(step.title)+'</h2>'+paras(step.outcome)+'</header>'+
- '<p class="curr-lesson-stages">Read the example, try the workshop, then check your decision.</p>'+
+ (syllabus?entryCourse+studyPrelude+syllabus+'<p class="program-plan-entry"><a href="'+esc(root.FieldProgram.planHref(t.id))+'">Plan this path around my week →</a></p>':"")+
+ '<p class="curr-lesson-stages">Use the overview below for a quick worked example, workshop and independent check. A full study module includes the local lab, a new case and a place to keep your evidence.</p>'+
  (arr(step.prerequisiteSkills).length||prior?detail("Before you start",list(step.prerequisiteSkills)+(prior?'<p>Recommended previous lesson: <a href="'+esc(dst.prior)+'">'+esc(prior.title)+'</a>.</p>':"")):"")+
  '<section class="curr-teach"><h3>The concept</h3>'+paras(step.theory)+(trace?'<div class="curr-example"><h4>Illustrative worked example</h4><dl>'+labeled("Input",trace.input)+labeled("Reasoning",trace.reasoning)+labeled("Result",trace.observed)+labeled("Limit",trace.limit)+'</dl></div>':"")+'<div class="curr-actions actions">'+jump("curr-workshop-title","Try the guided workshop")+'</div></section>'+
  workshopFor(step)+
@@ -124,11 +137,12 @@ function view(ctx){
  return '<section class="curriculum-shell" data-curriculum-view="'+esc(route)+'"><header class="curr-mast"><div><h1 id="curriculum-title">'+esc(t.name)+'</h1><p>'+esc(t.tagline||t.description)+'</p>'+availability(g)+'</div>'+
  '<div class="curr-path-picker"><label for="curriculum-path">Engineering path</label><select id="curriculum-path">'+tracks.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===t.id?"selected":"")+'>'+esc(x.name)+'</option>').join("")+'</select></div></header>'+
  '<nav class="curr-nav" aria-label="Path curriculum">'+Object.entries(modelViews).map(([k,v])=>'<a href="'+esc(hash(t.id,k))+'" '+(k===route?'aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>'+
- '<div class="curr-body">'+(route==="learn"?renderLearn(t,g,ctx.gateId,ctx.state):route==="projects"?projects(t,ctx.projectId):route==="field"?field(t):overview(t,g,ctx.state))+'</div></section>';
+ '<div class="curr-body">'+(route==="learn"?renderLearn(t,g,ctx.gateId,ctx.state,ctx.moduleId):route==="projects"?projects(t,ctx.projectId):route==="field"?field(t):overview(t,g,ctx.state))+'</div></section>';
 }
 function mount(host,ctx){
  if(!host)return ()=>{};
  host.innerHTML=view(ctx);
+ const unmountProgram=root.FieldProgramUI?.mount(host,ctx);
  const unmountNotes=root.FieldGateNotes?.mount(host,{state:ctx.state,saveGateNote:ctx.saveGateNote,removeGateNote:ctx.removeGateNote});
  const onChange=ev=>{
   if(ev.target.closest?.("[data-curriculum-check]")){const box=host.querySelector("[data-curriculum-feedback]");if(box)box.textContent="";host.querySelector("[data-curriculum-check] button[type=submit]")?.classList?.replace("secondary","primary");return;}
@@ -149,7 +163,7 @@ function mount(host,ctx){
  };
  const onClick=ev=>{const id=ev.target.closest?.("[data-curriculum-jump]")?.dataset?.curriculumJump;if(id!=="curr-workshop-title"&&id!=="curr-challenge-title")return;const el=host.querySelector("#"+id);el?.focus?.({preventScroll:true});el?.scrollIntoView?.({block:"start",behavior:"instant"});};
  host.addEventListener("change",onChange);host.addEventListener("submit",onSubmit);host.addEventListener("click",onClick);
- return ()=>{host.removeEventListener("change",onChange);host.removeEventListener("submit",onSubmit);host.removeEventListener("click",onClick);if(typeof unmountNotes==="function")unmountNotes();};
+ return ()=>{host.removeEventListener("change",onChange);host.removeEventListener("submit",onSubmit);host.removeEventListener("click",onClick);if(typeof unmountNotes==="function")unmountNotes();if(typeof unmountProgram==="function")unmountProgram();};
 }
 root.FieldCurriculumUI={view,mount,hash};
 })(typeof window==="object"?window:globalThis);

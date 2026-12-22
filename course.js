@@ -26,6 +26,8 @@
    add('Study-guide reading',read,read?.prompt,read?.kind,field,'Read the source notes','study');
    add('Documented field example',ref?.case,ref?.case?.problem,ref?.case?.kind,field,'Read the source notes','case');
    add('Employer reference · not a confirmed opening',ref?.role,ref?.role?.signal,ref?.role?.status,field,'Read the source limits','role');
+   for(const st of [...(window.FieldFoundations?.[t.id]||[]),...(window.FieldStudyUnits?.[t.id]||[]),...(window.FieldFluency?.[t.id]||[])])add('Assigned course unit',st.source,st.title,st.sections.join(' · '),'#/plan?view=program&path='+t.id+'&task='+st.key,'Open assigned exercises',st.key);
+   for(const m of window.FieldProgram?.list(t.id)||[])add('Module reading',m.resource,m.resource.how,m.title,window.FieldProgram.href(t.id,m.id),'Open study module',m.id);
    for(const g of window.FieldCurriculumGuides?.[t.id]?.gates||[])add('Lesson source',g.source,g.example,g.title,'#/curriculum?path='+t.id+'&view=learn&gate='+g.id,'Open the linked lesson',g.id);
   });return cards;
  }

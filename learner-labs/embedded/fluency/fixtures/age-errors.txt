@@ -1,0 +1,7 @@
+timeout 0 -
+sample 20 300
+tick 19 -
+sample 30 999
+tick 30 -
+sample 31 -15
+tick 2531 -

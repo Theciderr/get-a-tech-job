@@ -1,0 +1,106 @@
+{
+ "1": [
+  [
+   "decoder-normal.csv",
+   [],
+   0,
+   "row,status,detail\n1,accepted,west:281\n2,timeout,east\n3,accepted,east:0\n4,accepted,west:-400\n5,accepted,west:850\nsummary accepted=4 timeout=1 rejected=0\n"
+  ],
+  [
+   "decoder-invalid.csv",
+   [],
+   0,
+   "row,status,detail\n1,rejected,shape\n2,rejected,seq\n3,rejected,sensor\n4,rejected,kind\n5,rejected,value\n6,rejected,value\n7,rejected,value\n8,accepted,east:-24\nsummary accepted=1 timeout=0 rejected=7\n"
+  ]
+ ],
+ "2": [
+  [
+   "age-ordered.txt",
+   [
+    "2500"
+   ],
+   0,
+   "row,status,age_ms,last_c10\n1,missing,NA,NA\n2,fresh,0,270\n3,fresh,999,270\n4,fresh,1000,270\n5,stale,1050,270\n6,fresh,0,0\n7,fresh,2499,0\n8,stale,2500,0\n"
+  ],
+  [
+   "age-ordered.txt",
+   [
+    "1000"
+   ],
+   0,
+   "row,status,age_ms,last_c10\n1,missing,NA,NA\n2,fresh,0,270\n3,fresh,999,270\n4,stale,1000,270\n5,stale,1050,270\n6,fresh,0,0\n7,stale,2499,0\n8,stale,2500,0\n"
+  ],
+  [
+   "age-errors.txt",
+   [
+    "2500"
+   ],
+   0,
+   "row,status,age_ms,last_c10\n1,missing,NA,NA\n2,fresh,0,300\n3,invalid,NA,300\n4,invalid,NA,300\n5,fresh,10,300\n6,fresh,0,-15\n7,stale,2500,-15\n"
+  ]
+ ],
+ "3": [
+  [
+   "history.csv",
+   [
+    "3",
+    "12"
+   ],
+   0,
+   "accepted=5 missed=1 rejected=0 retained=D|E|F evicted=2\n"
+  ],
+  [
+   "history.csv",
+   [
+    "0",
+    "12"
+   ],
+   0,
+   "accepted=5 missed=1 rejected=0 retained=NA evicted=5\n"
+  ],
+  [
+   "history.csv",
+   [
+    "1",
+    "9"
+   ],
+   0,
+   "accepted=3 missed=3 rejected=0 retained=F evicted=2\n"
+  ],
+  [
+   "history-errors.csv",
+   [
+    "3",
+    "12"
+   ],
+   0,
+   "accepted=2 missed=1 rejected=2 retained=Q|T evicted=0\n"
+  ]
+ ],
+ "4": [
+  [
+   "display-v1.csv",
+   [],
+   0,
+   "source,seq,status,value\nlegacy,1,known,295\nlegacy,2,unknown,NA\nlegacy,3,unknown,NA\nlegacy,4,known,0\n"
+  ],
+  [
+   "display-v2.csv",
+   [],
+   0,
+   "source,seq,status,value\neast,1,known,290\nwest,1,unknown,NA\nwest,2,unknown,NA\neast,2,known,0\n"
+  ],
+  [
+   "display-v3.csv",
+   [],
+   2,
+   "unsupported version\n"
+  ],
+  [
+   "display-bad-status.csv",
+   [],
+   2,
+   "invalid transcript\n"
+  ]
+ ]
+}

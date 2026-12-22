@@ -1,0 +1,7 @@
+id,read_ms,filter_ms,publish_ms
+A,4,4,4
+B,5,5,3
+C,3,2,4
+D,4,4,4
+E,1,1,1
+F,2,2,2

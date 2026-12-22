@@ -21,16 +21,19 @@ assert(!page(chooser).includes('data-curriculum-check'),'fresh Learn does not si
 const allPaths=['backend','fde','ai','data','platform','security','embedded'];
 for(const id of allPaths){
  const novice=boot({fragment:'#/curriculum?path='+id});
- const basics=take(page(novice),a=>a.url.startsWith('#/career?')&&pathQuery(a.url,id)&&a.url.includes('step=2'),'role basics must be the real Foundations screen');
- const skip=take(page(novice),a=>a.url.includes('view=learn')&&a.url.includes('gate='+id+'-g1'),'choose to skip basics and open exact role lesson');
+ const basics=take(page(novice),a=>a.url.startsWith('#/plan?view=program')&&pathQuery(a.url,id)&&a.url.includes('task=primer-files'),'novice role must enter its active program, not a detached sample');
+ const skip=take(page(novice),a=>a.url.includes('view=learn')&&a.url.includes('gate='+id+'-g1'),'prepared learner can enter exact first gate');
  await next(novice,basics);
- assert.match(main(novice),/data-basics-run/);
- const toLesson=take(main(novice),a=>a.url===skip,'Foundations must hand off to the same exact first gate');
- await next(novice,toLesson);
+ assert.match(page(novice),/data-basics-run/);
+ const f=take(page(novice),a=>a.url.includes('task=fnd-01')&&pathQuery(a.url,id),'real next beginner course assignment');
+ await next(novice,f);assert.match(page(novice),/What to read/);assert.match(page(novice),/Independent check/);
+ await next(novice,skip);
  assert(page(novice).includes('data-gate="'+id+'-g1"'));
+ // Legacy orientation remains available, and its original first-gate deep link is not broken.
+ await next(novice,'#/career?mode=first&path='+id+'&step=2');assert.match(main(novice),/data-basics-run/);assert(links(main(novice)).some(a=>a.url===skip));
  assert.equal(novice.writes.length,0);assert.equal(novice.requests.length,0);
 }
-console.log('PASS fresh Learn chooser plus seven role-specific Basics → exact lesson paths; the deliberate skip reaches the same gate with one less step.');
+console.log('PASS fresh Learn chooser plus seven direct course entries → first interactive win → first real source assignment. Prepared first-gate and legacy Orientation routes still resolve.');
 const app=boot({fragment:'#/'});
 assert.equal(links(nav(app)).length,4,'only four primary intents');
 assert.match(main(app),/data-welcome-choice="one"/);

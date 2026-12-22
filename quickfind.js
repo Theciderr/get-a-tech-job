@@ -54,6 +54,9 @@ function buildIndex(tracks, reviews=host.FieldChallenges?.paths||{}){
    const r=reviews[t.id];
    if(r)put(r.name,base+"/review",t.short||t.name,"Review brief","review bench capstone rehearsal "+(r.brief||""),role);
   }
+  for(const u of [...(host.FieldFoundations?.[t.id]||[]),...(host.FieldStudyUnits?.[t.id]||[]),...(host.FieldFluency?.[t.id]||[])])put(u.title,host.FieldProgram.planHref(t.id,u.key),t.short+" · learn and implement","Assigned study",u.sections.join(" ")+" "+u.artifact,role);
+  for(const m of host.FieldProgram?.list(t.id)||[])put(m.title,host.FieldProgram.href(t.id,m.id),t.short+" · "+m.level+" module","Study module",m.outcome+" "+m.concepts.map(x=>x.term).join(" "),role);
+  if(host.FieldProgram?.list(t.id)?.length)put(t.short+" multi-week study plan",host.FieldProgram.planHref(t.id),t.short+" · paced practice","Study plan","daily next task weekly pace internship evidence",role);
   const curriculum=host.FieldCurriculumGuides?.[t.id];if(curriculum){
     put(t.short+" role curriculum","#/curriculum?path="+t.id,"Role, learning gates, field projects and sources","Role curriculum","verified curriculum gate map",role);
     for(const gate of curriculum.gates)put(gate.title,"#/curriculum?path="+t.id+"&view=learn&gate="+gate.id,t.short+" · curriculum gate","Curriculum gate",gate.outcome,role);

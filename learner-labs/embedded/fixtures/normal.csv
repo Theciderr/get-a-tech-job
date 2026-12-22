@@ -1,0 +1,7 @@
+at_ms,kind,temp_c10,read_ms,process_ms,publish_ms
+0,tick,NA,0,0,0
+100,sample,295,2,3,2
+200,sample,300,4,4,4
+300,sample,289,2,2,1
+310,sample,280,1,1,1
+500,tick,NA,0,0,0

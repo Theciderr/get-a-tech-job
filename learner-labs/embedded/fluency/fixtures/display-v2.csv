@@ -1,0 +1,6 @@
+display-v2
+source,seq,c10,quality
+east,1,290,fresh
+west,1,290,stale
+west,2,NA,missing
+east,2,0,fresh

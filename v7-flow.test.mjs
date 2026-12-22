@@ -97,7 +97,7 @@ function injectClick(e,data,area){
 await group('Actual Home keeps fresh and eagerly initialized all-empty path records in the one-step welcome',async()=>{
  for(const initial of [undefined,empty(),empty(Object.fromEntries(PATHS.map(id=>[id,blank])))]){
   const e=boot({fragment:'#/',initial});
-  assert.match(e.html(),/From zero to<em>your first tech role\./);
+  assert.match(e.html(),/Build toward<em>your first tech role\./);
   assert.match(e.html(),/id="welcome-question"/);
   assert.match(e.html(),/No code or setup needed/);
   assert.equal((e.html().match(/data-welcome-choice=/g)||[]).length,2);

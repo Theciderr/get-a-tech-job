@@ -46,6 +46,10 @@ function resume(t,state){
  if(r?.pathId===t.id&&r.reason==="active-session"){
   return item("Resume your practice session","This path has an open session. Return to the step you were working on.",sessionLink(t),"Resume session");
  }
+ const plan=state.paths?.[t.id]?.program,stop=plan?.focusTask,paused=stop&&root.FieldProgramPlan?.activities(t.id).find(x=>x.key===stop.id);
+ if(paused)return item(paused.title,"Continue the study activity you paused; the stopping note stays private.",root.FieldProgram.planHref(t.id,paused.key),"Resume study activity");
+ if(plan?.landing==="plan"&&root.FieldProgramPlan){const n=root.FieldProgramPlan.next(t.id,state);return item(n?.title||"Your study plan","Continue your study sequence; a stored observation is not a grade.",root.FieldProgram.planHref(t.id),"Open study plan");}
+ const module=root.FieldProgram?.resume(state,t.id);if(module)return item(module.title,"Reopen your saved study module. Evidence and portfolio exports stay separate.",root.FieldProgram.href(t.id,module.id),"Resume study module");
  const gate=observedGate(t,b);if(gate)return gate;
  const draft=stages.find(x=>own(b.checks,x.key)!==true&&(text(own(b.notes,x.key))||text(own(b.proofs,x.key))));
  if(draft)return item(draft.title,"An unfinished lesson has a private working note or proof draft on this path.",learnerLink(t,draft.key),"Reopen unfinished lesson");
@@ -96,7 +100,7 @@ function work(t,state){
  lead("YOUR NEXT ACTION",next)+
  '<section class="task-hub-group"><h2>Keep working</h2><ul class="task-hub-grid">'+rows.map(v=>card(...v)).join("")+'</ul></section>'+
  '<section class="task-hub-foot"><div><h2>Career direction</h2><p>Choose the stage that fits you. These are plans, not live job listings.</p><div class="actions">'+action(careerLink(t,"first"),"Plan for a first role")+action(careerLink(t,"grow"),"Grow while working")+'</div></div>'+
- '<div><h2>Study tools</h2><p>Make a weekly plan, find readings, or manage storage and sync.</p><div class="task-hub-links"><a href="#/plan">Weekly study plan</a><a href="#/resources">Reading room</a><a href="#/settings">Data &amp; sync</a></div></div></section>';
+ '<div><h2>Study tools</h2><p>Make a weekly plan, find readings, or manage storage and sync.</p><div class="task-hub-links"><a href="'+(root.FieldProgram?.planHref(t.id)||'#/plan')+'">Weekly study plan</a><a href="#/resources">Reading room</a><a href="#/settings">Data &amp; sync</a></div></div></section>';
 }
 function render(kind,ctx={}){
  if(kind!=="build"&&kind!=="work")return "";

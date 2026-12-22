@@ -1,0 +1,52 @@
+
+/* Program plan: compact actions first, optional calendar detail below. */
+.program-plan{max-width:1020px;margin-block:clamp(15px,4vw,42px) 25px;color:var(--ink);min-width:0}
+.program-plan-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,230px);gap:10px 16px;align-items:end;margin-bottom:11px}
+.program-plan-head h1{font:700 clamp(2.35rem,5.7vw,4.1rem)/1.03 var(--serif);letter-spacing:-.04em;margin:5px 0}
+.program-plan-head p:not(.eyebrow),.program-plan-quiet{color:var(--muted);font-size:.89rem}
+.program-plan-head label,.program-plan label{display:block;margin-bottom:4px}
+.program-plan select,.program-plan button{min-height:44px}
+.program-plan-dashboard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8px}
+.program-plan-next,.program-plan-pace,.program-plan-task,.program-plan-career,.program-plan-schedule{
+ min-width:0;padding:clamp(12px,2.4vw,22px);background:#fffaf1;border:1px solid var(--line);border-radius:7px;overflow-wrap:anywhere;
+}
+.program-plan-next,.program-plan-task{border-top:3px solid #79548c}
+.program-plan-pace{background:#f0e7ec}
+.program-plan h2{font:700 clamp(1.48rem,3.35vw,2.25rem)/1.08 var(--serif);margin:4px 0 7px}
+.program-plan h3{font-size:1rem;margin:6px 0 3px}.program-plan p:not(.eyebrow){max-width:72ch}
+.program-plan .button{margin-top:6px}
+.program-plan-pace form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin-top:6px}
+.program-plan-pace form button{grid-column:1/-1;justify-self:start}
+.program-plan-career,.program-plan-schedule{margin-block:8px}
+.program-plan-fold{padding:2px 9px 5px;margin-top:7px;border-radius:6px;background:#f6ede1}
+.program-plan-fold summary{min-height:44px;align-content:center}
+.program-plan-days,.program-plan-log ol,.program-plan-readiness{list-style:none;padding:0;margin:7px 0;display:grid;gap:6px}
+.program-plan-days{grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr))}
+.program-plan-days li,.program-plan-readiness li,.program-plan-log li{padding:7px 9px;border:1px solid #dfd1c8;background:#fff9ef;border-radius:5px}
+.program-plan-days li ul{padding:0;list-style:none}
+.program-plan-days li li{padding:0;border:none;border-top:1px solid #e5d7cc;border-radius:0;margin-top:5px}
+.program-plan-days li li a{display:flex;align-items:center;min-height:44px;font-weight:650}
+.program-plan-days li li span,.program-plan-readiness li span{display:block;color:#594363;font-size:.78rem}
+.program-plan-artifact{padding:7px 10px;background:#f1e7d3;border:1px solid #deceb1;border-radius:5px;margin-block:8px}
+.program-plan-task form{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.program-plan-task form label{margin-top:6px}
+.program-plan-status:empty{display:none}.program-plan-status{margin-top:6px;color:#513b65;font-size:.88rem}
+.program-plan-links a{display:inline-flex;align-items:center;min-height:44px;margin-right:6px}
+@media(max-width:650px){.program-plan-head,.program-plan-dashboard{grid-template-columns:minmax(0,1fr)}}
+
+/* A pause is a navigation aid, not evidence or completion. */
+.program-plan .program-plan-stop{margin:1.25rem 0;padding:0 1rem 1rem;}
+.program-plan .program-plan-stop > summary{min-height:44px;align-content:center;}
+.program-plan .program-plan-stop form{margin-top:.75rem;}
+.program-plan .program-plan-stop textarea{min-height:4.5rem;}
+.program-plan .program-plan-carry{padding:.75rem .9rem;border-inline-start:3px solid currentColor;overflow-wrap:anywhere;}
+.program-plan [data-program-clear-pause]{min-height:44px;margin-block:.5rem .2rem;white-space:normal;text-align:start;}
+.program-plan #program-plan-attempt{min-height:44px;max-width:100%;}
+
+.program-plan-depth{grid-column:1/-1;min-width:0;}
+.program-plan-depth select{width:100%;min-width:0;font-size:clamp(.88rem,2.4vw,1rem);}
+.program-plan-first-milestone{border-top:1px solid var(--line);margin-top:1rem;padding-top:.7rem;}
+.program-plan-first-milestone p{margin:.2rem 0;color:var(--ink);}
+.program-plan-scope{margin-block:1rem;}
+.program-plan-scope a{display:inline-flex;align-items:center;min-height:44px;}
+.program-plan-task [data-field-basics]{margin-top:1rem;}

@@ -16,8 +16,8 @@ test("all 34 lessons have one navigational list plus same-path lab, project and 
   const gates=guides[t.id].gates;
   for(const [i,g] of gates.entries()){
    const html=render(t.id,"learn",g.id), href=links(html);
-   assert.ok(html.includes("Lesson "+(i+1)+" of "+gates.length),g.id);
-   assert.equal((html.match(/aria-label="Lessons in this path"/g)||[]).length,1,g.id);
+   assert.ok(html.includes( "Skill block "+(i+1)+" of "+gates.length),g.id);
+   assert.equal((html.match(/aria-label="Ordered skill blocks in this path"/g)||[]).length,1,g.id);
    assert.equal((html.match(/aria-current="step"/g)||[]).length,1,g.id);
    assert.match(html,/aria-current="page">Lessons/);
    assert.match(html,/data-curriculum-jump="curr-workshop-title"/);

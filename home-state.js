@@ -18,6 +18,7 @@
   const planner = (v,ids) => ids.includes(own(v,'path')) && goalKeys.includes(own(v,'goal')) && [15,30,60].includes(own(v,'minutes')) && [2,3,5].includes(own(v,'days')) && typeof own(v,'planning') === 'boolean';
   const found = (reason,pathId=null) => ({returning:true,reason,pathId});
   function activity(book) {
+    const program=own(book,'program');if(own(program,'focusTask')||own(program,'landing')==='plan')return 'program-plan';if(words(own(program,'resume'))||any(own(program,'work'),n=>words(own(n,'observation'))&&words(own(n,'method'))))return 'program-module';if(own(program,'minutes')||any(own(program,'planNotes'),n=>words(own(n,'observation'))))return 'program-plan';
     if(any(own(book,'gateNotes'),n=>words(own(n,'observation'))&&words(own(n,'method'))))return 'gate-observation';
     if(some(own(book,'checks'),truth) || some(own(book,'proofs'),words)) return 'checkpoint';
     if(any(own(book,'evidence'),evidence)) return 'portfolio-evidence';
